@@ -113,6 +113,10 @@ def main() -> int:
     shutil.copy2(ROOT / "ui" / "tokens.css", chrome_dir / "tokens.css")
     shutil.copy2(ROOT / "ui" / "userChrome.css", chrome_dir / "userChrome.css")
     shutil.copy2(ROOT / "ui" / "userContent.css", chrome_dir / "userContent.css")
+    for nt_file in ("newtab.html", "newtab.css", "newtab.js"):
+        src_nt = ROOT / "ui" / nt_file
+        if src_nt.is_file():
+            shutil.copy2(src_nt, chrome_dir / nt_file)
     icons_src = ROOT / "ui" / "icons"
     if icons_src.is_dir():
         shutil.copytree(icons_src, chrome_dir / "icons", dirs_exist_ok=True)
@@ -232,6 +236,57 @@ def main() -> int:
                         downloadsReady = false;
                     }
 
+                    // Phase 4: Bookmarks & History via native PlacesUtils
+                    let bookmarksOk = false;
+                    let historyOk = false;
+                    try {
+                        const { PlacesUtils } = ChromeUtils.importESModule("resource://gre/modules/PlacesUtils.sys.mjs");
+                        const bm = await PlacesUtils.bookmarks.insert({
+                            parentGuid: PlacesUtils.bookmarks.unfiledGuid,
+                            title: "Flourish Phase 4 Test",
+                            url: "https://example.org/flourish-p4",
+                        });
+                        const fetched = await PlacesUtils.bookmarks.fetch(bm.guid);
+                        bookmarksOk = !!fetched && fetched.title === "Flourish Phase 4 Test";
+                        await PlacesUtils.bookmarks.remove(bm.guid);
+                        historyOk = typeof PlacesUtils.history.fetch === "function";
+                    } catch (e) {
+                        bookmarksOk = false;
+                        historyOk = false;
+                    }
+
+                    // Phase 4: Extensions / AddonManager subsystem
+                    let extensionsReady = false;
+                    try {
+                        const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+                        const addons = await AddonManager.getAllAddons();
+                        extensionsReady = Array.isArray(addons);
+                    } catch (e) {
+                        extensionsReady = false;
+                    }
+
+                    // Phase 4: Tab duplicate / close / reopen & navigation controls
+                    let tabLifecycleOk = false;
+                    let navReady = false;
+                    try {
+                        const srcTab = gBrowser.addTrustedTab("data:text/plain,flourish-dup");
+                        const dupTab = gBrowser.duplicateTab(srcTab);
+                        const hadDup = gBrowser.tabs.includes(dupTab) && gBrowser.tabs.length >= initialTabs + 2;
+                        gBrowser.removeTab(dupTab);
+                        gBrowser.removeTab(srcTab);
+                        navReady = typeof gBrowser.goBack === "function" && typeof gBrowser.goForward === "function" && typeof gBrowser.reload === "function";
+                        tabLifecycleOk = hadDup && gBrowser.tabs.length === initialTabs;
+                    } catch (e) {
+                        tabLifecycleOk = false;
+                    }
+
+                    // Phase 4: Calm Flourish New Tab page exists in profile chrome/
+                    const profDir = Services.dirsvc.get("ProfD", Ci.nsIFile);
+                    const ntFile = profDir.clone();
+                    ntFile.append("chrome");
+                    ntFile.append("newtab.html");
+                    const newtabSynced = ntFile.exists();
+
                     return {
                         appVersion: Services.appinfo.version,
                         bridgeMarker: cs ? cs.getPropertyValue("--finnos-bridge-loaded").trim() : null,
@@ -252,6 +307,12 @@ def main() -> int:
                         prefPortalOpenUri: Services.prefs.getIntPref("widget.use-xdg-desktop-portal.open-uri", -1),
                         prefPortalMime: Services.prefs.getIntPref("widget.use-xdg-desktop-portal.mime-handler", -1),
                         downloadsReady,
+                        bookmarksOk,
+                        historyOk,
+                        extensionsReady,
+                        tabLifecycleOk,
+                        navReady,
+                        newtabSynced,
                         initialTabs,
                         countBeforeToggle,
                         countVertical,
@@ -284,6 +345,12 @@ def main() -> int:
         check("pref portal open-uri==1", result["prefPortalOpenUri"] == 1)
         check("pref portal mime-handler==1", result["prefPortalMime"] == 1)
         check("native Downloads.sys.mjs subsystem ready", result["downloadsReady"] is True)
+        check("Phase 4 PlacesUtils bookmarks insert/fetch/remove", result["bookmarksOk"] is True)
+        check("Phase 4 PlacesUtils history reachable", result["historyOk"] is True)
+        check("Phase 4 AddonManager extensions subsystem ready", result["extensionsReady"] is True)
+        check("Phase 4 tab lifecycle (duplicate/remove)", result["tabLifecycleOk"] is True)
+        check("Phase 4 navigation controls (back/forward/reload)", result["navReady"] is True)
+        check("Phase 4 calm Flourish newtab.html synced to profile", result["newtabSynced"] is True)
         check(
             "Classic <-> Sidebar layout marker switches cleanly",
             "classic" in (result["layoutClassic"] or "") and "sidebar" in (result["layoutSidebar"] or ""),

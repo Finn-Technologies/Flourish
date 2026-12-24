@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab — Flourish</title>
+  <link rel="icon" type="image/svg+xml" href="brand/flourish-mark.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <main class="nt-shell" aria-label="Flourish New Tab">
+    <header class="nt-brand">
+      <img class="nt-mark" src="brand/flourish-mark.svg" alt="" width="48" height="48">
+      <h1 class="nt-wordmark">Flourish</h1>
+    </header>
+
+    <form class="nt-search" id="nt-search-form" role="search" autocomplete="off">
+      <span class="nt-search-icon" aria-hidden="true"></span>
+      <input
+        id="nt-search-input"
+        class="nt-search-input"
+        type="search"
+        placeholder="Search or enter address"
+        aria-label="Search or enter address"
+        autofocus
+      >
+      <button class="nt-search-submit" type="submit" aria-label="Go">
+        <span class="nt-go-icon" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <section class="nt-favorites" aria-label="Favorites">
+      <div class="nt-grid" id="nt-grid"></div>
+    </section>
+  </main>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

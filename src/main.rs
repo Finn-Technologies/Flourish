@@ -79,20 +79,65 @@ fn save_layout_pref(mode: LayoutMode) -> std::io::Result<()> {
     fs::write(path, format!("{}\n", mode.as_str()))
 }
 
+fn json_escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for ch in s.chars() {
+        match ch {
+            '\\' => out.push_str("\\\\"),
+            '"' => out.push_str("\\\""),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if c.is_control() => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+fn export_pins_json(pins: &[Option<url::PinnedLink>]) -> String {
+    let mut entries = Vec::new();
+    for pin in pins.iter().flatten() {
+        entries.push(format!(
+            "{{\"label\":\"{}\",\"url\":\"{}\"}}",
+            json_escape(&pin.label),
+            json_escape(&pin.url)
+        ));
+    }
+    format!("[{}]\n", entries.join(","))
+}
+
+fn file_url_for_path(path: &Path) -> String {
+    let abs = fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+    let s = abs.to_string_lossy();
+    let mut encoded = String::with_capacity(s.len());
+    for b in s.bytes() {
+        match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' | b'/' => {
+                encoded.push(b as char);
+            }
+            _ => encoded.push_str(&format!("%{b:02X}")),
+        }
+    }
+    format!("file://{encoded}")
+}
+
 fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io::Result<()> {
     let chrome_dir = profile_dir.join("chrome");
     fs::create_dir_all(&chrome_dir)?;
 
-    let mut user_js = fs::read_to_string(root.join("bridge").join("user.js"))?;
-    user_js.push_str(&format!(
-        "\n// Managed by flourish-launcher (Rust)\nuser_pref(\"sidebar.verticalTabs\", {});\nuser_pref(\"finnos.layout.default\", \"{}\");\n",
-        matches!(layout, LayoutMode::Sidebar),
-        layout.as_str()
-    ));
-    fs::write(profile_dir.join("user.js"), user_js)?;
-
-    for file in ["tokens.css", "userChrome.css", "userContent.css"] {
-        fs::copy(root.join("ui").join(file), chrome_dir.join(file))?;
+    for file in [
+        "tokens.css",
+        "userChrome.css",
+        "userContent.css",
+        "newtab.html",
+        "newtab.css",
+        "newtab.js",
+    ] {
+        let src = root.join("ui").join(file);
+        if src.is_file() {
+            fs::copy(src, chrome_dir.join(file))?;
+        }
     }
     let icons_src = root.join("ui").join("icons");
     if icons_src.is_dir() {
@@ -118,6 +163,26 @@ fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io:
             }
         }
     }
+
+    // Export persisted 4-slot pins for the calm Flourish New Tab page.
+    let pins = url::load_pins();
+    fs::write(chrome_dir.join("newtab-pins.json"), export_pins_json(&pins))?;
+
+    let newtab_path = chrome_dir.join("newtab.html");
+    let mut user_js = fs::read_to_string(root.join("bridge").join("user.js"))?;
+    user_js.push_str(&format!(
+        "\n// Managed by flourish-launcher (Rust)\nuser_pref(\"sidebar.verticalTabs\", {});\nuser_pref(\"finnos.layout.default\", \"{}\");\n",
+        matches!(layout, LayoutMode::Sidebar),
+        layout.as_str()
+    ));
+    if newtab_path.is_file() {
+        let homepage = file_url_for_path(&newtab_path);
+        user_js.push_str(&format!(
+            "user_pref(\"browser.startup.page\", 1);\nuser_pref(\"browser.startup.homepage\", \"{}\");\n",
+            json_escape(&homepage)
+        ));
+    }
+    fs::write(profile_dir.join("user.js"), user_js)?;
     Ok(())
 }
 
@@ -389,5 +454,28 @@ mod tests {
             None => env::remove_var("HOME"),
         }
         let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn exports_pins_as_escaped_json() {
+        let mut pins: [Option<url::PinnedLink>; url::MAX_PIN_SLOTS] = Default::default();
+        pins[0] = Some(url::PinnedLink {
+            label: "Finn \"OS\"".into(),
+            url: "https://finn-os.org/".into(),
+        });
+        pins[2] = Some(url::PinnedLink {
+            label: "Wiki".into(),
+            url: "https://www.wikipedia.org/".into(),
+        });
+        assert_eq!(
+            export_pins_json(&pins),
+            "[{\"label\":\"Finn \\\"OS\\\"\",\"url\":\"https://finn-os.org/\"},{\"label\":\"Wiki\",\"url\":\"https://www.wikipedia.org/\"}]\n"
+        );
+    }
+
+    #[test]
+    fn encodes_file_url_spaces() {
+        let p = Path::new("/tmp/finn os/newtab.html");
+        assert_eq!(file_url_for_path(p), "file:///tmp/finn%20os/newtab.html");
     }
 }

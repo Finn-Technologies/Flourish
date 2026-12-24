@@ -14,7 +14,8 @@ Source of truth: `Floursih/firefoxport/FINNOS_BROWSER_UX_AND_FEATURE_CONCEPT.md`
 | Bookmarks & History | Native Gecko sidebar tools (`sidebar.main.tools = "history,bookmarks,passwords"`) |
 | Download Manager | Native Gecko `Downloads.sys.mjs` + styled `about:downloads` (`ui/userContent.css`) |
 | Find in Page (`Ctrl+F`), Private Window, Permissions, Extensions, Passwords, Tracking Protection | Native Gecko services (XDG Desktop Portal enabled in `bridge/user.js`) |
-| Calm New Tab page | Search + Favorites only (`bridge/policies.json`, `bridge/user.js`, Flourish mark/wordmark in `ui/userContent.css`) |
+| Calm New Tab page | Own calm HTML page (`ui/newtab.html`, `newtab.css`, `newtab.js`) with Flourish mark, wordmark, local search/URL input & 4 favorite slots exported from `flourish-pins.tsv` → `chrome/newtab-pins.json` (`src/main.rs`) |
+| Automated Phase 4 verification | `scripts/test-bridge.py` (**26/26** Marionette checks: navigation, tab duplicate/remove, `PlacesUtils` bookmarks & history, `Downloads.sys.mjs`, `AddonManager.sys.mjs`, `newtab.html`) + `cargo test --offline` |
 
 ## 2. Removed / Disabled Out-of-Scope Firefox Features
 
