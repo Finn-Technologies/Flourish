@@ -1,7 +1,11 @@
-/* Flourish (FinnOS Browser) — Calm New Tab Script (MIT)
+/* Flourish (FinnOS Browser) — Animated Calm New Tab 2.0 Script (MIT)
  * Local-only: no telemetry, no external requests, no sponsored tiles. */
 (() => {
   "use strict";
+
+  const STORAGE_PINS_KEY = "flourish.newtab.pins.v2";
+  const STORAGE_ENGINE_KEY = "flourish.newtab.engine.v1";
+  const MAX_CUSTOM_PINS = 8;
 
   const DEFAULT_FAVORITES = [
     { label: "DuckDuckGo", url: "https://duckduckgo.com/" },
@@ -10,47 +14,186 @@
     { label: "FinnOS", url: "https://finn-os.org/" },
   ];
 
+  const ENGINES = {
+    ddg: { name: "DuckDuckGo", tpl: (q) => `https://duckduckgo.com/?q=${encodeURIComponent(q)}` },
+    startpage: { name: "Startpage", tpl: (q) => `https://www.startpage.com/sp/search?query=${encodeURIComponent(q)}` },
+    wiki: { name: "Wikipedia", tpl: (q) => `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(q)}` },
+    github: { name: "GitHub", tpl: (q) => `https://github.com/search?q=${encodeURIComponent(q)}` },
+  };
+
+  let activeEngine = "ddg";
+  try {
+    const savedEngine = localStorage.getItem(STORAGE_ENGINE_KEY);
+    if (savedEngine && ENGINES[savedEngine]) activeEngine = savedEngine;
+  } catch (_) {}
+
+  let favorites = [...DEFAULT_FAVORITES];
+
+  function safeHttpUrl(raw) {
+    const s = (raw || "").trim();
+    if (!s || /\s|\\/.test(s)) return null;
+    const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s) ? s : `https://${s}`;
+    try {
+      const parsed = new URL(candidate);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+      if (parsed.username || parsed.password) return null;
+      return parsed.href;
+    } catch (_) {
+      return null;
+    }
+  }
+
   function resolveInput(raw) {
     const q = (raw || "").trim();
     if (!q) return null;
-    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(q)) return q;
+    if (/^(https?|about):/i.test(q)) return q;
     const looksLikeHost =
       !q.includes(" ") && (q.includes(".") || q === "localhost" || q.startsWith("localhost:"));
-    if (looksLikeHost) return `https://${q}`;
-    return `https://duckduckgo.com/?q=${encodeURIComponent(q)}`;
+    if (looksLikeHost) {
+      const normalized = safeHttpUrl(q);
+      if (normalized) return normalized;
+    }
+    const engine = ENGINES[activeEngine] || ENGINES.ddg;
+    return engine.tpl(q);
+  }
+
+  function displayHost(url) {
+    try {
+      return new URL(url).hostname.replace(/^www\./, "");
+    } catch (_) {
+      return "";
+    }
   }
 
   function initialLetter(label, url) {
-    const src = (label || "").trim() || (url || "").replace(/^https?:\/\/(www\.)?/, "");
+    const src = (label || "").trim() || displayHost(url);
     return (src[0] || "F").toUpperCase();
   }
 
-  function renderFavorites(items) {
+  function updateClock() {
+    const now = new Date();
+    const h = now.getHours();
+    const greetEl = document.getElementById("nt-greeting");
+    const timeEl = document.getElementById("nt-time");
+    const dateEl = document.getElementById("nt-date");
+    if (greetEl) {
+      greetEl.textContent =
+        h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    }
+    if (timeEl) {
+      timeEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+    if (dateEl) {
+      dateEl.textContent = now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+    }
+  }
+
+  function saveLocalPins() {
+    try {
+      localStorage.setItem(STORAGE_PINS_KEY, JSON.stringify(favorites));
+    } catch (_) {}
+  }
+
+  function loadLocalPins() {
+    try {
+      const raw = localStorage.getItem(STORAGE_PINS_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return null;
+      const clean = parsed
+        .filter((item) => item && typeof item.label === "string" && safeHttpUrl(item.url))
+        .map((item) => ({ label: item.label.trim(), url: safeHttpUrl(item.url) }))
+        .slice(0, MAX_CUSTOM_PINS);
+      return clean.length > 0 ? clean : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function renderFavorites() {
     const grid = document.getElementById("nt-grid");
     if (!grid) return;
     grid.textContent = "";
-    const list = (items && items.length ? items : DEFAULT_FAVORITES).slice(0, 4);
-    for (const item of list) {
-      if (!item || !item.url || !/^https?:\/\//i.test(item.url)) continue;
+    favorites.slice(0, MAX_CUSTOM_PINS).forEach((item, idx) => {
+      const validUrl = safeHttpUrl(item.url);
+      if (!validUrl) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "nt-tile-wrap";
+      wrap.style.setProperty("--i", String(idx));
+
       const a = document.createElement("a");
       a.className = "nt-tile";
-      a.href = item.url;
-      a.title = item.url;
+      a.href = validUrl;
+      a.title = validUrl;
 
       const badge = document.createElement("span");
       badge.className = "nt-tile-badge";
       badge.setAttribute("aria-hidden", "true");
-      badge.textContent = initialLetter(item.label, item.url);
+      badge.textContent = initialLetter(item.label, validUrl);
 
       const label = document.createElement("span");
       label.className = "nt-tile-label";
-      label.textContent = item.label || item.url;
+      label.textContent = item.label || displayHost(validUrl);
 
-      a.append(badge, label);
-      grid.append(a);
+      const host = document.createElement("span");
+      host.className = "nt-tile-host";
+      host.textContent = displayHost(validUrl);
+
+      a.append(badge, label, host);
+
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "nt-tile-remove";
+      rm.setAttribute("aria-label", `Remove ${item.label || validUrl}`);
+      const xIc = document.createElement("span");
+      xIc.className = "nt-x-icon";
+      xIc.setAttribute("aria-hidden", "true");
+      rm.append(xIc);
+      rm.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        favorites.splice(idx, 1);
+        saveLocalPins();
+        renderFavorites();
+      });
+
+      wrap.append(a, rm);
+      grid.append(wrap);
+    });
+  }
+
+  function syncEngineButtons() {
+    document.querySelectorAll(".nt-engine").forEach((btn) => {
+      const isActive = btn.dataset.engine === activeEngine;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-checked", isActive ? "true" : "false");
+    });
+  }
+
+  function updateSearchHint() {
+    const input = document.getElementById("nt-search-input");
+    const hint = document.getElementById("nt-hint");
+    if (!input || !hint) return;
+    const raw = input.value.trim();
+    if (!raw) {
+      hint.textContent = "Local & private — no feeds or tracking";
+      return;
+    }
+    const resolved = resolveInput(raw);
+    if (!resolved) {
+      hint.textContent = "Enter a search query or web address";
+      return;
+    }
+    if (!raw.includes(" ") && (raw.includes(".") || raw.startsWith("http") || raw === "localhost")) {
+      hint.textContent = `Open ${displayHost(resolved) || resolved}`;
+    } else {
+      const engine = ENGINES[activeEngine] || ENGINES.ddg;
+      hint.textContent = `Press Enter to search on ${engine.name}`;
     }
   }
 
+  // Search form & engine toggles
   const form = document.getElementById("nt-search-form");
   const input = document.getElementById("nt-search-input");
   if (form && input) {
@@ -59,19 +202,119 @@
       const target = resolveInput(input.value);
       if (target) window.location.assign(target);
     });
+    input.addEventListener("input", updateSearchHint);
   }
 
-  renderFavorites(DEFAULT_FAVORITES);
-
-  // If flourish-launcher exported user pins to chrome/newtab-pins.json, show them.
-  fetch("newtab-pins.json")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (Array.isArray(data) && data.length > 0) {
-        renderFavorites(data);
-      }
-    })
-    .catch(() => {
-      // Keep calm defaults when no pin export is present.
+  document.querySelectorAll(".nt-engine").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.engine;
+      if (!id || !ENGINES[id]) return;
+      activeEngine = id;
+      try {
+        localStorage.setItem(STORAGE_ENGINE_KEY, activeEngine);
+      } catch (_) {}
+      syncEngineButtons();
+      updateSearchHint();
+      if (input) input.focus();
     });
+  });
+
+  // Keyboard shortcuts: "/" focuses search, "Escape" clears or closes add form
+  document.addEventListener("keydown", (ev) => {
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (ev.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+      ev.preventDefault();
+      if (input) input.focus();
+    } else if (ev.key === "Escape") {
+      const addForm = document.getElementById("nt-add-form");
+      if (addForm && !addForm.hidden) {
+        addForm.hidden = true;
+        document.getElementById("nt-add-toggle")?.setAttribute("aria-expanded", "false");
+      } else if (input && document.activeElement === input && input.value) {
+        input.value = "";
+        updateSearchHint();
+      }
+    }
+  });
+
+  // Add favorite form
+  const addToggle = document.getElementById("nt-add-toggle");
+  const addForm = document.getElementById("nt-add-form");
+  const addCancel = document.getElementById("nt-add-cancel");
+  const formError = document.getElementById("nt-form-error");
+  const labelInput = document.getElementById("nt-pin-label");
+  const urlInput = document.getElementById("nt-pin-url");
+
+  if (addToggle && addForm) {
+    addToggle.addEventListener("click", () => {
+      const next = addForm.hidden;
+      addForm.hidden = !next;
+      addToggle.setAttribute("aria-expanded", next ? "true" : "false");
+      if (formError) formError.hidden = true;
+      if (next && labelInput) labelInput.focus();
+    });
+    addCancel?.addEventListener("click", () => {
+      addForm.hidden = true;
+      addToggle.setAttribute("aria-expanded", "false");
+      if (formError) formError.hidden = true;
+    });
+    addForm.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const label = (labelInput?.value || "").trim();
+      const validUrl = safeHttpUrl(urlInput?.value || "");
+      if (!label) {
+        if (formError) {
+          formError.textContent = "Please enter a short label.";
+          formError.hidden = false;
+        }
+        return;
+      }
+      if (!validUrl) {
+        if (formError) {
+          formError.textContent = "Only valid http:// or https:// addresses without credentials are allowed.";
+          formError.hidden = false;
+        }
+        return;
+      }
+      if (favorites.length >= MAX_CUSTOM_PINS) {
+        favorites.pop();
+      }
+      favorites.push({ label, url: validUrl });
+      saveLocalPins();
+      renderFavorites();
+      addForm.reset();
+      addForm.hidden = true;
+      addToggle.setAttribute("aria-expanded", "false");
+      if (formError) formError.hidden = true;
+    });
+  }
+
+  // Initialize
+  updateClock();
+  setInterval(updateClock, 15000);
+  syncEngineButtons();
+  updateSearchHint();
+
+  const localPins = loadLocalPins();
+  if (localPins) {
+    favorites = localPins;
+    renderFavorites();
+  } else {
+    renderFavorites();
+    // If flourish-launcher exported user pins to chrome/newtab-pins.json, show them.
+    fetch("newtab-pins.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          const valid = data
+            .filter((item) => item && typeof item.label === "string" && safeHttpUrl(item.url))
+            .map((item) => ({ label: item.label.trim(), url: safeHttpUrl(item.url) }));
+          if (valid.length > 0) {
+            favorites = valid;
+            renderFavorites();
+          }
+        }
+      })
+      .catch(() => {});
+  }
 })();
