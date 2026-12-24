@@ -1,10 +1,10 @@
-/* Flourish (FinnOS Browser) — Animated Calm New Tab 2.0 Script (MIT)
- * Local-only: no telemetry, no external requests, no sponsored tiles. */
+/* Flourish (FinnOS Browser) — Minimal New Tab + Flowing Contour Canvas (MIT)
+ * Search engine comes strictly from Settings -> Search (flourish.settings.v2).
+ * Zero telemetry, zero external requests, pauses on hidden tabs & reduced motion. */
 (() => {
   "use strict";
 
   const STORAGE_PINS_KEY = "flourish.newtab.pins.v2";
-  const STORAGE_ENGINE_KEY = "flourish.newtab.engine.v1";
   const MAX_CUSTOM_PINS = 8;
 
   const DEFAULT_FAVORITES = [
@@ -17,15 +17,22 @@
   const ENGINES = {
     ddg: { name: "DuckDuckGo", tpl: (q) => `https://duckduckgo.com/?q=${encodeURIComponent(q)}` },
     startpage: { name: "Startpage", tpl: (q) => `https://www.startpage.com/sp/search?query=${encodeURIComponent(q)}` },
+    brave: { name: "Brave Search", tpl: (q) => `https://search.brave.com/search?q=${encodeURIComponent(q)}` },
+    qwant: { name: "Qwant", tpl: (q) => `https://www.qwant.com/?q=${encodeURIComponent(q)}` },
+    ecosia: { name: "Ecosia", tpl: (q) => `https://www.ecosia.org/search?q=${encodeURIComponent(q)}` },
     wiki: { name: "Wikipedia", tpl: (q) => `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(q)}` },
     github: { name: "GitHub", tpl: (q) => `https://github.com/search?q=${encodeURIComponent(q)}` },
   };
 
-  let activeEngine = "ddg";
-  try {
-    const savedEngine = localStorage.getItem(STORAGE_ENGINE_KEY);
-    if (savedEngine && ENGINES[savedEngine]) activeEngine = savedEngine;
-  } catch (_) {}
+  function getActiveEngine() {
+    try {
+      const cfg = window.FlourishTheme?.loadSettings?.();
+      if (cfg?.engine && ENGINES[cfg.engine]) return cfg.engine;
+      const legacy = localStorage.getItem("flourish.newtab.engine.v1");
+      if (legacy && ENGINES[legacy]) return legacy;
+    } catch (_) {}
+    return "ddg";
+  }
 
   let favorites = [...DEFAULT_FAVORITES];
 
@@ -53,7 +60,7 @@
       const normalized = safeHttpUrl(q);
       if (normalized) return normalized;
     }
-    const engine = ENGINES[activeEngine] || ENGINES.ddg;
+    const engine = ENGINES[getActiveEngine()] || ENGINES.ddg;
     return engine.tpl(q);
   }
 
@@ -72,14 +79,8 @@
 
   function updateClock() {
     const now = new Date();
-    const h = now.getHours();
-    const greetEl = document.getElementById("nt-greeting");
     const timeEl = document.getElementById("nt-time");
     const dateEl = document.getElementById("nt-date");
-    if (greetEl) {
-      greetEl.textContent =
-        h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
-    }
     if (timeEl) {
       timeEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
@@ -120,7 +121,6 @@
 
       const wrap = document.createElement("div");
       wrap.className = "nt-tile-wrap";
-      wrap.style.setProperty("--i", String(idx));
 
       const a = document.createElement("a");
       a.className = "nt-tile";
@@ -136,11 +136,7 @@
       label.className = "nt-tile-label";
       label.textContent = item.label || displayHost(validUrl);
 
-      const host = document.createElement("span");
-      host.className = "nt-tile-host";
-      host.textContent = displayHost(validUrl);
-
-      a.append(badge, label, host);
+      a.append(badge, label);
 
       const rm = document.createElement("button");
       rm.type = "button";
@@ -163,63 +159,150 @@
     });
   }
 
-  function syncEngineButtons() {
-    document.querySelectorAll(".nt-engine").forEach((btn) => {
-      const isActive = btn.dataset.engine === activeEngine;
-      btn.classList.toggle("is-active", isActive);
-      btn.setAttribute("aria-checked", isActive ? "true" : "false");
+  // Flowing contour-line canvas animation (subtle, architectural, accent-synced)
+  function startContourCanvas() {
+    const canvas = document.getElementById("nt-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = 0;
+    let pointerX = 0.5;
+    let pointerY = 0.5;
+    let targetX = 0.5;
+    let targetY = 0.5;
+    let t = 0;
+
+    function hexToRgb(hex) {
+      const m = /^#?([0-9a-f]{6})$/i.exec((hex || "").trim());
+      if (!m) return { r: 0, g: 102, b: 219 };
+      const v = m[1];
+      return {
+        r: parseInt(v.slice(0, 2), 16),
+        g: parseInt(v.slice(2, 4), 16),
+        b: parseInt(v.slice(4, 6), 16),
+      };
+    }
+
+    function accentRgb() {
+      const cs = getComputedStyle(document.documentElement);
+      return hexToRgb(cs.getPropertyValue("--finn-accent") || "#0066DB");
+    }
+
+    function isDark() {
+      const theme = document.documentElement.dataset.theme;
+      if (theme === "dark") return true;
+      if (theme === "light") return false;
+      return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, width, height);
+      const { r, g, b } = accentRgb();
+      const dark = isDark();
+      const lines = 12;
+      const baseAlpha = dark ? 0.14 : 0.10;
+      const step = 18;
+      const px = (pointerX - 0.5) * 42;
+      const py = (pointerY - 0.5) * 28;
+
+      ctx.lineWidth = 1.1;
+
+      for (let i = 0; i < lines; i += 1) {
+        const ratio = i / (lines - 1);
+        const yBase = height * (0.18 + ratio * 0.68) + py * (ratio - 0.5);
+        const ampA = 22 + Math.sin(i * 0.7) * 14;
+        const ampB = 12 + Math.cos(i * 0.9) * 8;
+        const alpha = baseAlpha * (1 - Math.abs(ratio - 0.52) * 0.85);
+        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+
+        ctx.beginPath();
+        for (let x = -20; x <= width + 20; x += step) {
+          const nx = x / Math.max(width, 640);
+          const wave =
+            Math.sin(nx * 3.1 + t * 0.42 + i * 0.42 + px * 0.008) * ampA +
+            Math.cos(nx * 5.2 - t * 0.28 + i * 0.25) * ampB;
+          const y = yBase + wave;
+          if (x === -20) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function tick() {
+      pointerX += (targetX - pointerX) * 0.04;
+      pointerY += (targetY - pointerY) * 0.04;
+      t += 0.012;
+      drawFrame();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    resize();
+    drawFrame();
+
+    window.addEventListener("resize", () => {
+      resize();
+      if (reduce) drawFrame();
     });
-  }
 
-  function updateSearchHint() {
-    const input = document.getElementById("nt-search-input");
-    const hint = document.getElementById("nt-hint");
-    if (!input || !hint) return;
-    const raw = input.value.trim();
-    if (!raw) {
-      hint.textContent = "Press / to search";
-      return;
-    }
-    const resolved = resolveInput(raw);
-    if (!resolved) {
-      hint.textContent = "Enter a search query or web address";
-      return;
-    }
-    if (!raw.includes(" ") && (raw.includes(".") || raw.startsWith("http") || raw === "localhost")) {
-      hint.textContent = `Open ${displayHost(resolved) || resolved}`;
-    } else {
-      const engine = ENGINES[activeEngine] || ENGINES.ddg;
-      hint.textContent = `Press Enter to search on ${engine.name}`;
+    if (!reduce) {
+      window.addEventListener("pointermove", (e) => {
+        targetX = e.clientX / Math.max(width, 1);
+        targetY = e.clientY / Math.max(height, 1);
+      }, { passive: true });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          cancelAnimationFrame(rafId);
+        } else {
+          rafId = requestAnimationFrame(tick);
+        }
+      });
+
+      rafId = requestAnimationFrame(tick);
     }
   }
 
-  // Search form & engine toggles
+  // Search form (engine configured in Settings -> Search)
   const form = document.getElementById("nt-search-form");
   const input = document.getElementById("nt-search-input");
+  function syncPlaceholder() {
+    if (!input) return;
+    const eng = ENGINES[getActiveEngine()] || ENGINES.ddg;
+    input.placeholder = `Search ${eng.name} or enter an address`;
+  }
+  syncPlaceholder();
+
   if (form && input) {
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
       const target = resolveInput(input.value);
       if (target) window.location.assign(target);
     });
-    input.addEventListener("input", updateSearchHint);
   }
 
-  document.querySelectorAll(".nt-engine").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.engine;
-      if (!id || !ENGINES[id]) return;
-      activeEngine = id;
-      try {
-        localStorage.setItem(STORAGE_ENGINE_KEY, activeEngine);
-      } catch (_) {}
-      syncEngineButtons();
-      updateSearchHint();
-      if (input) input.focus();
-    });
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === "flourish.settings.v2" || ev.key === "flourish.newtab.engine.v1") {
+      syncPlaceholder();
+      window.FlourishTheme?.applyTheme?.();
+    }
   });
 
-  // Keyboard shortcuts: "/" focuses search, "Escape" clears or closes add form
+  // Keyboard shortcuts
   document.addEventListener("keydown", (ev) => {
     const tag = (document.activeElement && document.activeElement.tagName) || "";
     if (ev.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
@@ -232,7 +315,6 @@
         document.getElementById("nt-add-toggle")?.setAttribute("aria-expanded", "false");
       } else if (input && document.activeElement === input && input.value) {
         input.value = "";
-        updateSearchHint();
       }
     }
   });
@@ -264,21 +346,19 @@
       const validUrl = safeHttpUrl(urlInput?.value || "");
       if (!label) {
         if (formError) {
-          formError.textContent = "Please enter a short label.";
+          formError.textContent = "Enter a short name.";
           formError.hidden = false;
         }
         return;
       }
       if (!validUrl) {
         if (formError) {
-          formError.textContent = "Only valid http:// or https:// addresses without credentials are allowed.";
+          formError.textContent = "Use a valid http:// or https:// address.";
           formError.hidden = false;
         }
         return;
       }
-      if (favorites.length >= MAX_CUSTOM_PINS) {
-        favorites.pop();
-      }
+      if (favorites.length >= MAX_CUSTOM_PINS) favorites.pop();
       favorites.push({ label, url: validUrl });
       saveLocalPins();
       renderFavorites();
@@ -289,18 +369,18 @@
     });
   }
 
-  // Initialize
+  // Respect Settings -> Home toggles
   try {
     const cfg = window.FlourishTheme?.loadSettings?.() || {};
-    const clockEl = document.querySelector(".nt-clock");
-    const favSection = document.querySelector(".nt-favorites");
+    const clockEl = document.getElementById("nt-clock");
+    const favSection = document.getElementById("nt-favorites");
     if (clockEl && cfg.showClock === false) clockEl.hidden = true;
     if (favSection && cfg.showFavorites === false) favSection.hidden = true;
   } catch (_) {}
+
   updateClock();
   setInterval(updateClock, 15000);
-  syncEngineButtons();
-  updateSearchHint();
+  startContourCanvas();
 
   const localPins = loadLocalPins();
   if (localPins) {
@@ -308,7 +388,6 @@
     renderFavorites();
   } else {
     renderFavorites();
-    // If flourish-launcher exported user pins to chrome/newtab-pins.json, show them.
     fetch("newtab-pins.json")
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {

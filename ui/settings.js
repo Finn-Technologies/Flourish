@@ -104,12 +104,74 @@
     toastTimer = setTimeout(() => el.classList.remove("is-show"), 1800);
   }
 
+  function emitLivePref(pref, value) {
+    try {
+      document.dispatchEvent(new CustomEvent("flourish:set-pref", {
+        bubbles: true,
+        detail: { pref, value },
+      }));
+    } catch (_) {}
+  }
+
+  function syncLivePrefsToGecko() {
+    const dohMap = { default: 2, increased: 3, off: 5 };
+    const autoplayMap = { "block-audio": 1, "block-all": 5, allow: 0 };
+    const proxyMap = { system: 5, direct: 0, auto: 4, manual: 1 };
+    const entries = [
+      ["sidebar.verticalTabs", state.layout === "sidebar"],
+      ["sidebar.position_start", state.sidebarSide !== "right"],
+      ["sidebar.expandOnHover", !!state.expandOnHover],
+      ["browser.startup.page", state.startup === "restore" ? 3 : state.startup === "blank" ? 0 : 1],
+      ["browser.tabs.splitView.enabled", !!state.splitView],
+      ["browser.ml.linkPreview.enabled", !!state.linkPreview],
+      ["browser.ml.linkPreview.longPress", state.previewTrigger !== "shift"],
+      ["browser.ml.linkPreview.longPressMs", Number(state.longPressMs) || 650],
+      ["browser.ml.linkPreview.shift", state.previewTrigger !== "longpress"],
+      ["browser.tabs.loadInBackground", !state.switchToNewTab],
+      ["browser.tabs.warnOnClose", !!state.warnCloseTabs],
+      ["browser.ctrlTab.sortByRecentlyUsed", !!state.ctrlTabMru],
+      ["privacy.userContext.enabled", !!state.containers],
+      ["browser.tabs.unloadOnLowMemory", !!state.tabUnload],
+      ["browser.urlbar.trimURLs", !!state.trimUrls],
+      ["browser.search.suggest.enabled", !!state.searchSuggestions],
+      ["browser.urlbar.suggest.history", !!state.suggestHistory],
+      ["browser.urlbar.suggest.bookmark", !!state.suggestBookmarks],
+      ["browser.urlbar.suggest.openpage", !!state.suggestOpenTabs],
+      ["general.smoothScroll", !!state.smoothScroll],
+      ["media.videocontrols.picture-in-picture.video-toggle.enabled", !!state.pipEnabled],
+      ["media.autoplay.default", autoplayMap[state.autoplay] ?? 1],
+      ["media.eme.enabled", !!state.drmEnabled],
+      ["layout.spellcheckDefault", state.spellcheck ? 1 : 0],
+      ["layers.acceleration.disabled", !state.hwAccel],
+      ["network.proxy.type", proxyMap[state.proxyMode] ?? 5],
+      ["network.trr.mode", dohMap[state.dohMode] ?? 2],
+      ["browser.contentblocking.category", String(state.etpMode || "strict")],
+      ["privacy.globalprivacycontrol.enabled", !!state.gpc],
+      ["dom.security.https_only_mode", state.httpsOnly === "all"],
+      ["dom.security.https_only_mode_pbm", state.httpsOnly !== "off"],
+      ["privacy.sanitize.sanitizeOnShutdown", !!state.clearCookiesOnExit],
+      ["dom.disable_open_during_load", !!state.blockPopups],
+      ["permissions.default.desktop-notification", state.blockNotifications ? 2 : 0],
+      ["signon.rememberSignons", !!state.savePasswords],
+      ["signon.autofillForms", !!state.autofillLogins],
+      ["signon.generation.enabled", !!state.generatePasswords],
+      ["browser.download.useDownloadDir", !state.askSave],
+      ["browser.translations.enable", !!state.translate],
+      ["accessibility.browsewithcaret", !!state.caretBrowsing],
+      ["layout.css.always_underline_links", !!state.underlineLinks],
+    ];
+    for (const [pref, value] of entries) {
+      emitLivePref(pref, value);
+    }
+  }
+
   function persist(msg) {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
       localStorage.setItem("flourish.newtab.engine.v1", state.engine);
     } catch (_) {}
     if (window.FlourishTheme) window.FlourishTheme.applyTheme(state);
+    syncLivePrefsToGecko();
     if (msg) showToast(msg);
   }
 

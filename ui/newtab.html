@@ -10,6 +10,8 @@
   <script src="theme.js"></script>
 </head>
 <body>
+  <canvas class="nt-canvas" id="nt-canvas" aria-hidden="true"></canvas>
+
   <nav class="nt-corner" aria-label="Browser tools">
     <a class="nt-icon-btn" href="downloads.html" title="Downloads" aria-label="Downloads">
       <span class="nt-ic nt-ic-download" aria-hidden="true"></span>
@@ -22,10 +24,10 @@
   <main class="nt-shell" aria-label="New Tab">
     <header class="nt-head nt-enter" style="--d: 0">
       <div class="nt-brand">
-        <img class="nt-mark" src="brand/flourish-mark.svg" alt="" width="34" height="34">
+        <img class="nt-mark" src="brand/flourish-mark.svg" alt="" width="30" height="30">
         <span class="nt-wordmark">Flourish</span>
       </div>
-      <div class="nt-clock">
+      <div class="nt-clock" id="nt-clock">
         <span class="nt-time" id="nt-time">--:--</span>
         <span class="nt-date" id="nt-date"></span>
       </div>
@@ -47,24 +49,15 @@
           <span class="nt-go-icon" aria-hidden="true"></span>
         </button>
       </form>
-
-      <div class="nt-search-meta">
-        <div class="nt-engines" id="nt-engines" role="radiogroup" aria-label="Search engine">
-          <button type="button" class="nt-engine is-active" data-engine="ddg" role="radio" aria-checked="true">DuckDuckGo</button>
-          <button type="button" class="nt-engine" data-engine="startpage" role="radio" aria-checked="false">Startpage</button>
-          <button type="button" class="nt-engine" data-engine="wiki" role="radio" aria-checked="false">Wikipedia</button>
-          <button type="button" class="nt-engine" data-engine="github" role="radio" aria-checked="false">GitHub</button>
-        </div>
-        <span class="nt-hint" id="nt-hint">Press / to search</span>
-      </div>
     </section>
 
-    <section class="nt-favorites nt-enter" style="--d: 2" aria-label="Favorites">
-      <div class="nt-section-head">
-        <span class="nt-section-title">Favorites</span>
-        <button type="button" class="nt-text-btn" id="nt-add-toggle" aria-expanded="false" aria-controls="nt-add-form">
+    <section class="nt-favorites nt-enter" id="nt-favorites" style="--d: 2" aria-label="Favorites">
+      <div class="nt-grid" id="nt-grid"></div>
+
+      <div class="nt-fav-bar">
+        <button type="button" class="nt-add-trigger" id="nt-add-toggle" aria-expanded="false" aria-controls="nt-add-form">
           <span class="nt-plus-icon" aria-hidden="true"></span>
-          <span>Add site</span>
+          <span>Add favorite</span>
         </button>
       </div>
 
@@ -75,8 +68,6 @@
         <button type="button" class="nt-mini-btn" id="nt-add-cancel">Cancel</button>
         <span class="nt-form-error" id="nt-form-error" role="alert" hidden></span>
       </form>
-
-      <div class="nt-grid" id="nt-grid"></div>
     </section>
   </main>
 

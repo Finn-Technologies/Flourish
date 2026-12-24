@@ -141,6 +141,15 @@ def main() -> int:
     if brand_src.is_dir():
         shutil.copytree(brand_src, chrome_dir / "brand", dirs_exist_ok=True)
 
+    # Install Layer B autoconfig bootstrap into the pinned runtime dir
+    rt_dir = ff.parent
+    ac_src = ROOT / "bridge" / "autoconfig.js"
+    cfg_src = ROOT / "bridge" / "flourish.cfg"
+    if ac_src.is_file() and cfg_src.is_file() and os.access(rt_dir, os.W_OK):
+        (rt_dir / "defaults" / "pref").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ac_src, rt_dir / "defaults" / "pref" / "autoconfig.js")
+        shutil.copy2(cfg_src, rt_dir / "flourish.cfg")
+
     # Enable Marionette strictly on this isolated test profile
     with (profile_dir / "user.js").open("a") as f:
         f.write(f'\nuser_pref("marionette.port", {port});\n')
@@ -310,6 +319,16 @@ def main() -> int:
                     const onboardingSynced = hasChromeFile("onboarding.html");
                     const downloadsSynced = hasChromeFile("downloads.html");
                     const settingsSynced = hasChromeFile("settings.html");
+                    const layerBActive = document.documentElement.getAttribute("data-flourish-layer-b") === "1";
+                    let aboutNewTabOverridden = false;
+                    let bridgeSettingsUri = "";
+                    try {
+                        const { AboutNewTab } = ChromeUtils.importESModule("resource:///modules/AboutNewTab.sys.mjs");
+                        aboutNewTabOverridden = (AboutNewTab.newTabURL || "").endsWith("/chrome/newtab.html");
+                        bridgeSettingsUri = window.__flourishBridgeStatus?.settingsUri || "";
+                    } catch (e) {
+                        aboutNewTabOverridden = false;
+                    }
 
                     return {
                         appVersion: Services.appinfo.version,
@@ -344,6 +363,9 @@ def main() -> int:
                         onboardingSynced,
                         downloadsSynced,
                         settingsSynced,
+                        layerBActive,
+                        aboutNewTabOverridden,
+                        bridgeSettingsUri,
                         initialTabs,
                         countBeforeToggle,
                         countVertical,
@@ -388,6 +410,9 @@ def main() -> int:
         check("Phase 5 onboarding.html synced to profile", result["onboardingSynced"] is True)
         check("Phase 5 downloads.html synced to profile", result["downloadsSynced"] is True)
         check("Phase 5 settings.html synced to profile", result["settingsSynced"] is True)
+        check("Layer B autoconfig active", result["layerBActive"] is True)
+        check("Ctrl+T AboutNewTab routed to Flourish newtab.html", result["aboutNewTabOverridden"] is True)
+        check("openPreferences routed to Flourish settings.html", (result["bridgeSettingsUri"] or "").endswith("/chrome/settings.html"), result["bridgeSettingsUri"])
         check(
             "Classic <-> Sidebar layout marker switches cleanly",
             "classic" in (result["layoutClassic"] or "") and "sidebar" in (result["layoutSidebar"] or ""),

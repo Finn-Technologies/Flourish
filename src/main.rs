@@ -456,6 +456,18 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
 
+    // Install Layer B autoconfig bootstrap into the pinned runtime dir
+    if let Some(rt_dir) = runtime_bin.parent() {
+        let pref_dir = rt_dir.join("defaults").join("pref");
+        let ac_src = root.join("bridge").join("autoconfig.js");
+        let cfg_src = root.join("bridge").join("flourish.cfg");
+        if ac_src.is_file() && cfg_src.is_file() {
+            let _ = fs::create_dir_all(&pref_dir);
+            let _ = fs::copy(&ac_src, pref_dir.join("autoconfig.js"));
+            let _ = fs::copy(&cfg_src, rt_dir.join("flourish.cfg"));
+        }
+    }
+
     let mut cmd = Command::new(&runtime_bin);
     cmd.arg("--no-remote")
         .arg("--profile")

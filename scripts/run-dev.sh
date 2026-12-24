@@ -79,8 +79,30 @@ elif [[ "$LAYOUT_OVERRIDE" == "classic" ]]; then
   printf '\nuser_pref("sidebar.verticalTabs", false);\n' >> "$PROFILE_DIR/user.js"
 fi
 cp "$ROOT/ui/tokens.css" "$PROFILE_DIR/chrome/tokens.css"
+cp "$ROOT/ui/theme.js" "$PROFILE_DIR/chrome/theme.js"
 cp "$ROOT/ui/userChrome.css" "$PROFILE_DIR/chrome/userChrome.css"
 cp "$ROOT/ui/userContent.css" "$PROFILE_DIR/chrome/userContent.css"
+for ui_f in newtab.html newtab.css newtab.js settings.html settings.css settings.js error.html error.css error.js onboarding.html onboarding.css onboarding.js downloads.html downloads.css downloads.js; do
+  if [[ -f "$ROOT/ui/$ui_f" ]]; then
+    cp "$ROOT/ui/$ui_f" "$PROFILE_DIR/chrome/$ui_f"
+  fi
+done
+if [[ -d "$ROOT/ui/icons" ]]; then
+  mkdir -p "$PROFILE_DIR/chrome/icons"
+  cp "$ROOT/ui/icons/"* "$PROFILE_DIR/chrome/icons/"
+fi
+if [[ -d "$ROOT/ui/brand" ]]; then
+  mkdir -p "$PROFILE_DIR/chrome/brand"
+  cp "$ROOT/ui/brand/"* "$PROFILE_DIR/chrome/brand/"
+fi
+
+# Install Layer B autoconfig bootstrap (routes Ctrl+T -> newtab.html & Settings -> settings.html)
+RT_DIR="$(dirname "$RUNTIME_BIN")"
+if [[ -f "$ROOT/bridge/autoconfig.js" && -f "$ROOT/bridge/flourish.cfg" && -w "$RT_DIR" ]]; then
+  mkdir -p "$RT_DIR/defaults/pref"
+  cp "$ROOT/bridge/autoconfig.js" "$RT_DIR/defaults/pref/autoconfig.js"
+  cp "$ROOT/bridge/flourish.cfg" "$RT_DIR/flourish.cfg"
+fi
 
 export MOZ_ENABLE_WAYLAND="${MOZ_ENABLE_WAYLAND:-1}"
 export MOZ_DISABLE_RDD_SANDBOX="${MOZ_DISABLE_RDD_SANDBOX:-0}"
