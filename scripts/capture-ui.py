@@ -132,10 +132,23 @@ def main() -> int:
         shutil.copy2(ROOT / "ui" / "tokens.css", chrome / "tokens.css")
         shutil.copy2(ROOT / "ui" / "userChrome.css", chrome / "userChrome.css")
         shutil.copy2(ROOT / "ui" / "userContent.css", chrome / "userContent.css")
-        for nt_file in ("newtab.html", "newtab.css", "newtab.js"):
-            src_nt = ROOT / "ui" / nt_file
-            if src_nt.is_file():
-                shutil.copy2(src_nt, chrome / nt_file)
+        for ui_file in (
+            "newtab.html",
+            "newtab.css",
+            "newtab.js",
+            "error.html",
+            "error.css",
+            "error.js",
+            "onboarding.html",
+            "onboarding.css",
+            "onboarding.js",
+            "downloads.html",
+            "downloads.css",
+            "downloads.js",
+        ):
+            src_ui = ROOT / "ui" / ui_file
+            if src_ui.is_file():
+                shutil.copy2(src_ui, chrome / ui_file)
         icons_src = ROOT / "ui" / "icons"
         if icons_src.is_dir():
             shutil.copytree(icons_src, chrome / "icons", dirs_exist_ok=True)

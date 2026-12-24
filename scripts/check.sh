@@ -8,7 +8,7 @@ pass() { printf "PASS  %s\n" "$1"; }
 fail() { printf "FAIL  %s\n" "$1" >&2; FAIL=1; }
 
 # 1. Required files and license separation
-for f in LICENSE NOTICE CREDITS README.md Cargo.toml src/main.rs src/url.rs upstream/runtime.lock.json patches/series bridge/bridge.manifest.json bridge/policies.json bridge/user.js ui/tokens.css ui/userChrome.css ui/userContent.css config/mozconfig.artifact config/mozconfig.x86_64 config/mozconfig.aarch64 docs/BUILD_PATHS.md .github/workflows/ci.yml scripts/build-artifact.sh scripts/sync-tokens.py scripts/test-bridge.py; do
+for f in LICENSE NOTICE CREDITS README.md Cargo.toml src/main.rs src/url.rs src/system.rs src/native_host.rs upstream/runtime.lock.json patches/series bridge/bridge.manifest.json bridge/policies.json bridge/user.js ui/tokens.css ui/userChrome.css ui/userContent.css ui/newtab.html ui/newtab.css ui/newtab.js ui/error.html ui/error.css ui/error.js ui/onboarding.html ui/onboarding.css ui/onboarding.js ui/downloads.html ui/downloads.css ui/downloads.js packaging/org.finnos.Flourish.desktop packaging/native-messaging/org.finnos.flourish.json config/mozconfig.artifact config/mozconfig.x86_64 config/mozconfig.aarch64 docs/BUILD_PATHS.md docs/PHASE_5_SYSTEM_INTEGRATION.md docs/FINNUI_GECKO_GATE.md .github/workflows/ci.yml scripts/build-artifact.sh scripts/install-desktop.sh scripts/sync-tokens.py scripts/test-bridge.py; do
   if [[ -f "$ROOT/$f" ]]; then
     pass "exists: $f"
   else
@@ -17,7 +17,7 @@ for f in LICENSE NOTICE CREDITS README.md Cargo.toml src/main.rs src/url.rs upst
 done
 
 # 2. JSON validation
-for j in upstream/runtime.lock.json bridge/bridge.manifest.json bridge/policies.json; do
+for j in upstream/runtime.lock.json bridge/bridge.manifest.json bridge/policies.json packaging/native-messaging/org.finnos.flourish.json; do
   if jq empty "$ROOT/$j" >/dev/null 2>&1; then
     pass "valid JSON: $j"
   else

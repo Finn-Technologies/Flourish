@@ -1,0 +1,29 @@
+[Desktop Entry]
+Type=Application
+Name=Flourish
+GenericName=Web Browser
+Comment=FinnOS Browser built on Mozilla Firefox / Gecko
+Exec=flourish-launcher %u
+Icon=org.finnos.Flourish
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;application/rdf+xml;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/about;
+StartupNotify=true
+StartupWMClass=flourish
+Actions=new-window;new-private-window;layout-classic;layout-sidebar;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=flourish-launcher
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Exec=flourish-launcher -- --private-window
+
+[Desktop Action layout-classic]
+Name=Open with Classic Tabs
+Exec=flourish-launcher --layout classic
+
+[Desktop Action layout-sidebar]
+Name=Open with Sidebar Tabs
+Exec=flourish-launcher --layout sidebar

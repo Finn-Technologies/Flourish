@@ -113,10 +113,23 @@ def main() -> int:
     shutil.copy2(ROOT / "ui" / "tokens.css", chrome_dir / "tokens.css")
     shutil.copy2(ROOT / "ui" / "userChrome.css", chrome_dir / "userChrome.css")
     shutil.copy2(ROOT / "ui" / "userContent.css", chrome_dir / "userContent.css")
-    for nt_file in ("newtab.html", "newtab.css", "newtab.js"):
-        src_nt = ROOT / "ui" / nt_file
-        if src_nt.is_file():
-            shutil.copy2(src_nt, chrome_dir / nt_file)
+    for ui_file in (
+        "newtab.html",
+        "newtab.css",
+        "newtab.js",
+        "error.html",
+        "error.css",
+        "error.js",
+        "onboarding.html",
+        "onboarding.css",
+        "onboarding.js",
+        "downloads.html",
+        "downloads.css",
+        "downloads.js",
+    ):
+        src_ui = ROOT / "ui" / ui_file
+        if src_ui.is_file():
+            shutil.copy2(src_ui, chrome_dir / ui_file)
     icons_src = ROOT / "ui" / "icons"
     if icons_src.is_dir():
         shutil.copytree(icons_src, chrome_dir / "icons", dirs_exist_ok=True)
@@ -280,12 +293,18 @@ def main() -> int:
                         tabLifecycleOk = false;
                     }
 
-                    // Phase 4: Calm Flourish New Tab page exists in profile chrome/
+                    // Phase 4 & 5: Flourish custom UI pages exist in profile chrome/
                     const profDir = Services.dirsvc.get("ProfD", Ci.nsIFile);
-                    const ntFile = profDir.clone();
-                    ntFile.append("chrome");
-                    ntFile.append("newtab.html");
-                    const newtabSynced = ntFile.exists();
+                    const hasChromeFile = (name) => {
+                        const f = profDir.clone();
+                        f.append("chrome");
+                        f.append(name);
+                        return f.exists();
+                    };
+                    const newtabSynced = hasChromeFile("newtab.html");
+                    const errorSynced = hasChromeFile("error.html");
+                    const onboardingSynced = hasChromeFile("onboarding.html");
+                    const downloadsSynced = hasChromeFile("downloads.html");
 
                     return {
                         appVersion: Services.appinfo.version,
@@ -313,6 +332,9 @@ def main() -> int:
                         tabLifecycleOk,
                         navReady,
                         newtabSynced,
+                        errorSynced,
+                        onboardingSynced,
+                        downloadsSynced,
                         initialTabs,
                         countBeforeToggle,
                         countVertical,
@@ -351,6 +373,9 @@ def main() -> int:
         check("Phase 4 tab lifecycle (duplicate/remove)", result["tabLifecycleOk"] is True)
         check("Phase 4 navigation controls (back/forward/reload)", result["navReady"] is True)
         check("Phase 4 calm Flourish newtab.html synced to profile", result["newtabSynced"] is True)
+        check("Phase 5 error.html synced to profile", result["errorSynced"] is True)
+        check("Phase 5 onboarding.html synced to profile", result["onboardingSynced"] is True)
+        check("Phase 5 downloads.html synced to profile", result["downloadsSynced"] is True)
         check(
             "Classic <-> Sidebar layout marker switches cleanly",
             "classic" in (result["layoutClassic"] or "") and "sidebar" in (result["layoutSidebar"] or ""),

@@ -14,8 +14,12 @@ Source of truth: `Floursih/firefoxport/FINNOS_BROWSER_UX_AND_FEATURE_CONCEPT.md`
 | Bookmarks & History | Native Gecko sidebar tools (`sidebar.main.tools = "history,bookmarks,passwords"`) |
 | Download Manager | Native Gecko `Downloads.sys.mjs` + styled `about:downloads` (`ui/userContent.css`) |
 | Find in Page (`Ctrl+F`), Private Window, Permissions, Extensions, Passwords, Tracking Protection | Native Gecko services (XDG Desktop Portal enabled in `bridge/user.js`) |
-| Calm New Tab page | Own calm HTML page (`ui/newtab.html`, `newtab.css`, `newtab.js`) with Flourish mark, wordmark, local search/URL input & 4 favorite slots exported from `flourish-pins.tsv` → `chrome/newtab-pins.json` (`src/main.rs`) |
-| Automated Phase 4 verification | `scripts/test-bridge.py` (**26/26** Marionette checks: navigation, tab duplicate/remove, `PlacesUtils` bookmarks & history, `Downloads.sys.mjs`, `AddonManager.sys.mjs`, `newtab.html`) + `cargo test --offline` |
+| Calm New Tab 2.0 page | Animated calm HTML page (`ui/newtab.html`, `newtab.css`, `newtab.js`) with ambient orb backdrop (`prefers-reduced-motion: reduce` → `0ms`), live clock/greeting, search engine switcher (DuckDuckGo, Startpage, Wikipedia, GitHub), interactive favorites + `flourish-pins.tsv` → `chrome/newtab-pins.json`, shortcut dock (`src/main.rs`) |
+| Unified Error Pages (10 states) | `ui/error.html`, `error.css`, `error.js` + 7 MIT SVGs in `ui/brand/error-*.svg` covering `offline`, `dns`, `refused`, `timeout`, `reset`, `tls`, `blocked`, `http5xx`, `http404`, `crash` |
+| Onboarding (Classic vs. Sidebar) | `ui/onboarding.html`, `onboarding.css`, `onboarding.js` with accurate miniature previews of both layouts over the shared `gBrowser` model |
+| Download Manager UI + native backend | `ui/downloads.html`, `downloads.css`, `downloads.js` (popover + full page preview, explicit delete confirmation separated from list removal; live backend remains `Downloads.sys.mjs`) |
+| Phase 5 system integration | `src/system.rs` (`--system-check [--json]`), `src/native_host.rs` (`--native-host` 4-byte LE JSON framing), `packaging/org.finnos.Flourish.desktop`, `packaging/native-messaging/org.finnos.flourish.json`, `scripts/install-desktop.sh` (`docs/PHASE_5_SYSTEM_INTEGRATION.md`, `docs/FINNUI_GECKO_GATE.md`) |
+| Automated Phase 4 & 5 verification | `scripts/test-bridge.py` (Marionette checks: navigation, tab duplicate/remove, `PlacesUtils` bookmarks & history, `Downloads.sys.mjs`, `AddonManager.sys.mjs`, synced UI pages, Wayland/portals) + `cargo test --offline` |
 
 ## 2. Removed / Disabled Out-of-Scope Firefox Features
 

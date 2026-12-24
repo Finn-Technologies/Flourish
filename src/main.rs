@@ -5,6 +5,8 @@
 //! selection) while delegating web rendering, downloads, permissions and
 //! extensions to the pinned Mozilla Firefox / Gecko runtime.
 
+mod native_host;
+mod system;
 mod url;
 
 use std::env;
@@ -133,6 +135,15 @@ fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io:
         "newtab.html",
         "newtab.css",
         "newtab.js",
+        "error.html",
+        "error.css",
+        "error.js",
+        "onboarding.html",
+        "onboarding.css",
+        "onboarding.js",
+        "downloads.html",
+        "downloads.css",
+        "downloads.js",
     ] {
         let src = root.join("ui").join(file);
         if src.is_file() {
@@ -197,7 +208,10 @@ fn print_help() {
            flourish --validate-url <url>\n\
            flourish --list-pins\n\
            flourish --pin <1-4> <label> <url>\n\
-           flourish --unpin <1-4>"
+           flourish --unpin <1-4>\n\
+           flourish --system-check [--json]\n\
+           flourish --native-host\n\
+           flourish --sync-profile"
     );
 }
 
@@ -260,6 +274,39 @@ fn main() -> ExitCode {
             "--dry-run" => {
                 dry_run = true;
                 i += 1;
+            }
+            "--system-check" => {
+                let report = system::probe_system();
+                let as_json = args.get(i + 1).is_some_and(|s| s == "--json");
+                if as_json {
+                    println!("{}", system::report_to_json(&report, &json_escape));
+                } else {
+                    print!("{}", system::format_human_report(&report));
+                }
+                return ExitCode::SUCCESS;
+            }
+            "--native-host" => {
+                return match native_host::run_stdio_loop() {
+                    Ok(()) => ExitCode::SUCCESS,
+                    Err(err) => {
+                        eprintln!("native host error: {err}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "--sync-profile" => {
+                let root = project_root();
+                let target = profile_override.unwrap_or_else(|| root.join(".profile-dev"));
+                return match sync_profile(&root, &target, layout) {
+                    Ok(()) => {
+                        println!("synced profile: {} (layout={})", target.display(), layout.as_str());
+                        ExitCode::SUCCESS
+                    }
+                    Err(err) => {
+                        eprintln!("error syncing profile {}: {err}", target.display());
+                        ExitCode::FAILURE
+                    }
+                };
             }
             "--validate-url" => {
                 let Some(raw) = args.get(i + 1) else {

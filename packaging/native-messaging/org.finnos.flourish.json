@@ -1,0 +1,9 @@
+{
+  "name": "org.finnos.flourish",
+  "description": "FinnOS Browser (Flourish) Native Messaging Host",
+  "path": "/usr/bin/flourish-native-host",
+  "type": "stdio",
+  "allowed_extensions": [
+    "finnos-integration@finn-os.org"
+  ]
+}
