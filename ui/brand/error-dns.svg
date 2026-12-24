@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" fill="none">
+  <!-- Flourish DNS/server-not-found illustration (MIT) -->
+  <circle cx="84" cy="68" r="38" stroke="#6B7280" stroke-width="2.5" stroke-opacity="0.45" fill="#0066DB" fill-opacity="0.06"/>
+  <ellipse cx="84" cy="68" rx="18" ry="38" stroke="#6B7280" stroke-width="2" stroke-opacity="0.35"/>
+  <line x1="46" y1="68" x2="122" y2="68" stroke="#6B7280" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="122" cy="96" r="20" fill="#0066DB" fill-opacity="0.12" stroke="#0066DB" stroke-width="2.5"/>
+  <path d="M116.5 91.5C116.5 88.4 119 86.2 122.2 86.2C125.4 86.2 127.8 88.1 127.8 90.9C127.8 93.4 126.1 94.6 124 95.6C122.7 96.2 122 97.1 122 98.8" stroke="#0066DB" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="122" cy="105" r="2.2" fill="#0066DB"/>
+</svg>

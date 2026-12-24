@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" fill="none">
+  <!-- Flourish blocked/dangerous site illustration (MIT) -->
+  <path d="M90 18L134 36V68C134 96.5 115.2 114.6 90 124C64.8 114.6 46 96.5 46 68V36L90 18Z" stroke="#DC2626" stroke-width="3" stroke-linejoin="round" fill="#DC2626" fill-opacity="0.08"/>
+  <circle cx="90" cy="70" r="21" stroke="#DC2626" stroke-width="3"/>
+  <line x1="75.5" y1="84.5" x2="104.5" y2="55.5" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+</svg>

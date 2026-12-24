@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" fill="none">
+  <!-- Flourish tab crash illustration (MIT) -->
+  <rect x="24" y="24" width="132" height="92" rx="14" stroke="#6B7280" stroke-width="2.5" stroke-opacity="0.45" fill="#DC2626" fill-opacity="0.05"/>
+  <line x1="24" y1="46" x2="156" y2="46" stroke="#6B7280" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="38" cy="35" r="3" fill="#6B7280" fill-opacity="0.45"/>
+  <circle cx="49" cy="35" r="3" fill="#6B7280" fill-opacity="0.35"/>
+  <path d="M68 68L80 80M80 68L68 80" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M100 68L112 80M112 68L100 80" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M72 99C77 92 84 90 90 90C96 90 103 92 108 99" stroke="#6B7280" stroke-width="3" stroke-linecap="round" stroke-opacity="0.7"/>
+</svg>

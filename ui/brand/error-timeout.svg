@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" fill="none">
+  <!-- Flourish timeout illustration (MIT) -->
+  <circle cx="90" cy="70" r="42" stroke="#6B7280" stroke-width="2.5" stroke-opacity="0.4" fill="#B45309" fill-opacity="0.06"/>
+  <path d="M90 28A42 42 0 0 1 132 70" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="90" y1="70" x2="90" y2="46" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="90" y1="70" x2="108" y2="82" stroke="#6B7280" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="90" cy="70" r="4" fill="#B45309"/>
+  <line x1="68" y1="20" x2="112" y2="20" stroke="#6B7280" stroke-width="3" stroke-linecap="round" stroke-opacity="0.5"/>
+</svg>
