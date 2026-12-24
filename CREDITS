@@ -17,5 +17,6 @@ FinnOS Browser (**Flourish**) builds on the following open-source projects and r
 ## Engine Runtime (MPL-2.0)
 - **Mozilla Firefox / Gecko 162.0.2** — MPL-2.0 and third-party licenses. Downloaded unmodified into `.runtime/` from `archive.mozilla.org` and pinned in `upstream/runtime.lock.json`.
 
-## Typography
+## Typography & Icons
 - **Fixel Display** — MacPaw & AlfaBravo (`SIL Open Font License 1.1`), synchronized from `finn os/ui/_tokens.fui`.
+- **Hugeicons Free (Stroke Rounded Grid)** — Hugeicons (`MIT`, `@hugeicons/core-free-icons`, see `ui/icons/LICENSE-hugeicons.md`). All browser-chrome icons in `ui/icons/` are normalized to `24×24`, `1.5px` stroke, round caps/joins. No Hugeicons Pro assets are used.

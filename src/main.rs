@@ -53,6 +53,32 @@ fn arch_dir() -> &'static str {
     }
 }
 
+fn layout_pref_path() -> Option<PathBuf> {
+    let home = env::var_os("HOME")?;
+    let p = PathBuf::from(home);
+    p.is_absolute()
+        .then(|| p.join(".config").join("finn").join("flourish-layout"))
+}
+
+fn load_layout_pref() -> Option<LayoutMode> {
+    let path = layout_pref_path()?;
+    let raw = fs::read_to_string(path).ok()?;
+    LayoutMode::parse(raw.trim())
+}
+
+fn save_layout_pref(mode: LayoutMode) -> std::io::Result<()> {
+    let Some(path) = layout_pref_path() else {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::NotFound,
+            "HOME is not set",
+        ));
+    };
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    fs::write(path, format!("{}\n", mode.as_str()))
+}
+
 fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io::Result<()> {
     let chrome_dir = profile_dir.join("chrome");
     fs::create_dir_all(&chrome_dir)?;
@@ -68,6 +94,18 @@ fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io:
     for file in ["tokens.css", "userChrome.css", "userContent.css"] {
         fs::copy(root.join("ui").join(file), chrome_dir.join(file))?;
     }
+    let icons_src = root.join("ui").join("icons");
+    if icons_src.is_dir() {
+        let icons_dst = chrome_dir.join("icons");
+        fs::create_dir_all(&icons_dst)?;
+        for entry in fs::read_dir(icons_src)? {
+            let entry = entry?;
+            let path = entry.path();
+            if path.is_file() {
+                fs::copy(&path, icons_dst.join(entry.file_name()))?;
+            }
+        }
+    }
     Ok(())
 }
 
@@ -77,6 +115,8 @@ fn print_help() {
          \n\
          Usage:\n\
            flourish [--layout classic|sidebar] [--profile <dir>] [--dry-run] [URL ...]\n\
+           flourish --get-layout\n\
+           flourish --set-layout <classic|sidebar>\n\
            flourish --validate-url <url>\n\
            flourish --list-pins\n\
            flourish --pin <1-4> <label> <url>\n\
@@ -86,7 +126,7 @@ fn print_help() {
 
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();
-    let mut layout = LayoutMode::Classic;
+    let mut layout = load_layout_pref().unwrap_or(LayoutMode::Classic);
     let mut dry_run = false;
     let mut profile_override: Option<PathBuf> = None;
     let mut urls: Vec<String> = Vec::new();
@@ -105,6 +145,32 @@ fn main() -> ExitCode {
                 };
                 layout = val;
                 i += 2;
+            }
+            "--get-layout" => {
+                let current = load_layout_pref().unwrap_or(LayoutMode::Classic);
+                let source = if load_layout_pref().is_some() {
+                    "saved"
+                } else {
+                    "default"
+                };
+                println!("{} ({source})", current.as_str());
+                return ExitCode::SUCCESS;
+            }
+            "--set-layout" => {
+                let Some(val) = args.get(i + 1).and_then(|s| LayoutMode::parse(s)) else {
+                    eprintln!("error: --set-layout requires 'classic' or 'sidebar'");
+                    return ExitCode::FAILURE;
+                };
+                return match save_layout_pref(val) {
+                    Ok(()) => {
+                        println!("saved layout: {}", val.as_str());
+                        ExitCode::SUCCESS
+                    }
+                    Err(err) => {
+                        eprintln!("error saving layout preference: {err}");
+                        ExitCode::FAILURE
+                    }
+                };
             }
             "--profile" => {
                 let Some(val) = args.get(i + 1) else {
@@ -290,5 +356,26 @@ mod tests {
         assert_eq!(LayoutMode::parse("classic"), Some(LayoutMode::Classic));
         assert_eq!(LayoutMode::parse("sidebar"), Some(LayoutMode::Sidebar));
         assert_eq!(LayoutMode::parse("other"), None);
+    }
+
+    #[test]
+    fn persists_and_loads_layout_pref() {
+        let tmp = std::env::temp_dir().join(format!("flourish-layout-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+        let prev_home = env::var_os("HOME");
+        env::set_var("HOME", &tmp);
+
+        assert_eq!(load_layout_pref(), None);
+        save_layout_pref(LayoutMode::Sidebar).unwrap();
+        assert_eq!(load_layout_pref(), Some(LayoutMode::Sidebar));
+        save_layout_pref(LayoutMode::Classic).unwrap();
+        assert_eq!(load_layout_pref(), Some(LayoutMode::Classic));
+
+        match prev_home {
+            Some(v) => env::set_var("HOME", v),
+            None => env::remove_var("HOME"),
+        }
+        let _ = fs::remove_dir_all(&tmp);
     }
 }

@@ -103,6 +103,10 @@ def main() -> int:
     ap.add_argument("--height", type=int, default=800)
     ap.add_argument("--wait-ms", type=int, default=2200)
     ap.add_argument("--include-newtab", action="store_true")
+    ap.add_argument("--reduced-motion", action="store_true")
+    ap.add_argument("--open-menu", action="store_true")
+    ap.add_argument("--focus-urlbar", action="store_true")
+    ap.add_argument("--extra-label", default="")
     ap.add_argument("--single", action="append", help="name=url override")
     args = ap.parse_args()
 
@@ -128,6 +132,9 @@ def main() -> int:
         shutil.copy2(ROOT / "ui" / "tokens.css", chrome / "tokens.css")
         shutil.copy2(ROOT / "ui" / "userChrome.css", chrome / "userChrome.css")
         shutil.copy2(ROOT / "ui" / "userContent.css", chrome / "userContent.css")
+        icons_src = ROOT / "ui" / "icons"
+        if icons_src.is_dir():
+            shutil.copytree(icons_src, chrome / "icons", dirs_exist_ok=True)
         # Screenshot-harness ONLY: suppress Firefox's -marionette candy stripe
         # on .urlbar-background so screenshots show the actual Flourish UI.
         # Production ui/userChrome.css never overrides remote-control indicators.
@@ -151,6 +158,7 @@ def main() -> int:
             f'user_pref("sidebar.visibility", "always-show");',
             f'user_pref("ui.systemUsesDarkTheme", {1 if args.dark else 0});',
             f'user_pref("layout.css.prefers-color-scheme.content-override", {0 if args.dark else 1});',
+            f'user_pref("ui.prefersReducedMotion", {1 if args.reduced_motion else 0});',
             'user_pref("browser.startup.page", 0);',
             'user_pref("browser.startup.homepage", "about:blank");',
             'user_pref("browser.shell.checkDefaultBrowser", false);',
@@ -275,8 +283,42 @@ def main() -> int:
                     },
                 )
                 time.sleep(args.wait_ms / 1000.0)
+                if args.focus_urlbar and idx == 0:
+                    client.call(
+                        "WebDriver:ExecuteScript",
+                        {
+                            "script": "window.gURLBar.focus(); window.gURLBar.select(); window.gURLBar.setAttribute('focused', 'true'); return { focused: window.gURLBar.focused };",
+                            "args": [],
+                        },
+                    )
+                    time.sleep(0.35)
+                if args.open_menu and idx == 0:
+                    client.call(
+                        "WebDriver:ExecuteScript",
+                        {
+                            "script": "const b = document.getElementById('PanelUI-menu-button'); if (b) { b.click(); } return { opened: true };",
+                            "args": [],
+                        },
+                    )
+                    time.sleep(0.55)
+                if args.reduced_motion and idx == 0:
+                    rm_info = client.call(
+                        "WebDriver:ExecuteScript",
+                        {
+                            "script": """
+                                const tabBg = document.querySelector('.tabbrowser-tab .tab-background');
+                                return {
+                                    prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+                                    tabTransitionDuration: tabBg ? getComputedStyle(tabBg).transitionDuration : null,
+                                };
+                            """,
+                            "args": [],
+                        },
+                    )["value"]
+                    print(f"REDUCED_MOTION_CHECK {rm_info}")
                 shot = client.call("WebDriver:TakeScreenshot", {"full": False})
-                out_file = args.out_dir / f"{tag}_{name}.png"
+                suffix = f"_{args.extra_label}" if args.extra_label else ""
+                out_file = args.out_dir / f"{tag}_{name}{suffix}.png"
                 out_file.write_bytes(base64.b64decode(shot["value"]))
                 print(f"SAVED {out_file.name} ({out_file.stat().st_size // 1024} KB) <- {url}")
 

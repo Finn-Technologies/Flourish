@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Flourish — Hugeicons Free MIT Contact Sheet</title>
+  <style>
+    :root {
+      --bg: #f3f4f7;
+      --card: #ffffff;
+      --ink: #111318;
+      --dim: #505662;
+      --hair: rgba(15, 20, 26, 0.09);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16181d;
+        --card: #242830;
+        --ink: #f3f5f8;
+        --dim: #b4bccb;
+        --hair: rgba(255, 255, 255, 0.10);
+      }
+      img.icon { filter: invert(1); }
+    }
+    body {
+      margin: 0;
+      padding: 28px;
+      font-family: "Fixel Display", "DejaVu Sans", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p { font-size: 13px; color: var(--dim); margin: 0 0 20px; }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+    }
+    th {
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--dim);
+      padding: 0 12px 4px;
+    }
+    tr.row td {
+      background: var(--card);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+      padding: 12px;
+      vertical-align: middle;
+    }
+    tr.row td:first-child { border-left: 1px solid var(--hair); border-radius: 8px 0 0 8px; font-weight: 600; font-size: 13px; }
+    tr.row td:last-child { border-right: 1px solid var(--hair); border-radius: 0 8px 8px 0; font-size: 12px; color: var(--dim); }
+    img.icon { display: inline-block; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <h1>Flourish — Hugeicons Free (MIT) Contact Sheet</h1>
+  <p>Single icon family: 24×24 grid, 1.5px stroke, round caps/joins (<code>ui/icons/LICENSE-hugeicons.md</code>). Sizes: 16 / 18 / 20 / 24 px.</p>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>16px</th><th>18px</th><th>20px</th><th>24px</th><th>Role</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row"><td>sidebar-toggle.svg</td><td><img class="icon" src="../ui/icons/sidebar-toggle.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/sidebar-toggle.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/sidebar-toggle.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/sidebar-toggle.svg" width="24" height="24"></td><td>Toggle Classic ↔ Sidebar</td></tr>
+      <tr class="row"><td>arrow-left.svg</td><td><img class="icon" src="../ui/icons/arrow-left.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/arrow-left.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/arrow-left.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/arrow-left.svg" width="24" height="24"></td><td>Navigate back</td></tr>
+      <tr class="row"><td>arrow-right.svg</td><td><img class="icon" src="../ui/icons/arrow-right.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/arrow-right.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/arrow-right.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/arrow-right.svg" width="24" height="24"></td><td>Navigate forward</td></tr>
+      <tr class="row"><td>refresh.svg</td><td><img class="icon" src="../ui/icons/refresh.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/refresh.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/refresh.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/refresh.svg" width="24" height="24"></td><td>Reload page</td></tr>
+      <tr class="row"><td>plus.svg</td><td><img class="icon" src="../ui/icons/plus.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/plus.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/plus.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/plus.svg" width="24" height="24"></td><td>New Tab</td></tr>
+      <tr class="row"><td>x.svg</td><td><img class="icon" src="../ui/icons/x.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/x.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/x.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/x.svg" width="24" height="24"></td><td>Close tab / dismiss</td></tr>
+      <tr class="row"><td>menu.svg</td><td><img class="icon" src="../ui/icons/menu.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/menu.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/menu.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/menu.svg" width="24" height="24"></td><td>Application menu (≡)</td></tr>
+      <tr class="row"><td>lock.svg</td><td><img class="icon" src="../ui/icons/lock.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/lock.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/lock.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/lock.svg" width="24" height="24"></td><td>Secure HTTPS indicator</td></tr>
+      <tr class="row"><td>globe.svg</td><td><img class="icon" src="../ui/icons/globe.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/globe.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/globe.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/globe.svg" width="24" height="24"></td><td>Missing favicon fallback</td></tr>
+      <tr class="row"><td>search.svg</td><td><img class="icon" src="../ui/icons/search.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/search.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/search.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/search.svg" width="24" height="24"></td><td>Search / URL field cue</td></tr>
+      <tr class="row"><td>download.svg</td><td><img class="icon" src="../ui/icons/download.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/download.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/download.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/download.svg" width="24" height="24"></td><td>Downloads indicator</td></tr>
+      <tr class="row"><td>settings.svg</td><td><img class="icon" src="../ui/icons/settings.svg" width="16" height="16"></td><td><img class="icon" src="../ui/icons/settings.svg" width="18" height="18"></td><td><img class="icon" src="../ui/icons/settings.svg" width="20" height="20"></td><td><img class="icon" src="../ui/icons/settings.svg" width="24" height="24"></td><td>Settings / Preferences</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

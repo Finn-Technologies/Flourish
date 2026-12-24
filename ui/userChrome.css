@@ -201,9 +201,11 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 0 0 1px var(--fl-hair) !important;
 }
 
-#urlbar[focused="true"] > .urlbar-background {
+:root #urlbar[focused="true"] > .urlbar-background,
+:root #urlbar[focused="true"] .urlbar-background {
   background-color: var(--fl-field-focus) !important;
-  box-shadow: 0 0 0 2px var(--fl-accent-soft), inset 0 0 0 1px var(--fl-accent) !important;
+  box-shadow: 0 0 0 2px var(--fl-accent-soft), inset 0 0 0 1.5px var(--fl-accent) !important;
+  outline: none !important;
 }
 
 #urlbar[open] > .urlbar-background {
@@ -851,6 +853,107 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   display: none !important;
 }
 
+/* ---- Standardized MIT Hugeicons (24x24, 1.5px stroke rounded) ----------- */
+#sidebar-button > .toolbarbutton-icon,
+#back-button > .toolbarbutton-icon,
+#forward-button > .toolbarbutton-icon,
+#reload-button > .toolbarbutton-icon,
+#PanelUI-menu-button > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabs-newtab-button > .toolbarbutton-icon {
+  list-style-image: none !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-size: 18px 18px !important;
+  mask-size: 18px 18px !important;
+  background-color: var(--fl-dim) !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 5px !important;
+  box-sizing: border-box !important;
+}
+
+#sidebar-button:not([disabled]):hover > .toolbarbutton-icon,
+#back-button:not([disabled]):hover > .toolbarbutton-icon,
+#forward-button:not([disabled]):hover > .toolbarbutton-icon,
+#reload-button:not([disabled]):hover > .toolbarbutton-icon,
+#PanelUI-menu-button:not([disabled]):hover > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabs-newtab-button:not([disabled]):hover > .toolbarbutton-icon {
+  background-color: var(--fl-ink) !important;
+}
+
+#sidebar-button[disabled] > .toolbarbutton-icon,
+#back-button[disabled] > .toolbarbutton-icon,
+#forward-button[disabled] > .toolbarbutton-icon,
+#reload-button[disabled] > .toolbarbutton-icon {
+  opacity: 0.44 !important;
+}
+
+#sidebar-button > .toolbarbutton-icon {
+  -webkit-mask-image: url("icons/sidebar-toggle.svg") !important;
+  mask-image: url("icons/sidebar-toggle.svg") !important;
+}
+
+#back-button > .toolbarbutton-icon {
+  -webkit-mask-image: url("icons/arrow-left.svg") !important;
+  mask-image: url("icons/arrow-left.svg") !important;
+}
+
+#forward-button > .toolbarbutton-icon {
+  -webkit-mask-image: url("icons/arrow-right.svg") !important;
+  mask-image: url("icons/arrow-right.svg") !important;
+}
+
+#reload-button > .toolbarbutton-icon {
+  -webkit-mask-image: url("icons/refresh.svg") !important;
+  mask-image: url("icons/refresh.svg") !important;
+}
+
+#PanelUI-menu-button > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  -webkit-mask-image: url("icons/menu.svg") !important;
+  mask-image: url("icons/menu.svg") !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabs-newtab-button > .toolbarbutton-icon {
+  -webkit-mask-image: url("icons/plus.svg") !important;
+  mask-image: url("icons/plus.svg") !important;
+  -webkit-mask-size: 16px 16px !important;
+  mask-size: 16px 16px !important;
+}
+
+/* Missing favicon fallback — crisp Hugeicons globe (16px) */
+.tabbrowser-tab:not([busy]):not([pinned]) .tab-icon-image:not([src]) {
+  content: url("icons/globe.svg") !important;
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  opacity: 0.55 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .tabbrowser-tab:not([busy]):not([pinned]) .tab-icon-image:not([src]) {
+    filter: invert(1) !important;
+    opacity: 0.6 !important;
+  }
+}
+
+/* Subtle accent loading indicator on busy tabs */
+.tabbrowser-tab[busy] .tab-throbber {
+  filter: drop-shadow(0 0 2px var(--fl-accent-soft)) !important;
+}
+
+/* Narrow window ergonomics (classic horizontal tab strip) */
+@media (max-width: 900px) {
+  :root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab {
+    min-width: 96px !important;
+    max-width: 180px !important;
+  }
+  :root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar-container {
+    margin: 0 4px !important;
+  }
+}
+
 /* ---- Popovers, Downloads & Focus Rings ---------------------------------- */
 menupopup,
 panel[type="arrow"] {
@@ -874,6 +977,7 @@ panel[type="arrow"] {
 
 toolbarbutton.toolbarbutton-1:focus-visible,
 .tabbrowser-tab:focus-visible > .tab-stack > .tab-background,
+#tabs-newtab-button:focus-visible,
 #tabs-newtab-button:focus-visible > .toolbarbutton-icon {
   outline: 2px solid var(--fl-accent) !important;
   outline-offset: -2px !important;
@@ -888,5 +992,6 @@ toolbarbutton.toolbarbutton-1:focus-visible,
   #urlbar .urlbar-background,
   #tabs-newtab-button {
     transition: none !important;
+    animation: none !important;
   }
 }
