@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Live Marionette integration test for the FinnOS Firefox bridge.
+
+Zero external Python dependencies: launches the pinned Firefox runtime in
+headless mode with --marionette, connects to the Marionette TCP socket,
+switches into the privileged browser-chrome context, and verifies:
+  1. Firefox version matches upstream/runtime.lock.json.
+  2. userChrome.css and tokens.css are actually loaded into browser.xhtml.
+  3. distribution/policies.json is active (DisableTelemetry, DisableFirefoxStudies, DontCheckDefaultBrowser).
+  4. bridge/user.js prefs (Wayland/XDG portals, bridge marker) are active.
+  5. Single gBrowser tab model preserves tabs when toggling verticalTabs.
+"""
+
+import argparse
+import json
+import os
+import platform
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class MarionetteClient:
+    def __init__(self, host: str, port: int, timeout: float = 15.0):
+        deadline = time.time() + timeout
+        last_err = None
+        while time.time() < deadline:
+            try:
+                self.sock = socket.create_connection((host, port), timeout=2.0)
+                self.sock.settimeout(15.0)
+                break
+            except OSError as exc:
+                last_err = exc
+                time.sleep(0.2)
+        else:
+            raise RuntimeError(f"Could not connect to Marionette on {host}:{port}: {last_err}")
+        self.buf = b""
+        self.msg_id = 0
+        self.hello = self._recv()
+
+    def _recv(self):
+        while b":" not in self.buf:
+            chunk = self.sock.recv(4096)
+            if not chunk:
+                raise EOFError("Marionette socket closed")
+            self.buf += chunk
+        length_str, rest = self.buf.split(b":", 1)
+        length = int(length_str)
+        while len(rest) < length:
+            chunk = self.sock.recv(4096)
+            if not chunk:
+                raise EOFError("Marionette socket closed mid-frame")
+            rest += chunk
+        payload, self.buf = rest[:length], rest[length:]
+        return json.loads(payload.decode("utf-8"))
+
+    def cmd(self, name: str, params: dict | None = None):
+        self.msg_id += 1
+        frame = json.dumps([0, self.msg_id, name, params or {}]).encode("utf-8")
+        self.sock.sendall(f"{len(frame)}:".encode("ascii") + frame)
+        resp = self._recv()
+        if resp[2] is not None:
+            raise RuntimeError(f"Marionette error in {name}: {resp[2]}")
+        return resp[3]
+
+    def close(self):
+        try:
+            self.cmd("WebDriver:DeleteSession", {})
+        except Exception:
+            pass
+        try:
+            self.sock.close()
+        except Exception:
+            pass
+
+
+def free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--firefox", help="Path to Firefox binary")
+    parser.add_argument("--profile-root", help="Directory for temporary profile (e.g. /tmp)")
+    args = parser.parse_args()
+
+    lock = json.loads((ROOT / "upstream" / "runtime.lock.json").read_text())
+    expected_version = lock["upstream"]["version"]
+
+    arch = platform.machine()
+    if arch == "arm64":
+        arch = "aarch64"
+    ff = Path(args.firefox) if args.firefox else ROOT / ".runtime" / arch / "firefox" / "firefox"
+    if not ff.is_file():
+        print(f"FAIL  firefox binary not found: {ff}", file=sys.stderr)
+        return 1
+
+    port = free_port()
+    tmp_ctx = tempfile.TemporaryDirectory(prefix="finnos-bridge-test-", dir=args.profile_root)
+    profile_dir = Path(tmp_ctx.name) / "profile"
+    chrome_dir = profile_dir / "chrome"
+    chrome_dir.mkdir(parents=True)
+
+    shutil.copy2(ROOT / "bridge" / "user.js", profile_dir / "user.js")
+    shutil.copy2(ROOT / "ui" / "tokens.css", chrome_dir / "tokens.css")
+    shutil.copy2(ROOT / "ui" / "userChrome.css", chrome_dir / "userChrome.css")
+    shutil.copy2(ROOT / "ui" / "userContent.css", chrome_dir / "userContent.css")
+
+    # Enable Marionette strictly on this isolated test profile
+    with (profile_dir / "user.js").open("a") as f:
+        f.write(f'\nuser_pref("marionette.port", {port});\n')
+
+    env = dict(os.environ)
+    env["HOME"] = str(Path(tmp_ctx.name) / "home")
+    Path(env["HOME"]).mkdir(parents=True)
+    env.setdefault("MOZ_ENABLE_WAYLAND", "1")
+    # Required by Firefox 159+ for Marionette privileged chrome-context inspection in test runs.
+    env["MOZ_REMOTE_ALLOW_SYSTEM_ACCESS"] = "1"
+
+    proc = subprocess.Popen(
+        [str(ff), "--headless", "--no-remote", "--marionette", "--profile", str(profile_dir), "about:blank"],
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+
+    failures = []
+
+    def check(label: str, cond: bool, detail: str = ""):
+        if cond:
+            print(f"PASS  {label}" + (f" ({detail})" if detail else ""))
+        else:
+            print(f"FAIL  {label}" + (f" ({detail})" if detail else ""), file=sys.stderr)
+            failures.append(label)
+
+    failures = []
+    passed = 0
+
+    def check(label: str, cond: bool, detail: str = ""):
+        nonlocal passed
+        if cond:
+            passed += 1
+            print(f"PASS  {label}" + (f" ({detail})" if detail else ""))
+        else:
+            print(f"FAIL  {label}" + (f" ({detail})" if detail else ""), file=sys.stderr)
+            failures.append(label)
+
+    # Check distribution/policies.json matches bridge/policies.json byte-for-byte
+    dist_policy = ff.parent / "distribution" / "policies.json"
+    bridge_policy = ROOT / "bridge" / "policies.json"
+    check(
+        "distribution/policies.json matches bridge/policies.json",
+        dist_policy.is_file() and dist_policy.read_bytes() == bridge_policy.read_bytes(),
+        str(dist_policy),
+    )
+
+    client = None
+    try:
+        client = MarionetteClient("127.0.0.1", port, timeout=20.0)
+        client.cmd("WebDriver:NewSession", {"capabilities": {}})
+
+        # Content-context smoke check: verify real HTML navigation + DOM execution
+        test_url = "data:text/html,<title>FlourishP2</title><p id='m'>bridge-content-ok</p>"
+        client.cmd("WebDriver:Navigate", {"url": test_url})
+        content_res = client.cmd(
+            "WebDriver:ExecuteScript",
+            {"script": "return { title: document.title, marker: document.getElementById('m')?.textContent };", "args": []},
+        )["value"]
+        check(
+            "content page load & DOM execution",
+            content_res.get("title") == "FlourishP2" and content_res.get("marker") == "bridge-content-ok",
+            repr(content_res),
+        )
+
+        client.cmd("Marionette:SetContext", {"value": "chrome"})
+
+        result = client.cmd(
+            "WebDriver:ExecuteScript",
+            {
+                "script": r"""
+                    return (async () => {
+                    const toolbox = document.getElementById("navigator-toolbox");
+                    const cs = toolbox ? getComputedStyle(toolbox) : null;
+                    const rootCs = getComputedStyle(document.documentElement);
+
+                    // Policy status (1 == ACTIVE in Firefox 162)
+                    const policyStatus = Services.policies.status;
+                    const activePolicies = Services.policies.getActivePolicies();
+
+                    // Tab model test: wait until the added tab commits its URI, then toggle horizontal <-> vertical
+                    const initialTabs = gBrowser.tabs.length;
+                    const testTabUrl = "data:text/plain,finnos-tab-persist";
+                    const addedTab = gBrowser.addTrustedTab(testTabUrl);
+                    const countBeforeToggle = gBrowser.tabs.length;
+                    const deadline = Date.now() + 3000;
+                    while (addedTab.linkedBrowser.currentURI.spec !== testTabUrl && Date.now() < deadline) {
+                        await new Promise(r => setTimeout(r, 25));
+                    }
+                    const urlBefore = addedTab.linkedBrowser.currentURI.spec;
+                    const layoutClassic = cs ? cs.getPropertyValue("--finnos-layout-mode").trim() : null;
+                    Services.prefs.setBoolPref("sidebar.verticalTabs", true);
+                    const countVertical = gBrowser.tabs.length;
+                    const sameTabObject = gBrowser.tabs.includes(addedTab);
+                    const urlVertical = addedTab.linkedBrowser.currentURI.spec;
+                    const layoutSidebar = cs ? cs.getPropertyValue("--finnos-layout-mode").trim() : null;
+                    Services.prefs.setBoolPref("sidebar.verticalTabs", false);
+                    const countHorizontalAgain = gBrowser.tabs.length;
+                    const urlHorizontal = addedTab.linkedBrowser.currentURI.spec;
+                    gBrowser.removeTab(addedTab);
+
+                    // Verify native Firefox Downloads subsystem is reachable for Phase 4 UI
+                    let downloadsReady = false;
+                    try {
+                        const { Downloads } = ChromeUtils.importESModule("resource://gre/modules/Downloads.sys.mjs");
+                        const list = await Downloads.getList(Downloads.ALL);
+                        downloadsReady = list != null && typeof list.getAll === "function";
+                    } catch (e) {
+                        downloadsReady = false;
+                    }
+
+                    return {
+                        appVersion: Services.appinfo.version,
+                        bridgeMarker: cs ? cs.getPropertyValue("--finnos-bridge-loaded").trim() : null,
+                        layoutClassic,
+                        layoutSidebar,
+                        tokenRadiusTab: rootCs.getPropertyValue("--finn-radius-tab").trim(),
+                        tokenAccent: rootCs.getPropertyValue("--finn-accent").trim(),
+                        tokenPaper: rootCs.getPropertyValue("--finn-paper").trim(),
+                        tokenRaised: rootCs.getPropertyValue("--finn-raised").trim(),
+                        policyStatus,
+                        disableTelemetry: activePolicies.DisableTelemetry === true,
+                        disableStudies: activePolicies.DisableFirefoxStudies === true,
+                        dontCheckDefault: activePolicies.DontCheckDefaultBrowser === true,
+                        noStalePocketKeys: !("DisablePocket" in activePolicies) && !("Pocket" in activePolicies),
+                        prefBridgeVersion: Services.prefs.getStringPref("finnos.bridge.version", ""),
+                        prefStylesheets: Services.prefs.getBoolPref("toolkit.legacyUserProfileCustomizations.stylesheets", false),
+                        prefPortalFilePicker: Services.prefs.getIntPref("widget.use-xdg-desktop-portal.file-picker", -1),
+                        prefPortalOpenUri: Services.prefs.getIntPref("widget.use-xdg-desktop-portal.open-uri", -1),
+                        prefPortalMime: Services.prefs.getIntPref("widget.use-xdg-desktop-portal.mime-handler", -1),
+                        downloadsReady,
+                        initialTabs,
+                        countBeforeToggle,
+                        countVertical,
+                        countHorizontalAgain,
+                        sameTabObject,
+                        urlBefore,
+                        urlVertical,
+                        urlHorizontal,
+                        expectedTabUrl: testTabUrl,
+                    };
+                    })();
+                """,
+                "args": [],
+            },
+        )["value"]
+
+        check("appVersion matches lockfile", result["appVersion"] == expected_version, result["appVersion"])
+        check("userChrome.css loaded (--finnos-bridge-loaded)", "0.9.0" in (result["bridgeMarker"] or ""), repr(result["bridgeMarker"]))
+        check("tokens.css loaded (--finn-radius-tab)", result["tokenRadiusTab"] in ("8px", "8.0px"), repr(result["tokenRadiusTab"]))
+        check("tokens.css loaded (--finn-accent == #0066db)", result["tokenAccent"].lower() == "#0066db", repr(result["tokenAccent"]))
+        check("tokens.css semantic surfaces (--finn-paper, --finn-raised)", bool(result["tokenPaper"]) and bool(result["tokenRaised"]), f"{result['tokenPaper']} / {result['tokenRaised']}")
+        check("policies.json active (status==1)", result["policyStatus"] == 1, str(result["policyStatus"]))
+        check("policy DisableTelemetry=true", result["disableTelemetry"])
+        check("policy DisableFirefoxStudies=true", result["disableStudies"])
+        check("policy DontCheckDefaultBrowser=true", result["dontCheckDefault"])
+        check("policy has no stale Pocket keys", result["noStalePocketKeys"])
+        check("pref finnos.bridge.version==0.9.0", result["prefBridgeVersion"] == "0.9.0", result["prefBridgeVersion"])
+        check("pref legacyUserProfileCustomizations=true", result["prefStylesheets"] is True)
+        check("pref portal file-picker==1", result["prefPortalFilePicker"] == 1)
+        check("pref portal open-uri==1", result["prefPortalOpenUri"] == 1)
+        check("pref portal mime-handler==1", result["prefPortalMime"] == 1)
+        check("native Downloads.sys.mjs subsystem ready", result["downloadsReady"] is True)
+        check(
+            "Classic <-> Sidebar layout marker switches cleanly",
+            "classic" in (result["layoutClassic"] or "") and "sidebar" in (result["layoutSidebar"] or ""),
+            f"classic={result['layoutClassic']} sidebar={result['layoutSidebar']}",
+        )
+        check(
+            "single gBrowser tab model (horizontal <-> vertical)",
+            result["countBeforeToggle"] == result["initialTabs"] + 1
+            and result["countVertical"] == result["countBeforeToggle"]
+            and result["countHorizontalAgain"] == result["countBeforeToggle"]
+            and result["sameTabObject"] is True
+            and result["urlVertical"] == result["expectedTabUrl"]
+            and result["urlHorizontal"] == result["expectedTabUrl"],
+            f"init={result['initialTabs']} v={result['countVertical']} h={result['countHorizontalAgain']} sameObj={result['sameTabObject']} urlV={result['urlVertical']} urlH={result['urlHorizontal']}",
+        )
+    finally:
+        if client is not None:
+            client.close()
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=5)
+        tmp_ctx.cleanup()
+
+    if failures:
+        print(f"\nFAILED checks: {', '.join(failures)}", file=sys.stderr)
+        return 1
+    print(f"\nAll {passed} Marionette bridge checks PASSED (Firefox {expected_version}).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

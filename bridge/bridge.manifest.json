@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "name": "finnos-firefox-bridge",
+  "product": "Flourish",
+  "coexistsWith": "Elaris",
+  "license": "MIT",
+  "strategy": "minimal-standard-interfaces",
+  "sourcePatchesRequired": 0,
+  "interfaces": {
+    "uiStyling": "userChrome.css + FinnOS CSS custom properties (toolkit.legacyUserProfileCustomizations.stylesheets)",
+    "configuration": "policies.json + user.js prefs (documented Mozilla interfaces)",
+    "tabModel": "Single Firefox gBrowser tab model (horizontal default; vertical presentation ready via sidebar.verticalTabs)",
+    "fileDialogs": "XDG Desktop Portal (org.freedesktop.impl.portal.FileChooser=gtk)",
+    "openUri": "XDG Desktop Portal (org.freedesktop.impl.portal.OpenURI=gtk)",
+    "print": "XDG Desktop Portal / CUPS (org.freedesktop.impl.portal.Print=gtk)",
+    "mediaControls": "Firefox built-in MPRIS over D-Bus",
+    "windowing": "Firefox native Wayland backend (MOZ_ENABLE_WAYLAND=1)",
+    "extensions": "Standard Firefox WebExtensions (AddonManager / .xpi)"
+  },
+  "excludedUpstreamFeatures": [
+    "Floorp workspaces / SSB / PWA runtime",
+    "Floorp Shared Source License components",
+    "Noraneko Deno feles-build toolchain",
+    "Zen Browser surfer overlay and feature set"
+  ]
+}
