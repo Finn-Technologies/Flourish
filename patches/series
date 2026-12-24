@@ -1,0 +1,3 @@
+# Ordered patch series applied against upstream Mozilla Firefox source.
+# Currently empty: Phase 2 uses standard Firefox prefs, policies, and userChrome bridge
+# with zero source patches required.

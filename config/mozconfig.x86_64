@@ -1,0 +1,15 @@
+# Native Linux x86_64 release-oriented mozconfig (primary FinnOS target).
+# Requires >= 40 GB free disk, clang/gcc, rustc/cargo, cbindgen, nasm, nss/nspr/pulseaudio devel.
+
+ac_add_options --enable-application=browser
+ac_add_options --target=x86_64-pc-linux-gnu
+ac_add_options --enable-default-toolkit=cairo-gtk3-wayland
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --with-app-name=flourish
+ac_add_options --with-app-basename=Flourish
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-x86_64-linux

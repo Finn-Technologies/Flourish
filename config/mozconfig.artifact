@@ -1,0 +1,8 @@
+# Fast UI / artifact build mozconfig for Firefox-derived FinnOS Browser.
+# Downloads precompiled Gecko/C++/Rust binaries from Mozilla CI instead of compiling locally.
+# Ideal for Phase 3 browser-chrome CSS/JS iteration on hosts with limited disk or missing native deps.
+
+ac_add_options --enable-application=browser
+ac_add_options --enable-artifact-builds
+ac_add_options --enable-default-toolkit=cairo-gtk3-wayland
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-artifact

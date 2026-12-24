@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "product": "finnos-browser",
+  "upstream": {
+    "name": "Mozilla Firefox",
+    "channel": "release",
+    "version": "162.0.2",
+    "esrReference": "153.9.0esr",
+    "license": "MPL-2.0",
+    "sourceArchive": "https://archive.mozilla.org/pub/firefox/releases/162.0.2/source/firefox-162.0.2.source.tar.xz",
+    "sourceArchiveSha256": "179f6e2001555ac363f766f7cd1d846799e134b45f27edf870491ad776fd33e9",
+    "sourceArchiveBytes": 827359708,
+    "checksumManifest": "https://archive.mozilla.org/pub/firefox/releases/162.0.2/SHA256SUMS",
+    "verifiedOn": "2026-12-24"
+  },
+  "targets": {
+    "x86_64": {
+      "platform": "linux-x86_64",
+      "locale": "en-US",
+      "url": "https://archive.mozilla.org/pub/firefox/releases/162.0.2/linux-x86_64/en-US/firefox-162.0.2.tar.xz",
+      "sha256": "3d49013a713e8b3d17782bfc691fc1990f8a29b95c6548b6916b9c7a15106a31",
+      "minGlibc": "2.17",
+      "status": "primary-dev-and-release"
+    },
+    "aarch64": {
+      "platform": "linux-aarch64",
+      "locale": "en-US",
+      "url": "https://archive.mozilla.org/pub/firefox/releases/162.0.2/linux-aarch64/en-US/firefox-162.0.2.tar.xz",
+      "sha256": "de62283e2f965c2e25a55d51e65842b96da354445abaa22417a1eceee81d5dac",
+      "minGlibc": "2.28",
+      "status": "build-path-prepared-untested-on-hardware"
+    }
+  }
+}

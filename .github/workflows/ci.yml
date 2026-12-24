@@ -1,0 +1,29 @@
+name: FinnOS Browser CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: verify-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-latest
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install runtime deps
+        run: sudo apt-get update && sudo apt-get install -y curl jq xz-utils libgtk-3-0t64 libdbus-glib-1-2 libasound2t64
+      - name: Fetch & verify pinned Firefox runtime
+        run: ./scripts/fetch-runtime.sh "${{ matrix.arch }}"
+      - name: Run static & lockfile checks
+        run: ./scripts/check.sh
+      - name: Run live Marionette chrome bridge test
+        run: python3 ./scripts/test-bridge.py

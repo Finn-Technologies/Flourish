@@ -1,0 +1,16 @@
+# Linux AArch64 (ARM64) mozconfig (secondary FinnOS target).
+# Build natively on an aarch64 Linux host/runner (preferred) or with a validated ARM64 sysroot.
+# Runtime requirements: glibc >= 2.28, libstdc++ >= 6.0, GTK+ 3.14+, DBus 1.0+.
+
+ac_add_options --enable-application=browser
+ac_add_options --target=aarch64-unknown-linux-gnu
+ac_add_options --enable-default-toolkit=cairo-gtk3-wayland
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --with-app-name=flourish
+ac_add_options --with-app-basename=Flourish
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-aarch64-linux
