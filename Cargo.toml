@@ -1,6 +1,11 @@
-[workspace]
-resolver = "2"
-members = ["rust/apps/flourish"]
+[package]
+name = "flourish-launcher"
+version = "0.6.0"
+edition = "2021"
+license = "MIT"
+description = "FinnOS Browser (Flourish) Rust core/launcher over the Mozilla Firefox / Gecko runtime"
+
+[dependencies]
 
 [profile.release]
 opt-level = "s"

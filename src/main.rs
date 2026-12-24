@@ -1,0 +1,294 @@
+//! FinnOS Browser (Flourish) — MIT Rust core & Gecko runtime launcher.
+//!
+//! Keeps the original Finn-Technologies/Flourish Rust foundations (strict URL
+//! normalization, 4-slot `~/.config/finn/flourish-pins.tsv` persistence, layout
+//! selection) while delegating web rendering, downloads, permissions and
+//! extensions to the pinned Mozilla Firefox / Gecko runtime.
+
+mod url;
+
+use std::env;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::{Command, ExitCode};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum LayoutMode {
+    Classic,
+    Sidebar,
+}
+
+impl LayoutMode {
+    fn as_str(self) -> &'static str {
+        match self {
+            LayoutMode::Classic => "classic",
+            LayoutMode::Sidebar => "sidebar",
+        }
+    }
+
+    fn parse(s: &str) -> Option<Self> {
+        match s {
+            "classic" => Some(LayoutMode::Classic),
+            "sidebar" => Some(LayoutMode::Sidebar),
+            _ => None,
+        }
+    }
+}
+
+fn project_root() -> PathBuf {
+    if let Ok(exe) = env::current_exe() {
+        if let Some(root) = exe.ancestors().nth(3) {
+            if root.join("bridge").is_dir() && root.join("ui").is_dir() {
+                return root.to_path_buf();
+            }
+        }
+    }
+    env::current_dir().unwrap_or_else(|_| PathBuf::from("."))
+}
+
+fn arch_dir() -> &'static str {
+    match env::consts::ARCH {
+        "aarch64" => "aarch64",
+        _ => "x86_64",
+    }
+}
+
+fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io::Result<()> {
+    let chrome_dir = profile_dir.join("chrome");
+    fs::create_dir_all(&chrome_dir)?;
+
+    let mut user_js = fs::read_to_string(root.join("bridge").join("user.js"))?;
+    user_js.push_str(&format!(
+        "\n// Managed by flourish-launcher (Rust)\nuser_pref(\"sidebar.verticalTabs\", {});\nuser_pref(\"finnos.layout.default\", \"{}\");\n",
+        matches!(layout, LayoutMode::Sidebar),
+        layout.as_str()
+    ));
+    fs::write(profile_dir.join("user.js"), user_js)?;
+
+    for file in ["tokens.css", "userChrome.css", "userContent.css"] {
+        fs::copy(root.join("ui").join(file), chrome_dir.join(file))?;
+    }
+    Ok(())
+}
+
+fn print_help() {
+    println!(
+        "Flourish (FinnOS Browser) — Rust launcher over Firefox/Gecko\n\
+         \n\
+         Usage:\n\
+           flourish [--layout classic|sidebar] [--profile <dir>] [--dry-run] [URL ...]\n\
+           flourish --validate-url <url>\n\
+           flourish --list-pins\n\
+           flourish --pin <1-4> <label> <url>\n\
+           flourish --unpin <1-4>"
+    );
+}
+
+fn main() -> ExitCode {
+    let args: Vec<String> = env::args().skip(1).collect();
+    let mut layout = LayoutMode::Classic;
+    let mut dry_run = false;
+    let mut profile_override: Option<PathBuf> = None;
+    let mut urls: Vec<String> = Vec::new();
+
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "-h" | "--help" => {
+                print_help();
+                return ExitCode::SUCCESS;
+            }
+            "--layout" => {
+                let Some(val) = args.get(i + 1).and_then(|s| LayoutMode::parse(s)) else {
+                    eprintln!("error: --layout requires 'classic' or 'sidebar'");
+                    return ExitCode::FAILURE;
+                };
+                layout = val;
+                i += 2;
+            }
+            "--profile" => {
+                let Some(val) = args.get(i + 1) else {
+                    eprintln!("error: --profile requires a directory path");
+                    return ExitCode::FAILURE;
+                };
+                profile_override = Some(PathBuf::from(val));
+                i += 2;
+            }
+            "--dry-run" => {
+                dry_run = true;
+                i += 1;
+            }
+            "--validate-url" => {
+                let Some(raw) = args.get(i + 1) else {
+                    eprintln!("error: --validate-url requires an address");
+                    return ExitCode::FAILURE;
+                };
+                return match url::normalize_url(raw) {
+                    Ok(norm) => {
+                        println!(
+                            "{norm} (host={}, secure={})",
+                            url::display_host(&norm),
+                            url::is_secure(&norm)
+                        );
+                        ExitCode::SUCCESS
+                    }
+                    Err(err) => {
+                        eprintln!("invalid URL: {err}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "--list-pins" => {
+                let pins = url::load_pins();
+                for (idx, slot) in pins.iter().enumerate() {
+                    match slot {
+                        Some(p) => println!("{}: {} -> {}", idx + 1, p.label, p.url),
+                        None => println!("{}: <empty>", idx + 1),
+                    }
+                }
+                return ExitCode::SUCCESS;
+            }
+            "--pin" => {
+                let (Some(slot_s), Some(label), Some(raw_url)) =
+                    (args.get(i + 1), args.get(i + 2), args.get(i + 3))
+                else {
+                    eprintln!("error: --pin requires <1-4> <label> <url>");
+                    return ExitCode::FAILURE;
+                };
+                let Ok(slot) = slot_s.parse::<usize>() else {
+                    eprintln!("error: pin slot must be 1..={}", url::MAX_PIN_SLOTS);
+                    return ExitCode::FAILURE;
+                };
+                if slot == 0 || slot > url::MAX_PIN_SLOTS {
+                    eprintln!("error: pin slot must be 1..={}", url::MAX_PIN_SLOTS);
+                    return ExitCode::FAILURE;
+                }
+                let norm = match url::normalize_url(raw_url) {
+                    Ok(v) if v != url::ABOUT_BLANK => v,
+                    Ok(_) => {
+                        eprintln!("error: cannot pin about:blank");
+                        return ExitCode::FAILURE;
+                    }
+                    Err(err) => {
+                        eprintln!("error: {err}");
+                        return ExitCode::FAILURE;
+                    }
+                };
+                let mut pins = url::load_pins();
+                pins[slot - 1] = Some(url::PinnedLink {
+                    label: label.clone(),
+                    url: norm,
+                });
+                return match url::save_pins(&pins) {
+                    Ok(()) => {
+                        println!("pinned slot {slot}: {label}");
+                        ExitCode::SUCCESS
+                    }
+                    Err(err) => {
+                        eprintln!("error saving pins: {err}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            "--unpin" => {
+                let Some(slot_s) = args.get(i + 1) else {
+                    eprintln!("error: --unpin requires <1-4>");
+                    return ExitCode::FAILURE;
+                };
+                let Ok(slot) = slot_s.parse::<usize>() else {
+                    eprintln!("error: pin slot must be 1..={}", url::MAX_PIN_SLOTS);
+                    return ExitCode::FAILURE;
+                };
+                if slot == 0 || slot > url::MAX_PIN_SLOTS {
+                    eprintln!("error: pin slot must be 1..={}", url::MAX_PIN_SLOTS);
+                    return ExitCode::FAILURE;
+                }
+                let mut pins = url::load_pins();
+                pins[slot - 1] = None;
+                return match url::save_pins(&pins) {
+                    Ok(()) => {
+                        println!("cleared slot {slot}");
+                        ExitCode::SUCCESS
+                    }
+                    Err(err) => {
+                        eprintln!("error saving pins: {err}");
+                        ExitCode::FAILURE
+                    }
+                };
+            }
+            other => {
+                match url::normalize_url(other) {
+                    Ok(norm) => urls.push(norm),
+                    Err(err) => {
+                        eprintln!("blocked URL '{other}': {err}");
+                        return ExitCode::FAILURE;
+                    }
+                }
+                i += 1;
+            }
+        }
+    }
+
+    let root = project_root();
+    let profile_dir = profile_override.unwrap_or_else(|| root.join(".profile-dev"));
+    let runtime_bin = root
+        .join(".runtime")
+        .join(arch_dir())
+        .join("firefox")
+        .join("firefox");
+
+    if let Err(err) = sync_profile(&root, &profile_dir, layout) {
+        eprintln!("error syncing profile {}: {err}", profile_dir.display());
+        return ExitCode::FAILURE;
+    }
+
+    if dry_run {
+        println!(
+            "ready: runtime={} profile={} layout={} urls={:?}",
+            runtime_bin.display(),
+            profile_dir.display(),
+            layout.as_str(),
+            urls
+        );
+        return ExitCode::SUCCESS;
+    }
+
+    if !runtime_bin.is_file() {
+        eprintln!(
+            "error: runtime not found at {} (run ./scripts/fetch-runtime.sh {})",
+            runtime_bin.display(),
+            arch_dir()
+        );
+        return ExitCode::FAILURE;
+    }
+
+    let mut cmd = Command::new(&runtime_bin);
+    cmd.arg("--no-remote")
+        .arg("--profile")
+        .arg(&profile_dir)
+        .args(&urls);
+    if env::var_os("MOZ_ENABLE_WAYLAND").is_none() {
+        cmd.env("MOZ_ENABLE_WAYLAND", "1");
+    }
+
+    match cmd.status() {
+        Ok(status) if status.success() => ExitCode::SUCCESS,
+        Ok(status) => ExitCode::from(status.code().unwrap_or(1) as u8),
+        Err(err) => {
+            eprintln!("error launching Gecko runtime: {err}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_layout_modes() {
+        assert_eq!(LayoutMode::parse("classic"), Some(LayoutMode::Classic));
+        assert_eq!(LayoutMode::parse("sidebar"), Some(LayoutMode::Sidebar));
+        assert_eq!(LayoutMode::parse("other"), None);
+    }
+}
