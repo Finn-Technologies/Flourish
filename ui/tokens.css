@@ -1,0 +1,164 @@
+/*
+ * Flourish (FinnOS Browser) — Generated Design Tokens (MIT)
+ * GENERATED FILE: do not edit by hand.
+ * Source: finn os/ui/_tokens.fui
+ * Regenerate: python3 scripts/sync-tokens.py
+ */
+
+:root {
+  --finn-font-family: "Fixel Display", "DejaVu Sans", sans-serif;
+  --finn-font-size-ui: 13px;
+  --finn-font-size-brand: 26px;
+  --finn-font-weight-active: 600;
+  --finn-tab-min-height: 32px;
+  --finn-tool-size: 30px;
+  --finn-close-size: 22px;
+
+  /* Spacing (4px base) */
+  --finn-sp-0: 0px;
+  --finn-sp-half: 2px;
+  --finn-sp-1: 4px;
+  --finn-sp-2: 8px;
+  --finn-sp-3: 12px;
+  --finn-sp-4: 16px;
+  --finn-sp-5: 20px;
+  --finn-sp-6: 24px;
+  --finn-sp-8: 32px;
+  --finn-sp-10: 40px;
+  --finn-sp-12: 48px;
+  --finn-sp-16: 64px;
+
+  /* Radii */
+  --finn-r-xs: 4.0px;
+  --finn-r-sm: 6.0px;
+  --finn-r-md: 8.0px;
+  --finn-r-lg: 12.0px;
+  --finn-r-folder: 14.0px;
+  --finn-r-xl: 20.0px;
+  --finn-r-nav: 5.0px;
+  --finn-r-bubble: 10.4px;
+  --finn-r-panel: 10.4px;
+  --finn-r-tile: 5.37px;
+  --finn-r-note: 10.4px;
+  --finn-r-card: 10.4px;
+  --finn-r-app: 7.67px;
+  --finn-r-hero: 39.0px;
+  --finn-r-pill: 999px;
+
+  /* Motion */
+  --finn-motion-surface-open: 240ms;
+  --finn-motion-surface-close: 160ms;
+  --finn-motion-scrim-in: 200ms;
+  --finn-motion-scrim-out: 140ms;
+  --finn-motion-hover-in: 110ms;
+  --finn-motion-hover-out: 200ms;
+  --finn-motion-press-in: 80ms;
+  --finn-motion-press-out: 180ms;
+  --finn-motion-fill: 200ms;
+  --finn-motion-grid-cell: 200ms;
+  --finn-motion-grid-step: 22ms;
+  --finn-motion-grid-delay: 60ms;
+  --finn-motion-clock-tick: 260ms;
+  --finn-motion-note: 220ms;
+  --finn-motion-theme: 360ms;
+
+  /* Palette (Light default) */
+  --finn-bone: #FBFBFD;
+  --finn-tile: #FFFFFF;
+  --finn-tile-on: #DCEBFF;
+  --finn-hair: #00000014;
+  --finn-hair-soft: #0000000D;
+  --finn-ink: #0F141A;
+  --finn-mute: #646D7A;
+  --finn-dim: #4B5260;
+  --finn-accent: #0066DB;
+  --finn-track: #00000080;
+  --finn-knob: #FFFFFF;
+  --finn-on: #0066DB;
+  --finn-fill: #FFFFFF;
+  --finn-glass: #FBFBFD;
+  --finn-notif-glass: #FFFFFFB2;
+  --finn-lock-pill: #FFFFFFA6;
+  --finn-nav-sel: #0F141A12;
+  --finn-oobe-selected: #FFFFFF;
+  --finn-hero-tint: #EBFFDF;
+  --finn-sound-badge: #FF0000;
+  --finn-surface-canvas: #F2F4F8;
+  --finn-surface-input: #F4F6FA;
+  --finn-surface-hover: #0000000E;
+  --finn-surface-pressed: #00000018;
+  --finn-danger: #DC2626;
+  --finn-danger-hover: #B91C1C;
+  --finn-success: #15803D;
+  --finn-eye-tint: #FF85142B;
+  --finn-warning: #B45309;
+
+  /* Semantic browser-chrome aliases */
+  --finn-paper: #FBFBFD;
+  --finn-raised: #FFFFFF;
+  --finn-ink: #0F141A;
+  --finn-accent: #0066DB;
+  --finn-radius-tab: 8.0px;
+  --finn-radius-tool: 6.0px;
+  --finn-radius-close: 4.0px;
+  --finn-radius-field: 999px;
+  --finn-radius-window-top: 12.0px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --finn-bone: #0B0D12;
+    --finn-tile: #171B24;
+    --finn-tile-on: #1F3A60;
+    --finn-hair: #FFFFFF22;
+    --finn-hair-soft: #FFFFFF12;
+    --finn-ink: #F5F7FA;
+    --finn-mute: #949DAE;
+    --finn-dim: #B4BCCB;
+    --finn-accent: #0066DB;
+    --finn-track: #FFFFFF33;
+    --finn-knob: #FFFFFF;
+    --finn-on: #5CAEFF;
+    --finn-fill: #FFFFFF;
+    --finn-glass: #11151E;
+    --finn-notif-glass: #161B26A8;
+    --finn-lock-pill: #11151EB8;
+    --finn-nav-sel: #FFFFFF24;
+    --finn-oobe-selected: #303030;
+    --finn-hero-tint: #15221B;
+    --finn-sound-badge: #FF3B30;
+    --finn-surface-canvas: #0E1117;
+    --finn-surface-input: #1C212D;
+    --finn-surface-hover: #FFFFFF14;
+    --finn-surface-pressed: #FFFFFF22;
+    --finn-danger: #E03E42;
+    --finn-danger-hover: #C8282C;
+    --finn-success: #22C55E;
+    --finn-eye-tint: #FF85142B;
+    --finn-warning: #F59E0B;
+    --finn-paper: #0B0D12;
+    --finn-raised: #171B24;
+    --finn-ink: #F5F7FA;
+    --finn-accent: #0066DB;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --finn-motion-surface-open: 0ms;
+    --finn-motion-surface-close: 0ms;
+    --finn-motion-scrim-in: 0ms;
+    --finn-motion-scrim-out: 0ms;
+    --finn-motion-hover-in: 0ms;
+    --finn-motion-hover-out: 0ms;
+    --finn-motion-press-in: 0ms;
+    --finn-motion-press-out: 0ms;
+    --finn-motion-fill: 0ms;
+    --finn-motion-grid-cell: 0ms;
+    --finn-motion-grid-step: 0ms;
+    --finn-motion-grid-delay: 0ms;
+    --finn-motion-clock-tick: 0ms;
+    --finn-motion-note: 0ms;
+    --finn-motion-theme: 0ms;
+  }
+}
