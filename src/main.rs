@@ -106,6 +106,18 @@ fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io:
             }
         }
     }
+    let brand_src = root.join("ui").join("brand");
+    if brand_src.is_dir() {
+        let brand_dst = chrome_dir.join("brand");
+        fs::create_dir_all(&brand_dst)?;
+        for entry in fs::read_dir(brand_src)? {
+            let entry = entry?;
+            let path = entry.path();
+            if path.is_file() {
+                fs::copy(&path, brand_dst.join(entry.file_name()))?;
+            }
+        }
+    }
     Ok(())
 }
 

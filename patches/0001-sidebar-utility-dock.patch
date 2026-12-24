@@ -1,0 +1,32 @@
+# Purpose: Style the Shadow-DOM utility icon dock at the bottom of sidebar-main
+#          with Flourish's unified 8px radius, balanced padding, and reduced-motion
+#          support. Plain userChrome.css cannot pierce sidebar-main's Shadow DOM.
+# License: MPL-2.0
+# Upstream Firefox version tested against: 162.0.2
+# Rebase target: browser/components/sidebar/sidebar-main.css
+
+--- a/browser/components/sidebar/sidebar-main.css
++++ b/browser/components/sidebar/sidebar-main.css
+@@ -211,6 +211,22 @@
+   }
+ }
+ 
++/* Flourish: unified rounded dock around the bottom utility icons */
++:host([expanded]) .buttons-wrapper {
++  margin: 4px 0 2px;
++  padding: 4px 6px;
++  border-radius: 8px;
++  background-color: color-mix(in srgb, currentColor 5%, transparent);
++}
++
++@media (prefers-reduced-motion: reduce) {
++  moz-button::part(moz-button-label),
++  .buttons-wrapper {
++    transition-duration: 0ms !important;
++    animation-duration: 0ms !important;
++  }
++}
++
+ .bottom-actions > moz-button:last-of-type {
+   --button-outer-padding-block-end: var(--space-medium);
+ }

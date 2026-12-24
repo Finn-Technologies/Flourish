@@ -116,6 +116,9 @@ def main() -> int:
     icons_src = ROOT / "ui" / "icons"
     if icons_src.is_dir():
         shutil.copytree(icons_src, chrome_dir / "icons", dirs_exist_ok=True)
+    brand_src = ROOT / "ui" / "brand"
+    if brand_src.is_dir():
+        shutil.copytree(brand_src, chrome_dir / "brand", dirs_exist_ok=True)
 
     # Enable Marionette strictly on this isolated test profile
     with (profile_dir / "user.js").open("a") as f:

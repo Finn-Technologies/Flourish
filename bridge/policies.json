@@ -3,15 +3,39 @@
     "DisableTelemetry": true,
     "DisableFirefoxStudies": true,
     "DisableFeedbackCommands": true,
+    "DisableFirefoxAccounts": true,
+    "DisableFirefoxScreenshots": false,
+    "DisablePocket": true,
+    "DisableProfileImport": false,
+    "DisableSetDesktopBackground": true,
+    "DisableDefaultBrowserAgent": true,
     "DontCheckDefaultBrowser": true,
-    "NoDefaultBookmarks": false,
+    "NoDefaultBookmarks": true,
     "OfferToSaveLogins": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
     "FirefoxHome": {
       "Search": true,
       "TopSites": true,
       "SponsoredTopSites": false,
       "Highlights": false,
+      "Pocket": false,
+      "SponsoredPocket": false,
+      "SponsoredStories": false,
       "Snippets": false
+    },
+    "FirefoxSuggest": {
+      "WebSuggestions": false,
+      "SponsoredSuggestions": false,
+      "ImproveSuggest": false
+    },
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "UrlbarInterventions": false,
+      "SkipOnboarding": true,
+      "MoreFromMozilla": false,
+      "FirefoxLabs": false
     }
   }
 }

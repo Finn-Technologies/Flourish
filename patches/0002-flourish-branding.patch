@@ -1,0 +1,49 @@
+# Purpose: Replace visible Mozilla Firefox branding strings (window titles,
+#          error pages, about pages) and swap the Firefox mascot illustrations
+#          on about:neterror / about:certerror for Flourish's own MIT SVGs.
+#          Policies and userContent.css cannot modify brand.ftl or the
+#          Shadow-DOM <net-error-card> illustration URLs.
+# License: MPL-2.0
+# Upstream Firefox version tested against: 162.0.2
+# Rebase targets:
+#   - browser/branding/unofficial/locales/en-US/brand.ftl
+#   - toolkit/content/errors/net-error-illustrations.mjs
+
+diff --git a/browser/branding/unofficial/locales/en-US/brand.ftl b/browser/branding/unofficial/locales/en-US/brand.ftl
+index 29afc06..0b998c5 100644
+--- a/browser/branding/unofficial/locales/en-US/brand.ftl
++++ b/browser/branding/unofficial/locales/en-US/brand.ftl
+@@ -1,9 +1,9 @@
+ 
+ 
+--brand-shorter-name = Firefox
+--brand-short-name = Firefox
+--brand-shortcut-name = Firefox
+--brand-full-name = Mozilla Firefox
+--brand-product-name = Firefox
+--vendor-short-name = Mozilla
+-trademarkInfo = Firefox and the Firefox logos are trademarks of the Mozilla Foundation.
++-brand-shorter-name = Flourish
++-brand-short-name = Flourish
++-brand-shortcut-name = Flourish
++-brand-full-name = Flourish Browser
++-brand-product-name = Flourish
++-vendor-short-name = FinnOS
++trademarkInfo = Flourish is built by FinnOS on the Mozilla Gecko engine.
+diff --git a/toolkit/content/errors/net-error-illustrations.mjs b/toolkit/content/errors/net-error-illustrations.mjs
+index 6db706d..bd8a43a 100644
+--- a/toolkit/content/errors/net-error-illustrations.mjs
++++ b/toolkit/content/errors/net-error-illustrations.mjs
+@@ -4,10 +4,10 @@
+ 
+ export const NET_ERROR_ILLUSTRATIONS = {
+   noConnection: {
+-    src: "resource://content-accessible/illustrations/no-connection.svg",
++    src: "resource://flourish-brand/error-offline.svg",
+     className: "no-connection",
+   },
+   securityError: {
+-    src: "resource://content-accessible/illustrations/security-error.svg",
++    src: "resource://flourish-brand/error-security.svg",
+   },
+ };

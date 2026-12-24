@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="140" viewBox="0 0 180 140" fill="none">
+  <!-- Flourish security/cert error illustration (MIT) — replaces Firefox mascot -->
+  <path d="M90 18L134 36V68C134 96.5 115.2 114.6 90 124C64.8 114.6 46 96.5 46 68V36L90 18Z" stroke="#2563EB" stroke-width="3" stroke-linejoin="round" fill="#2563EB" fill-opacity="0.08"/>
+  <line x1="90" y1="50" x2="90" y2="79" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="90" cy="94" r="3.5" fill="#2563EB"/>
+</svg>

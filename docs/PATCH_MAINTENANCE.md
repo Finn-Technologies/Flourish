@@ -1,0 +1,73 @@
+# Patch Maintenance & Firefox Update Guide
+
+This document explains how **Flourish** tracks upstream Mozilla Firefox / Gecko updates cleanly while keeping our own branding, stripped feature set, and minimal MPL-2.0 source patches maintainable.
+
+## 1. Architecture Separation
+
+| Layer | Location | License | Survives Firefox updates without rebase? |
+| :--- | :--- | :--- | :--- |
+| **Rust Launcher & Layout Prefs** | `src/main.rs`, `src/url.rs` | MIT | Yes |
+| **Enterprise Policies** | `bridge/policies.json` | MIT | Yes (documented Mozilla policy API) |
+| **Preferences** | `bridge/user.js` | MIT | Yes (re-verify removed/renamed prefs) |
+| **Design Tokens & Chrome/Content CSS** | `ui/tokens.css`, `ui/userChrome.css`, `ui/userContent.css` | MIT | Mostly (check Shadow DOM / selector changes) |
+| **Icons & Brand SVGs** | `ui/icons/`, `ui/brand/` | MIT | Yes |
+| **Minimal Gecko Source Patches** | `patches/*.patch` (`patches/series`) | MPL-2.0 | **Needs `apply-patches.sh --check` / rebase per release** |
+
+## 2. Current Patch Series (Tested against Firefox `162.0.2`)
+
+1. **`0001-sidebar-utility-dock.patch`**
+   - **Target:** `browser/components/sidebar/sidebar-main.css`
+   - **Why a patch is needed:** Firefox 162 renders the 4 bottom utility icons inside `sidebar-main`'s Shadow DOM; plain `userChrome.css` cannot style their rounded dock container.
+   - **Effect:** Adds a clean `8px`-radius subtle container around `.buttons-wrapper` when expanded and enforces `0ms` transitions under `prefers-reduced-motion: reduce`.
+
+2. **`0002-flourish-branding.patch`**
+   - **Targets:**
+     - `browser/branding/unofficial/locales/en-US/brand.ftl`
+     - `toolkit/content/errors/net-error-illustrations.mjs`
+   - **Why a patch is needed:** Enterprise policies and `userContent.css` cannot rewrite Fluent branding strings (`— Mozilla Firefox` window titles, `about:*` copy) or the Shadow-DOM `<net-error-card>` mascot SVG references (`no-connection.svg`, `security-error.svg`).
+   - **Effect:** Rebrands core strings to **Flourish / FinnOS** and points error illustrations to `resource://flourish-brand/error-offline.svg` and `resource://flourish-brand/error-security.svg`.
+
+## 3. Step-by-Step Firefox Upgrade Workflow
+
+### Step 1: Bump the pinned version
+Update `upstream/runtime.lock.json` with the new Firefox version, source tarball SHA-256, and `x86_64` / `aarch64` artifact SHA-256 checksums.
+
+### Step 2: Fetch the updated runtime (for dev/QA)
+```bash
+./scripts/fetch-runtime.sh x86_64
+```
+Sync `bridge/policies.json` into `.runtime/x86_64/firefox/distribution/policies.json`.
+
+### Step 3: Verify patches against the new upstream source tree
+```bash
+./scripts/apply-patches.sh --check /path/to/mozilla-firefox-src
+```
+If a patch fails:
+1. Apply with 3-way context to inspect conflicts:
+   ```bash
+   git -C /path/to/mozilla-firefox-src apply --3way patches/0001-sidebar-utility-dock.patch
+   ```
+2. Update the hunk cleanly against the new file.
+3. Regenerate the patch using `git diff`, preserving the MPL-2.0 header and updating `# Upstream Firefox version tested against: <new-version>`.
+4. Never skip or disable failing patches silently.
+
+### Step 4: Verify assets, tokens, policies, and runtime
+```bash
+./scripts/check.sh
+./scripts/run-dev.sh --dump-bridge-check
+```
+Confirm all **20/20** Marionette bridge checks pass.
+
+### Step 5: Re-run Visual QA
+Capture fresh screenshots covering:
+- Classic & Sidebar (Light & Dark)
+- `about:newtab` (verify Flourish mark & wordmark, zero Pocket/Discover/sponsored cards)
+- `about:neterror` (verify Flourish offline illustration, zero Firefox fox mascot)
+- `about:preferences` (verify Sync/Account, More from Mozilla, and Labs are hidden)
+- Many tabs, narrow (`840×700`), desktop (`1280×800`, `1366×768`), wide (`1920×1080`), focus ring, reduced motion.
+
+## 4. Packaging Note for `0002-flourish-branding.patch`
+When building from source (`./scripts/build-artifact.sh`), register `resource://flourish-brand/` to serve `ui/brand/error-offline.svg` and `ui/brand/error-security.svg` (e.g. via a `jar.mn` / `chrome.manifest` resource line in the packaging step).
+
+## 5. Rollback
+Because patches are isolated in `patches/series` and upstream binaries are pinned by SHA-256 in `upstream/runtime.lock.json`, reverting a broken upgrade is a single `git revert` of the lockfile + patch commit followed by `./scripts/fetch-runtime.sh`.

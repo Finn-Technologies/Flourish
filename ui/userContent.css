@@ -1,9 +1,10 @@
 /*
- * Flourish (FinnOS Browser) — Calm Internal Content Surfaces (MIT)
- * Version: 0.4.0
+ * Flourish (FinnOS Browser) — De-branded Internal Content Surfaces (MIT)
+ * Version: 0.5.0
  *
- * Scoped strictly to internal Firefox pages (about:newtab, about:home,
- * about:blank, about:downloads). Never overrides normal websites.
+ * Scoped strictly to internal browser pages (about:newtab, about:home,
+ * about:blank, about:downloads, about:neterror, about:certerror,
+ * about:preferences, about:support). Never overrides normal websites.
  */
 
 @import url("tokens.css");
@@ -13,6 +14,33 @@
     background-color: var(--finn-paper) !important;
     color: var(--finn-ink) !important;
     font-family: var(--finn-font-family) !important;
+  }
+
+  /* Replace Firefox logo/wordmark with Flourish mark + wordmark */
+  .search-wrapper .logo-and-wordmark .logo {
+    background-image: url("brand/flourish-mark.svg") !important;
+    background-size: 56px 56px !important;
+    width: 56px !important;
+    height: 56px !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+  }
+
+  .search-wrapper .logo-and-wordmark .wordmark {
+    background-image: none !important;
+    width: auto !important;
+    height: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  .search-wrapper .logo-and-wordmark .wordmark::after {
+    content: "Flourish";
+    font-family: var(--finn-font-family) !important;
+    font-size: 28px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.025em !important;
+    color: var(--finn-ink) !important;
   }
 
   .search-wrapper .search-handoff-button {
@@ -52,12 +80,14 @@
     font-weight: 500 !important;
   }
 
-  /* Hide leftover promo/discover clutter if any */
+  /* Remove Pocket / Discover / sponsored / promo clutter */
+  .section[data-section-id="topstories"],
+  .ds-outer-wrapper-breakpoint-override,
+  .sponsored-checkbox,
+  .discover-stream,
+  .card-outer .sponsored-label,
   .personalize-button {
-    background-color: var(--finn-raised) !important;
-    border: 1px solid var(--finn-hair) !important;
-    border-radius: 999px !important;
-    color: var(--finn-dim) !important;
+    display: none !important;
   }
 }
 
@@ -90,8 +120,60 @@
   }
 }
 
+/* Error pages — calm Flourish surface.
+ * Note: Firefox 162's <net-error-card> renders its fox mascot inside Shadow DOM;
+ * patches/0002-flourish-branding.patch replaces both brand.ftl strings and the
+ * Shadow-DOM illustration URLs (no-connection.svg / security-error.svg) on rebuild. */
+@-moz-document url-prefix("about:neterror"), url-prefix("about:certerror") {
+  body {
+    background-color: var(--finn-paper) !important;
+    color: var(--finn-ink) !important;
+    font-family: var(--finn-font-family) !important;
+  }
+
+  .title {
+    background-image: none !important;
+  }
+}
+
+/* Preferences — hide out-of-scope Mozilla/Sync/Labs/AI/Firefox branding entries */
+@-moz-document url-prefix("about:preferences") {
+  #category-sync,
+  #category-more-from-mozilla,
+  #category-experimental,
+  #category-ai-controls,
+  #category-ai,
+  #fxaGroup,
+  #accountAndSyncGroup,
+  #moreFromMozillaCategory,
+  #experimentalCategory,
+  #defaultBrowserBox,
+  [data-l10n-id="settings-account-header"],
+  moz-card[data-subcategory="account"],
+  moz-card[data-subcategory="default-browser"] {
+    display: none !important;
+  }
+
+  /* Replace Firefox logo in Settings sidebar header with Flourish mark */
+  .main-heading::before,
+  #categories .sidebar-header::before {
+    background-image: url("brand/flourish-mark.svg") !important;
+  }
+
+  img[src*="chrome://branding/"] {
+    content: url("brand/flourish-mark.svg") !important;
+    border-radius: 6px !important;
+  }
+
+  window,
+  page,
+  body {
+    font-family: var(--finn-font-family) !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  @-moz-document url("about:newtab"), url("about:home"), url("about:downloads") {
+  @-moz-document url("about:newtab"), url("about:home"), url("about:downloads"), url-prefix("about:neterror"), url-prefix("about:certerror"), url-prefix("about:preferences") {
     *,
     *::before,
     *::after {

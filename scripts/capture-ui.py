@@ -135,6 +135,9 @@ def main() -> int:
         icons_src = ROOT / "ui" / "icons"
         if icons_src.is_dir():
             shutil.copytree(icons_src, chrome / "icons", dirs_exist_ok=True)
+        brand_src = ROOT / "ui" / "brand"
+        if brand_src.is_dir():
+            shutil.copytree(brand_src, chrome / "brand", dirs_exist_ok=True)
         # Screenshot-harness ONLY: suppress Firefox's -marionette candy stripe
         # on .urlbar-background so screenshots show the actual Flourish UI.
         # Production ui/userChrome.css never overrides remote-control indicators.

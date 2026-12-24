@@ -1,7 +1,8 @@
-// Flourish (FinnOS Browser) — Phase 3.2 Custom Dual-Mode defaults (MIT).
-// Uses only documented Firefox preferences; zero source patches required.
+// Flourish (FinnOS Browser) — De-branded Dual-Mode defaults (MIT).
+// Maps product decisions from FINNOS_BROWSER_UX_AND_FEATURE_CONCEPT.md
+// onto documented Firefox preferences.
 
-// Load FinnOS CSS tokens and browser-chrome overrides from profile/chrome/.
+// Load FinnOS CSS tokens, chrome/content overrides, and brand assets.
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 
 // Single tab model: Classic (horizontal) default, Sidebar (vertical) toggleable.
@@ -11,31 +12,66 @@ user_pref("sidebar.visibility", "always-show");
 user_pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
 user_pref("finnos.layout.default", "classic");
 
-// Calm, Arc/Ardia-inspired toolbar & New Tab defaults (zero news/sponsored/AI clutter).
+// Calm toolbar & New Tab defaults (only search + favorites).
 user_pref("browser.tabs.inTitlebar", 1);
 user_pref("browser.toolbars.bookmarks.visibility", "never");
 user_pref("browser.bookmarks.addedImportButton", false);
 user_pref("browser.aboutwelcome.enabled", false);
 user_pref("browser.startup.homepage_override.mstone", "ignore");
+user_pref("browser.tabs.firefox-view", false);
+user_pref("browser.tabs.firefox-view-next", false);
 user_pref("browser.newtabpage.enabled", true);
 user_pref("browser.newtabpage.activity-stream.feeds.system.topstories", false);
 user_pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
+user_pref("browser.newtabpage.activity-stream.feeds.section.highlights", false);
+user_pref("browser.newtabpage.activity-stream.feeds.discoverystreamfeed", false);
 user_pref("browser.newtabpage.activity-stream.showSponsored", false);
 user_pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
+user_pref("browser.newtabpage.activity-stream.showSponsoredCheckboxes", false);
 user_pref("browser.newtabpage.activity-stream.showSearch", true);
 user_pref("browser.newtabpage.activity-stream.feeds.topsites", true);
-user_pref("browser.ml.chat.enabled", false);
-user_pref("sidebar.main.tools", "history,bookmarks,passwords");
+user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
+user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
 user_pref("browser.urlbar.trimURLs", true);
+user_pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false);
+user_pref("browser.urlbar.suggest.quicksuggest.sponsored", false);
+user_pref("browser.urlbar.quicksuggest.enabled", false);
+
+// Strip out-of-scope Firefox features (AI, Pocket, Accounts/Sync, Shopping, Labs, Promos).
+user_pref("browser.ml.enable", false);
+user_pref("browser.ml.chat.enabled", false);
+user_pref("browser.ml.chat.page", false);
+user_pref("browser.ml.chat.shortcuts", false);
+user_pref("browser.ml.linkPreview.enabled", false);
+user_pref("extensions.pocket.enabled", false);
+user_pref("identity.fxaccounts.enabled", false);
+user_pref("identity.fxaccounts.toolbar.enabled", false);
+user_pref("browser.shopping.experience2023.enabled", false);
+user_pref("browser.shopping.experience2023.optedIn", 2);
+user_pref("browser.discovery.enabled", false);
+user_pref("browser.messaging-system.whatsNewPanel.enabled", false);
+user_pref("browser.uitour.enabled", false);
+user_pref("browser.promo.focus.enabled", false);
+user_pref("browser.vpn_promo.enabled", false);
+user_pref("browser.preferences.moreFromMozilla", false);
+user_pref("browser.preferences.experimental.hidden", true);
+user_pref("sidebar.main.tools", "history,bookmarks,passwords");
 
 // Linux / Wayland / XDG Desktop Portal integration (matches finn os/assets/finnos-portals.conf).
 user_pref("widget.use-xdg-desktop-portal.file-picker", 1);
 user_pref("widget.use-xdg-desktop-portal.mime-handler", 1);
 user_pref("widget.use-xdg-desktop-portal.open-uri", 1);
 
-// Keep browser security defaults intact; only disable unrelated telemetry noise.
+// Disable telemetry, studies, experiments, and background pings.
 user_pref("datareporting.healthreport.uploadEnabled", false);
 user_pref("toolkit.telemetry.enabled", false);
+user_pref("toolkit.telemetry.unified", false);
+user_pref("toolkit.telemetry.archive.enabled", false);
+user_pref("toolkit.telemetry.bhrPing.enabled", false);
+user_pref("toolkit.telemetry.newProfilePing.enabled", false);
+user_pref("toolkit.telemetry.updatePing.enabled", false);
+user_pref("app.normandy.enabled", false);
+user_pref("app.shield.optoutstudies.enabled", false);
 user_pref("browser.aboutConfig.showWarning", false);
 
 // Explicit marker pref verified by automated checks.
