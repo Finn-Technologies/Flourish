@@ -136,25 +136,37 @@
   }
 }
 
-/* Preferences — hide out-of-scope Mozilla/Sync/Labs/AI/Firefox branding entries */
+/* Preferences — hide out-of-scope Mozilla/Sync/Labs/AI/Firefox branding entries
+ * Selectors verified against Firefox 162.0.2 preferences.xhtml & live DOM. */
 @-moz-document url-prefix("about:preferences") {
   #category-sync,
   #category-more-from-mozilla,
   #category-experimental,
+  #category-ai-features,
   #category-ai-controls,
   #category-ai,
+  #category-about-firefox,
+  #helpButton,
+  #policies-container-content,
   #fxaGroup,
   #accountAndSyncGroup,
   #moreFromMozillaCategory,
   #experimentalCategory,
   #defaultBrowserBox,
+  setting-group[groupid="defaultBrowser"],
+  setting-group[groupid="newsletter"],
+  setting-group[groupid="aiControlsDescription"],
+  setting-group[groupid="aiFeatures"],
+  setting-group[groupid="aiStatesDescription"],
+  setting-group[groupid="account"],
+  img[src*="chrome://browser/skin/preferences/fox-ai.svg"],
   [data-l10n-id="settings-account-header"],
   moz-card[data-subcategory="account"],
   moz-card[data-subcategory="default-browser"] {
     display: none !important;
   }
 
-  /* Replace Firefox logo in Settings sidebar header with Flourish mark */
+  /* Replace Firefox logo in Settings sidebar header / content with Flourish mark */
   .main-heading::before,
   #categories .sidebar-header::before {
     background-image: url("brand/flourish-mark.svg") !important;

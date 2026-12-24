@@ -66,8 +66,15 @@ Capture fresh screenshots covering:
 - `about:preferences` (verify Sync/Account, More from Mozilla, and Labs are hidden)
 - Many tabs, narrow (`840×700`), desktop (`1280×800`, `1366×768`), wide (`1920×1080`), focus ring, reduced motion.
 
-## 4. Packaging Note for `0002-flourish-branding.patch`
-When building from source (`./scripts/build-artifact.sh`), register `resource://flourish-brand/` to serve `ui/brand/error-offline.svg` and `ui/brand/error-security.svg` (e.g. via a `jar.mn` / `chrome.manifest` resource line in the packaging step).
+## 4. Packaging & `resource://flourish-brand/` Registration
+`scripts/build-artifact.sh` copies `ui/brand/flourish-mark.svg`, `error-offline.svg`, and `error-security.svg` into `toolkit/content/flourish-brand/` and registers them in `toolkit/content/jar.mn` as:
+```text
+% resource flourish-brand %contentaccessible/flourish-brand/ contentaccessible=yes
+  contentaccessible/flourish-brand/flourish-mark.svg (flourish-brand/flourish-mark.svg)
+  contentaccessible/flourish-brand/error-offline.svg (flourish-brand/error-offline.svg)
+  contentaccessible/flourish-brand/error-security.svg (flourish-brand/error-security.svg)
+```
+This keeps the binary SVGs out of MPL-2.0 patch diffs while ensuring `resource://flourish-brand/*.svg` resolves cleanly inside `<net-error-card>` Shadow DOM during source builds.
 
 ## 5. Rollback
 Because patches are isolated in `patches/series` and upstream binaries are pinned by SHA-256 in `upstream/runtime.lock.json`, reverting a broken upgrade is a single `git revert` of the lockfile + patch commit followed by `./scripts/fetch-runtime.sh`.

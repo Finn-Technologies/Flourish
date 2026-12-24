@@ -944,6 +944,14 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   border-radius: 3px !important;
 }
 
+/* Replace Firefox logo in URL bar on internal chrome:// / about:* pages */
+#identity-box[pageproxystate="valid"].chromeUI #identity-icon {
+  list-style-image: url("brand/flourish-mark.svg") !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 4px !important;
+}
+
 /* Missing favicon fallback — crisp Hugeicons globe (16px) */
 .tabbrowser-tab:not([busy]):not([pinned]) .tab-icon-image:not([src]) {
   content: url("icons/globe.svg") !important;

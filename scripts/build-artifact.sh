@@ -51,6 +51,24 @@ if [[ "$MODE" == "--fetch-only" ]]; then
   exit 0
 fi
 
+# Copy Flourish MIT brand SVGs and register resource://flourish-brand/ for
+# patches/0002-flourish-branding.patch (net-error-illustrations.mjs).
+BRAND_SRC="$ROOT/ui/brand"
+BRAND_DST="$SRC_DIR/toolkit/content/flourish-brand"
+TOOLKIT_JAR_MN="$SRC_DIR/toolkit/content/jar.mn"
+mkdir -p "$BRAND_DST"
+cp -f "$BRAND_SRC/flourish-mark.svg" "$BRAND_SRC/error-offline.svg" "$BRAND_SRC/error-security.svg" "$BRAND_DST/"
+if [[ -f "$TOOLKIT_JAR_MN" ]] && ! grep -q "resource flourish-brand" "$TOOLKIT_JAR_MN"; then
+  cat >> "$TOOLKIT_JAR_MN" <<'JAR'
+
+# Flourish brand illustrations (MIT, copied by scripts/build-artifact.sh)
+% resource flourish-brand %contentaccessible/flourish-brand/ contentaccessible=yes
+  contentaccessible/flourish-brand/flourish-mark.svg (flourish-brand/flourish-mark.svg)
+  contentaccessible/flourish-brand/error-offline.svg (flourish-brand/error-offline.svg)
+  contentaccessible/flourish-brand/error-security.svg (flourish-brand/error-security.svg)
+JAR
+fi
+
 "$ROOT/scripts/apply-patches.sh" "$SRC_DIR"
 
 export MOZCONFIG="$ROOT/config/mozconfig.artifact"
