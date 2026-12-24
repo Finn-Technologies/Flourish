@@ -318,6 +318,18 @@ body {
   gap: 6px;
 }
 
+.dl-extra {
+  margin-top: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--finn-hair-soft);
+  background: color-mix(in srgb, var(--finn-raised) 65%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--finn-dim);
+  overflow-wrap: anywhere;
+}
+
 .dl-empty {
   padding: 28px 12px;
   text-align: center;

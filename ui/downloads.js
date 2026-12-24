@@ -106,13 +106,19 @@
     const pill = document.createElement("span");
     pill.className = "dl-pill";
     pill.dataset.state = item.state;
-    pill.textContent = item.state.replace("-", " ");
+    pill.textContent = item.state === "downloading" || item.state === "paused"
+      ? `${item.state.replace("-", " ")} · ${item.progress}%`
+      : item.state.replace("-", " ");
     top.append(meta, pill);
     row.append(top);
 
     if (item.state === "downloading" || item.state === "paused") {
       const barWrap = document.createElement("div");
       barWrap.className = "dl-progress";
+      barWrap.setAttribute("role", "progressbar");
+      barWrap.setAttribute("aria-valuenow", String(item.progress));
+      barWrap.setAttribute("aria-valuemin", "0");
+      barWrap.setAttribute("aria-valuemax", "100");
       const bar = document.createElement("div");
       bar.className = "dl-progress-bar";
       bar.style.width = `${item.progress}%`;
@@ -120,38 +126,77 @@
       row.append(barWrap);
     }
 
+    const details = document.createElement("div");
+    details.className = "dl-extra";
+    details.hidden = true;
+    details.textContent = `Source: https://${item.domain}/ · Destination: ${item.path} · Auto-open: disabled`;
+
+    const toggleDetailsBtn = (btn) => {
+      details.hidden = !details.hidden;
+      btn.textContent = details.hidden ? "Details" : "Hide details";
+      btn.setAttribute("aria-expanded", String(!details.hidden));
+    };
+
+    const flashCopied = async (btn, text, fallbackLabel) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied";
+      } catch (_) {
+        btn.textContent = "Copy unavailable";
+      }
+      setTimeout(() => { btn.textContent = fallbackLabel; }, 1400);
+    };
+
     const actions = document.createElement("div");
     actions.className = "dl-row-actions";
     if (item.state === "downloading") {
+      const copySrc = makeBtn("Copy source link", () => flashCopied(copySrc, `https://${item.domain}/${item.name}`, "Copy source link"));
+      const detBtn = makeBtn("Details", () => toggleDetailsBtn(detBtn));
+      detBtn.setAttribute("aria-expanded", "false");
       actions.append(
         makeBtn("Pause", () => { item.state = "paused"; item.speed = "Paused"; render(); }),
-        makeBtn("Cancel", () => { item.state = "cancelled"; item.speed = "Cancelled"; render(); })
+        makeBtn("Cancel", () => { item.state = "cancelled"; item.speed = "Cancelled"; render(); }),
+        copySrc,
+        detBtn
       );
     } else if (item.state === "paused") {
+      const copySrc = makeBtn("Copy source link", () => flashCopied(copySrc, `https://${item.domain}/${item.name}`, "Copy source link"));
+      const detBtn = makeBtn("Details", () => toggleDetailsBtn(detBtn));
+      detBtn.setAttribute("aria-expanded", "false");
       actions.append(
         makeBtn("Resume", () => { item.state = "downloading"; item.speed = "3.4 MB/s"; render(); }),
-        makeBtn("Cancel", () => { item.state = "cancelled"; item.speed = "Cancelled"; render(); })
+        makeBtn("Cancel", () => { item.state = "cancelled"; item.speed = "Cancelled"; render(); }),
+        copySrc,
+        detBtn
       );
     } else if (item.state === "security-pending") {
+      const detBtn = makeBtn("Details", () => toggleDetailsBtn(detBtn));
+      detBtn.setAttribute("aria-expanded", "false");
       actions.append(
         makeBtn("Keep (reviewed)", () => { item.state = "completed"; item.speed = "Completed"; render(); }),
-        makeBtn("Remove from list", () => removeFromList(item.id))
+        makeBtn("Remove from list", () => removeFromList(item.id)),
+        detBtn
       );
     } else if (item.state === "completed") {
+      const copyPath = makeBtn("Copy path", () => flashCopied(copyPath, item.path, "Copy path"));
+      const detBtn = makeBtn("Details", () => toggleDetailsBtn(detBtn));
+      detBtn.setAttribute("aria-expanded", "false");
       actions.append(
-        makeBtn("Copy path", async () => {
-          try { await navigator.clipboard.writeText(item.path); } catch (_) {}
-        }),
+        copyPath,
+        detBtn,
         makeBtn("Remove from list", () => removeFromList(item.id)),
         makeBtn("Delete file…", () => askDeleteFile(item), "is-danger")
       );
     } else {
+      const detBtn = makeBtn("Details", () => toggleDetailsBtn(detBtn));
+      detBtn.setAttribute("aria-expanded", "false");
       actions.append(
         makeBtn("Retry", () => { item.state = "downloading"; item.progress = 15; item.speed = "Retrying…"; render(); }),
+        detBtn,
         makeBtn("Remove from list", () => removeFromList(item.id))
       );
     }
-    row.append(actions);
+    row.append(actions, details);
     return row;
   }
 
