@@ -1,6 +1,6 @@
 /*
  * Flourish (FinnOS Browser) — De-branded Internal Content Surfaces (MIT)
- * Version: 0.5.0
+ * Version: 0.9.1
  *
  * Scoped strictly to internal browser pages (about:newtab, about:home,
  * about:blank, about:downloads, about:neterror, about:certerror,
@@ -16,12 +16,11 @@
     font-family: var(--finn-font-family) !important;
   }
 
-  /* Replace Firefox logo/wordmark with Flourish mark + wordmark */
   .search-wrapper .logo-and-wordmark .logo {
     background-image: url("brand/flourish-mark.svg") !important;
-    background-size: 56px 56px !important;
-    width: 56px !important;
-    height: 56px !important;
+    background-size: 48px 48px !important;
+    width: 48px !important;
+    height: 48px !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
   }
@@ -37,7 +36,7 @@
   .search-wrapper .logo-and-wordmark .wordmark::after {
     content: "Flourish";
     font-family: var(--finn-font-family) !important;
-    font-size: 28px !important;
+    font-size: 26px !important;
     font-weight: 600 !important;
     letter-spacing: -0.025em !important;
     color: var(--finn-ink) !important;
@@ -47,40 +46,10 @@
     background-color: var(--finn-raised) !important;
     border: 1px solid var(--finn-hair) !important;
     border-radius: 12px !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
     color: var(--finn-mute) !important;
   }
 
-  .search-wrapper .search-handoff-button:hover {
-    border-color: color-mix(in srgb, var(--finn-accent) 45%, var(--finn-hair)) !important;
-  }
-
-  .search-wrapper .search-handoff-button:focus-visible {
-    outline: 2px solid var(--finn-accent) !important;
-    outline-offset: 2px !important;
-  }
-
-  .top-site-outer .tile {
-    background-color: var(--finn-raised) !important;
-    border: 1px solid var(--finn-hair-soft) !important;
-    border-radius: 14px !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
-    transition:
-      transform var(--finn-motion-hover-in) cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow var(--finn-motion-hover-in) cubic-bezier(0.22, 1, 0.36, 1) !important;
-  }
-
-  .top-site-outer:hover .tile {
-    transform: translateY(-2px) !important;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08) !important;
-  }
-
-  .top-site-outer .title {
-    color: var(--finn-dim) !important;
-    font-weight: 500 !important;
-  }
-
-  /* Remove Pocket / Discover / sponsored / promo clutter */
   .section[data-section-id="topstories"],
   .ds-outer-wrapper-breakpoint-override,
   .sponsored-checkbox,
@@ -120,10 +89,7 @@
   }
 }
 
-/* Error pages — calm Flourish surface.
- * Note: Firefox 162's <net-error-card> renders its fox mascot inside Shadow DOM;
- * patches/0002-flourish-branding.patch replaces both brand.ftl strings and the
- * Shadow-DOM illustration URLs (no-connection.svg / security-error.svg) on rebuild. */
+/* Error pages — calm Flourish surface */
 @-moz-document url-prefix("about:neterror"), url-prefix("about:certerror") {
   body {
     background-color: var(--finn-paper) !important;
@@ -136,9 +102,47 @@
   }
 }
 
-/* Preferences — hide out-of-scope Mozilla/Sync/Labs/AI/Firefox branding entries
- * Selectors verified against Firefox 162.0.2 preferences.xhtml & live DOM. */
+/* Preferences — aggressive Flourish de-branding & token override
+ * Strips Firefox purple accents, Account/Sync, default-browser fox banner,
+ * AI controls, Labs, and More from Mozilla in Firefox 162.0.2. */
 @-moz-document url-prefix("about:preferences") {
+  :root,
+  body {
+    --in-content-page-background: var(--finn-paper) !important;
+    --in-content-page-color: var(--finn-ink) !important;
+    --in-content-box-background: var(--finn-raised) !important;
+    --in-content-border-color: var(--finn-hair) !important;
+    --in-content-primary-button-background: var(--finn-accent) !important;
+    --in-content-primary-button-text-color: #ffffff !important;
+    --in-content-accent-color: var(--finn-accent) !important;
+    --in-content-accent-color-active: #0052b8 !important;
+    --in-content-link-color: var(--finn-on) !important;
+    --in-content-focus-outline-color: var(--finn-accent) !important;
+    --color-accent-primary: var(--finn-accent) !important;
+    --color-accent-primary-hover: #0056bd !important;
+    --color-accent-primary-active: #0049a1 !important;
+    --brand-color-accent: var(--finn-accent) !important;
+    --brand-color-accent-hover: #0056bd !important;
+    --brand-color-accent-active: #0049a1 !important;
+    --focus-outline-color: var(--finn-accent) !important;
+    --background-color-canvas: var(--finn-paper) !important;
+    --background-color-box: var(--finn-raised) !important;
+    --text-color: var(--finn-ink) !important;
+    --text-color-deemphasized: var(--finn-mute) !important;
+    --border-color-card: var(--finn-hair-soft) !important;
+    --border-radius-medium: 8px !important;
+    --border-radius-large: 12px !important;
+    --font-family: var(--finn-font-family) !important;
+    font-family: var(--finn-font-family) !important;
+    background-color: var(--finn-paper) !important;
+    color: var(--finn-ink) !important;
+  }
+
+  .navigation {
+    background-color: var(--finn-surface-canvas) !important;
+    border-inline-end: 1px solid var(--finn-hair-soft) !important;
+  }
+
   #category-sync,
   #category-more-from-mozilla,
   #category-experimental,
@@ -146,6 +150,7 @@
   #category-ai-controls,
   #category-ai,
   #category-about-firefox,
+  #paneSync,
   #helpButton,
   #policies-container-content,
   #fxaGroup,
@@ -153,20 +158,37 @@
   #moreFromMozillaCategory,
   #experimentalCategory,
   #defaultBrowserBox,
+  #isNotDefaultPane,
+  #sync-container,
+  #backup-settings-group,
   setting-group[groupid="defaultBrowser"],
   setting-group[groupid="newsletter"],
   setting-group[groupid="aiControlsDescription"],
   setting-group[groupid="aiFeatures"],
   setting-group[groupid="aiStatesDescription"],
   setting-group[groupid="account"],
-  img[src*="chrome://browser/skin/preferences/fox-ai.svg"],
+  setting-group[groupid="sync"],
+  setting-group[groupid="backup"],
+  [data-category="paneSync"],
+  moz-card:has(#isNotDefaultPane),
+  moz-card:has(setting-group[groupid="defaultBrowser"]),
+  moz-card:has(setting-group[groupid="account"]),
+  [data-subcategory="account"],
+  [data-subcategory="default-browser"],
+  [data-subcategory="backup"],
+  [data-subcategory="ai"],
   [data-l10n-id="settings-account-header"],
-  moz-card[data-subcategory="account"],
-  moz-card[data-subcategory="default-browser"] {
+  [data-l10n-id="pane-sync-title3"],
+  [data-l10n-id="settings-default-browser-header"],
+  [data-l10n-id="pane-account-header"],
+  img[src*="chrome://browser/skin/preferences/fox"],
+  img[src*="chrome://browser/skin/preferences/no-default"],
+  img[src*="chrome://browser/skin/preferences/fxa"],
+  img[src*="chrome://browser/skin/logo-"],
+  img[src*="mozilla"] {
     display: none !important;
   }
 
-  /* Replace Firefox logo in Settings sidebar header / content with Flourish mark */
   .main-heading::before,
   #categories .sidebar-header::before {
     background-image: url("brand/flourish-mark.svg") !important;
@@ -177,10 +199,19 @@
     border-radius: 6px !important;
   }
 
-  window,
-  page,
-  body {
-    font-family: var(--finn-font-family) !important;
+  /* Calm rounded cards & search input inside native dialogs */
+  #searchInput,
+  moz-input-search {
+    --input-border-radius: 8px !important;
+    --border-color: var(--finn-hair) !important;
+  }
+
+  groupbox,
+  moz-card,
+  setting-group {
+    --card-border-radius: 12px !important;
+    --card-border-color: var(--finn-hair-soft) !important;
+    --card-background-color: var(--finn-raised) !important;
   }
 }
 

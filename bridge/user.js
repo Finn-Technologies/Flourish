@@ -1,6 +1,6 @@
 // Flourish (FinnOS Browser) — De-branded Dual-Mode defaults (MIT).
 // Maps product decisions from FINNOS_BROWSER_UX_AND_FEATURE_CONCEPT.md
-// onto documented Firefox preferences.
+// and the modular Gecko runtime architecture onto documented Firefox prefs.
 
 // Load FinnOS CSS tokens, chrome/content overrides, and brand assets.
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
@@ -11,6 +11,18 @@ user_pref("sidebar.verticalTabs", false);
 user_pref("sidebar.visibility", "always-show");
 user_pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
 user_pref("finnos.layout.default", "classic");
+
+// Zen-inspired productivity: native Split View & zero-AI Link Preview.
+user_pref("browser.tabs.splitView.enabled", true);
+user_pref("browser.ml.linkPreview.enabled", true);
+user_pref("browser.ml.linkPreview.longPress", true);
+user_pref("browser.ml.linkPreview.longPressMs", 650);
+user_pref("browser.ml.linkPreview.shift", true);
+user_pref("browser.ml.linkPreview.shiftAlt", false);
+user_pref("browser.ml.linkPreview.optin", false);
+user_pref("browser.ml.linkPreview.collapsed", true);
+user_pref("browser.ai.control.linkPreviewKeyPoints", "blocked");
+user_pref("browser.ai.control.default", "blocked");
 
 // Calm toolbar & New Tab defaults (only search + favorites).
 user_pref("browser.tabs.inTitlebar", 1);
@@ -37,12 +49,11 @@ user_pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false);
 user_pref("browser.urlbar.suggest.quicksuggest.sponsored", false);
 user_pref("browser.urlbar.quicksuggest.enabled", false);
 
-// Strip out-of-scope Firefox features (AI, Pocket, Accounts/Sync, Shopping, Labs, Promos).
+// Strip out-of-scope Firefox AI / chatbot / Pocket / Accounts / Shopping / Labs / Promos.
 user_pref("browser.ml.enable", false);
 user_pref("browser.ml.chat.enabled", false);
 user_pref("browser.ml.chat.page", false);
 user_pref("browser.ml.chat.shortcuts", false);
-user_pref("browser.ml.linkPreview.enabled", false);
 user_pref("extensions.pocket.enabled", false);
 user_pref("identity.fxaccounts.enabled", false);
 user_pref("identity.fxaccounts.toolbar.enabled", false);
@@ -56,6 +67,11 @@ user_pref("browser.vpn_promo.enabled", false);
 user_pref("browser.preferences.moreFromMozilla", false);
 user_pref("browser.preferences.experimental.hidden", true);
 user_pref("sidebar.main.tools", "history,bookmarks,passwords");
+
+// Smooth, crisp browser chrome motion (respects OS reduced-motion automatically).
+user_pref("toolkit.cosmeticAnimations.enabled", true);
+user_pref("general.smoothScroll", true);
+user_pref("browser.tabs.animate", true);
 
 // Linux / Wayland / XDG Desktop Portal integration (matches finn os/assets/finnos-portals.conf).
 user_pref("widget.use-xdg-desktop-portal.file-picker", 1);
@@ -75,4 +91,4 @@ user_pref("app.shield.optoutstudies.enabled", false);
 user_pref("browser.aboutConfig.showWarning", false);
 
 // Explicit marker pref verified by automated checks.
-user_pref("finnos.bridge.version", "0.9.0");
+user_pref("finnos.bridge.version", "0.9.1");

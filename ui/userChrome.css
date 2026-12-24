@@ -160,7 +160,7 @@ body,
 }
 
 #navigator-toolbox {
-  --finnos-bridge-loaded: "0.9.0";
+  --finnos-bridge-loaded: "0.9.1";
   --finnos-layout-mode: "classic";
   font-family: var(--finn-font-family) !important;
   background-color: var(--fl-frame) !important;
@@ -697,15 +697,14 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   margin: 0 !important;
 }
 
-/* Section label ("TODAY") aligned on the exact same left axis */
+/* Section label ("Tabs") aligned on the exact same left axis */
 :root:has(#vertical-tabs #tabbrowser-tabs) sidebar-main[expanded] #tabbrowser-arrowscrollbox::before {
-  content: "TODAY";
+  content: "Tabs";
   display: block;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 11.5px;
+  font-weight: 500;
   color: var(--fl-mute);
-  padding: 0 10px 8px 10px;
+  padding: 0 10px 6px 10px;
 }
 
 /* Vertical tab rows — unified 8px radius, crisp centering, zero border overlap */
@@ -1013,14 +1012,93 @@ toolbarbutton.toolbarbutton-1:focus-visible,
   outline-offset: -2px !important;
 }
 
+/* ---- Zen-inspired Split View & Zero-AI Link Preview --------------------- */
+#tabbrowser-tabs tab-split-view-wrapper {
+  border-radius: calc(var(--fl-radius-ui) + 2px) !important;
+  background-color: color-mix(in srgb, var(--fl-ink) 4%, transparent) !important;
+  box-shadow: inset 0 0 0 1px var(--fl-hair-soft) !important;
+  padding: 2px !important;
+  gap: 2px !important;
+  transition: background-color var(--finn-motion-hover-in) var(--fl-ease), box-shadow var(--finn-motion-hover-in) var(--fl-ease) !important;
+}
+
+#tabbrowser-tabs tab-split-view-wrapper[hasactivetab] {
+  background-color: color-mix(in srgb, var(--fl-accent) 8%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fl-accent) 26%, transparent) !important;
+}
+
+#tabbrowser-tabpanels[splitview] {
+  gap: 6px !important;
+  padding: 4px !important;
+  background-color: var(--fl-frame) !important;
+}
+
+#tabbrowser-tabpanels[splitview] > .split-view-panel,
+#tabbrowser-tabpanels[splitview] > hbox[splitview] {
+  border-radius: 10px !important;
+  overflow: clip !important;
+  background-color: var(--fl-sheet) !important;
+  box-shadow: 0 0 0 1px var(--fl-hair-soft) !important;
+  transition: box-shadow 180ms var(--fl-ease) !important;
+}
+
+#tabbrowser-tabpanels[splitview] > .split-view-panel[selected],
+#tabbrowser-tabpanels[splitview] > .split-view-panel:focus-within {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fl-accent) 65%, transparent) !important;
+}
+
+.split-view-splitter,
+splitter.split-view-splitter {
+  width: 6px !important;
+  border: none !important;
+  background-color: transparent !important;
+  position: relative !important;
+  transition: background-color 140ms var(--fl-ease) !important;
+}
+
+.split-view-splitter:hover,
+.split-view-splitter[state="dragging"] {
+  background-color: color-mix(in srgb, var(--fl-accent) 42%, transparent) !important;
+  border-radius: 999px !important;
+}
+
+#link-preview-panel {
+  --panel-border-radius: 14px !important;
+  --panel-border-color: var(--fl-hair) !important;
+  --panel-background: var(--fl-toolbar) !important;
+  --panel-color: var(--fl-ink) !important;
+  --panel-shadow: 0 18px 42px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--fl-hair) !important;
+  font-family: var(--finn-font-family) !important;
+}
+
+/* Smooth tab arrival */
+@keyframes fl-tab-settle {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tabbrowser-tab:not([pinned]) {
+  animation: fl-tab-settle 160ms var(--fl-ease) both !important;
+}
+
 /* ---- Reduced Motion ----------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+  .tabbrowser-tab,
   .tabbrowser-tab .tab-background,
   .tab-close-button,
   toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
   toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack,
   #urlbar .urlbar-background,
-  #tabs-newtab-button {
+  #tabs-newtab-button,
+  #tabbrowser-tabs tab-split-view-wrapper,
+  #tabbrowser-tabpanels[splitview] > .split-view-panel,
+  .split-view-splitter {
     transition: none !important;
     animation: none !important;
   }

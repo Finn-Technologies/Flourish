@@ -1,0 +1,45 @@
+name: Upstream Firefox Update Check
+
+on:
+  schedule:
+    # Weekly check (Mondays 06:00 UTC) — Floorp Runtime update pattern
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare locked Firefox version with Mozilla release channel
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          from pathlib import Path
+
+          lock = json.loads(Path("upstream/runtime.lock.json").read_text())
+          current = lock["upstream"]["version"]
+
+          with urllib.request.urlopen("https://product-details.mozilla.org/1.0/firefox_versions.json", timeout=15) as r:
+              versions = json.load(r)
+          latest = versions["LATEST_FIREFOX_VERSION"]
+          esr = versions.get("FIREFOX_ESR", "")
+
+          print(f"Pinned: {current}")
+          print(f"Latest release: {latest}")
+          print(f"Latest ESR: {esr}")
+
+          if latest != current:
+              print(f"::notice title=Firefox update available::{current} -> {latest}")
+              print("Next steps:")
+              print("  1. Update upstream/runtime.lock.json URLs + SHA-256 sums from SHA256SUMS")
+              print("  2. Run ./scripts/apply-patches.sh --check and rebase patches/ if needed")
+              print("  3. Run ./scripts/check.sh and python3 scripts/test-bridge.py")
+              print("  4. Review diff before merging (never auto-merge)")
+          else:
+              print("Up to date.")
+          PY
