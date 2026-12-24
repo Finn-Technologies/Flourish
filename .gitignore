@@ -1,1 +1,11 @@
-/target/
+# Downloaded runtimes, build outputs, and isolated dev profiles
+.runtime/
+.cache/
+.profile-dev/
+target/
+obj-*/
+upstream/firefox-source/
+*.tar.xz
+*.log
+__pycache__/
+*.pyc

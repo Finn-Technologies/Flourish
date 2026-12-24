@@ -1,36 +1,21 @@
-# Credits
+# Credits & Open-Source Attribution
 
-FinnOS is built by the FinnOS contributors ([LICENSE](LICENSE)) on top of open-source
-software, protocols, fonts, and icons. For full legal license texts and
-notices, see [NOTICE](NOTICE).
+FinnOS Browser (**Flourish**) builds on the following open-source projects and references:
 
-## Typography & Icons
-- **Fixel Display** — MacPaw & AlfaBravo (`SIL Open Font License 1.1`)
-- **HugeIcons** — Hugeicons (`MIT`, source for `display.svg` and `moon.svg`)
-- **DejaVu** and **Google Noto** (`ttf-dejavu`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`) — fallback and multi-script system fonts
+## Original Flourish Base (MIT)
+- **[Finn-Technologies/Flourish](https://github.com/Finn-Technologies/Flourish)** — MIT License.
+  Source for `src/url.rs` (pure-Rust URL validation, normalization, `display_host`, and 4-slot `~/.config/finn/flourish-pins.tsv` persistence) and the dual-mode browser architecture design.
 
-## Display, Compositor & UI Stack
-- **Wayland** & **wayland-protocols** — Freedesktop / Wayland project
-- **wlroots** — wlroots contributors (the compositor foundation for `finn-comp`)
-- **Qt 6** — The Qt Company and Qt contributors (`QtCore`, `QtGui`, `QtWidgets`, `QtSvg`, `QtDBus`, `QtNetwork`, `QtWebEngine`)
-- **LayerShellQt** — KDE contributors
-- **Mesa**, **libdrm**, **libinput**, **seatd**, **libxkbcommon**, **pixman**, **Xwayland**
-- **FreeType**, **Fontconfig**, **libwebp**
+## UI & Firefox-Chrome References
+- **[KiKaraage/ArcWTF](https://github.com/KiKaraage/ArcWTF)** — MIT License (Copyright 2025 KiKaraage).
+  Reference for Arc-style vertical sidebar framing, translucent control pills, and clean Firefox vertical-tab styling patterns.
+- **[Zen Browser](https://github.com/zen-browser/desktop)** — MPL-2.0 License.
+  Visual and layout design reference for floating rounded content sheets and compact sidebar ergonomics. No MPL-2.0 source files are copied into MIT-licensed directories.
+- **[Helium](https://github.com/imputnet/helium)** — Visual reference for minimal horizontal tabs and low-noise navigation chrome.
+- **[Ardia](https://github.com/ardia-browser/ardia)** — Product reference for dual-layout (Classic / Sidebar) UX and restrained downloads/command popovers.
 
-## Base System, Kernel & Services
-- **Linux kernel** — Linus Torvalds and kernel contributors
-- **systemd** — systemd contributors
-- **Arch Linux** & **Arch Linux ARM** — base packages, `pacman`, `archiso`, and `arch-install-scripts`
-- **Plymouth** — boot splash infrastructure
-- **GRUB** & **Syslinux** — bootloaders
-- **PipeWire** & **WirePlumber** — audio stack
-- **NetworkManager**, **wpa_supplicant**, **BlueZ**, **UPower** — connectivity & hardware services
-- **Flatpak**, **xdg-desktop-portal**, **xdg-desktop-portal-wlr** — Linux app compatibility
-- **Wine**, **Winetricks**, **Wine Mono**, **Wine Gecko** — Windows app compatibility (`x86_64`)
+## Engine Runtime (MPL-2.0)
+- **Mozilla Firefox / Gecko 162.0.2** — MPL-2.0 and third-party licenses. Downloaded unmodified into `.runtime/` from `archive.mozilla.org` and pinned in `upstream/runtime.lock.json`.
 
-## Apple Silicon Hardware Support
-- **Aurora Silicon** (`https://aurorasilicon.org`, `https://github.com/aurora-silicon`) — Apple Silicon M1–M6 and MacBook Neo Linux platform stack: `linux` (`linux-aurora` 16 KiB kernel, device trees, Apple DCP/NVMe/DockChannel/AOP/SEP drivers), `aura` (Stage 1/2 bootloader), `u-boot` (`uboot-aurora`), `speakerguardd` (speaker protection daemon), `aurora-audio`, `aurora-installer`, `aurora-sep` (Secure Enclave / Touch ID), and `mesa-aurora` / `vulkan-aurora`
-- **Asahi Linux** (`https://asahilinux.org`) — foundational Apple Silicon Linux bring-up, `m1n1`, `asahi-scripts`, `asahi-fwextract`, `speakersafetyd`, and Mesa AGX / Honeykrisp
-
-## Development & VM Tooling
-- **Lima** & **QEMU** — Apple Silicon `aarch64` development VM environment
+## Typography
+- **Fixel Display** — MacPaw & AlfaBravo (`SIL Open Font License 1.1`), synchronized from `finn os/ui/_tokens.fui`.

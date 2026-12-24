@@ -1,62 +1,36 @@
-# Flourish
+# FinnOS Browser (Flourish) — Firefox Runtime Foundation
 
-Experimental standalone FinnOS web browser, restored from the [FinnOS source snapshot](https://github.com/Finn-Technologies/FinnOS/tree/43594c847840014ba0c207b52768ad703842d032/rust/apps/flourish) before Elaris integration. This is a separate development project, not the default FinnOS browser. The FinnOS SDK is pinned to the original compatible revision.
+Phase-2 foundation for running the **Flourish** browser UI on a reproducible **Mozilla Firefox / Gecko** runtime (Wayland-first, Linux `x86_64` and `aarch64`).
 
+> **Positioning:** Flourish is developed as a separate evolution alongside **Elaris** (which remains the main browser in `finn os/`). Nothing in this foundation modifies `finn os/`.
 
-The Rust preview uses GTK 3, the FinnOS SDK and an optional WebKitGTK 4.1
-renderer. The horizontal strip takes inspiration from [Helium](https://helium.computer/).
-It runs inside the SDK's `GlassWindow` with `WindowControlsPill`, theme
-icons, an opaque tint behind page content and live appearance preferences.
+## Layout
 
-## Tabs and navigation
+| Path | Owner / License | Purpose |
+| :--- | :--- | :--- |
+| `upstream/runtime.lock.json` | FinnOS (MIT metadata) | Pinned Firefox release (`162.0.2`), URLs, and official SHA-256 sums for `x86_64` and `aarch64` |
+| `patches/` | Per-target (MPL-2.0 for Gecko) | Minimal ordered Firefox patch series (`series`) — zero unrelated Floorp/Zen features |
+| `bridge/` | FinnOS (MIT) | Minimal integration layer (runtime defaults, Wayland/portal prefs, enterprise policy, Chrome CSS/token loader) |
+| `ui/` | FinnOS (MIT) | Existing FinnOS token baseline (`tokens.css`) ready for Phase 3 UI port (no redesign) |
+| `config/` | FinnOS (MIT) | Reproducible `mozconfig` profiles (`artifact`, `x86_64` native, `aarch64`) |
+| `scripts/` | FinnOS (MIT) | Fetch/verify runtime, strict patch validator, dev launcher, automated checks |
+| `docs/` | FinnOS (MIT) | Build paths (fast UI/artifact vs native) and Phase 2 notes |
 
-Open a tab with **+** or **Ctrl+T**. Drag its title to reorder it. The
-strip shortens long titles and scrolls when it runs out of space. Hover
-for the full title. The gap between **+** and the window controls moves
-the window. Each tab keeps its own address draft, errors and page history
-while you work in other tabs.
-
-| Action | Shortcut |
-| --- | --- |
-| Select the address | Ctrl+L |
-| Revert an address edit | Escape in the address field |
-| Next or previous tab | Ctrl+Tab or Ctrl+Shift+Tab, also Ctrl+Page Down or Ctrl+Page Up |
-| Select by position | Ctrl+1 through Ctrl+8, or Ctrl+9 for the last tab |
-| Close | Ctrl+W, middle-click the tab, or use its close button |
-| Go back or forward | Alt+Left or Alt+Right |
-| Reload | Ctrl+R or F5 |
-| Stop loading | Stop button or Escape in the page |
-
-Closing a background tab keeps the selection. Closing the last tab
-opens a fresh one. The pin button opens four shared slots. Choose an
-empty slot to save the current address, select a saved page to open it,
-or use its remove button to free the slot. Existing links stay in
-`~/.config/finn/flourish-pins.tsv`. With WebKit enabled, saved links
-also appear on the new tab page.
-
-The address field accepts HTTP, HTTPS and `about:blank`. Bare domains
-default to HTTPS. Embedded credentials and other explicit schemes are
-rejected. With WebKit enabled, the lock requires a matching loaded URI
-and a TLS certificate with no reported errors. The default build displays
-the validated target and a notice that rendering is disabled. It allows
-tabs and pins, marks HTTPS addresses only, and keeps history and reload
-controls disabled.
-
-## Build and test
-
-From this repository on Linux, install the GTK 3 development libraries.
-The `browser` feature also requires the WebKitGTK 4.1 development libraries.
+## Quickstart (Fast UI / Prebuilt Runtime Loop)
 
 ```sh
-cargo test --locked -p finn-flourish
-cargo test --locked -p finn-flourish --features browser
-cargo run --locked -p finn-flourish --features browser
+./scripts/fetch-runtime.sh x86_64   # Downloads & verifies Firefox 162.0.2 into .runtime/x86_64/
+./scripts/check.sh                  # Validates lockfile, patches, bridge, scripts, licenses
+./scripts/run-dev.sh                # Launches with Wayland + isolated .profile-dev/ + FinnOS bridge
 ```
 
-Exercise native layout, selection, page disposal and WebKit callbacks
-offline with a display, Xvfb and a session bus.
+For headless and automated bridge verification:
 
 ```sh
-xvfb-run -a dbus-run-session -- cargo test --locked -p finn-flourish -- --ignored --test-threads=1
-xvfb-run -a dbus-run-session -- cargo test --locked -p finn-flourish --features browser -- --ignored --test-threads=1
+./scripts/run-dev.sh --smoke-test           # Headless screenshot into .cache/smoke.png
+./scripts/run-dev.sh --dump-bridge-check    # Live Marionette chrome-context bridge verification
+python3 ./scripts/test-bridge.py            # Same check directly
+./scripts/build-artifact.sh --verify-lock   # Verifies pinned Firefox source archive metadata
 ```
+
+See [docs/BUILD_PATHS.md](docs/BUILD_PATHS.md) for fast artifact/UI builds vs full native `x86_64` and `aarch64` builds.
