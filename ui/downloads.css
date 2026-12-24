@@ -98,7 +98,7 @@ body {
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 130ms ease, transform 90ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 90ms ease;
 }
 
 .dl-btn:hover {
@@ -241,7 +241,6 @@ body {
   flex-direction: column;
   gap: 24px;
   width: 100%;
-  transition: max-width 220ms cubic-bezier(0.22, 1, 0.36, 1), padding 220ms ease;
 }
 
 .dl-surface.is-compact {
@@ -327,10 +326,12 @@ body {
 }
 
 .dl-progress-bar {
+  width: 100%;
   height: 100%;
   background: var(--finn-accent);
   border-radius: 999px;
-  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dl-row-actions {

@@ -121,7 +121,7 @@
       barWrap.setAttribute("aria-valuemax", "100");
       const bar = document.createElement("div");
       bar.className = "dl-progress-bar";
-      bar.style.width = `${item.progress}%`;
+      bar.style.transform = `scaleX(${Math.max(0, Math.min(1, item.progress / 100))})`;
       barWrap.append(bar);
       row.append(barWrap);
     }

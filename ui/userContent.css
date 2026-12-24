@@ -215,8 +215,48 @@
   }
 }
 
+/* De-brand remaining Gecko internal surfaces (addons, logins, support, protections) */
+@-moz-document url-prefix("about:addons"), url-prefix("about:logins"), url-prefix("about:support"), url-prefix("about:protections") {
+  :root,
+  body {
+    --in-content-page-background: var(--finn-paper) !important;
+    --in-content-page-color: var(--finn-ink) !important;
+    --in-content-box-background: var(--finn-raised) !important;
+    --in-content-border-color: var(--finn-hair) !important;
+    --in-content-primary-button-background: var(--finn-accent) !important;
+    --in-content-primary-button-text-color: #ffffff !important;
+    --in-content-accent-color: var(--finn-accent) !important;
+    --in-content-link-color: var(--finn-on) !important;
+    --in-content-focus-outline-color: var(--finn-accent) !important;
+    --color-accent-primary: var(--finn-accent) !important;
+    --brand-color-accent: var(--finn-accent) !important;
+    --focus-outline-color: var(--finn-accent) !important;
+    --background-color-canvas: var(--finn-paper) !important;
+    --background-color-box: var(--finn-raised) !important;
+    --text-color: var(--finn-ink) !important;
+    --text-color-deemphasized: var(--finn-mute) !important;
+    --border-color-card: var(--finn-hair-soft) !important;
+    --font-family: var(--finn-font-family) !important;
+    font-family: var(--finn-font-family) !important;
+    background-color: var(--finn-paper) !important;
+    color: var(--finn-ink) !important;
+  }
+
+  /* Hide Firefox Account / Sync / promotional cards on internal pages */
+  .promo-card,
+  fxaccounts-section,
+  #fxa-status,
+  #category-recommendations,
+  #report-card,
+  .card.fxa-promo,
+  .mozilla-vpn-card,
+  img[src*="chrome://branding/"] {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  @-moz-document url("about:newtab"), url("about:home"), url("about:downloads"), url-prefix("about:neterror"), url-prefix("about:certerror"), url-prefix("about:preferences") {
+  @-moz-document url("about:newtab"), url("about:home"), url("about:downloads"), url-prefix("about:neterror"), url-prefix("about:certerror"), url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:logins"), url-prefix("about:support"), url-prefix("about:protections") {
     *,
     *::before,
     *::after {
