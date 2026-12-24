@@ -24,8 +24,10 @@ This document explains how **Flourish** tracks upstream Mozilla Firefox / Gecko 
    - **Targets:**
      - `browser/branding/unofficial/locales/en-US/brand.ftl`
      - `toolkit/content/errors/net-error-illustrations.mjs`
-   - **Why a patch is needed:** Enterprise policies and `userContent.css` cannot rewrite Fluent branding strings (`— Mozilla Firefox` window titles, `about:*` copy) or the Shadow-DOM `<net-error-card>` mascot SVG references (`no-connection.svg`, `security-error.svg`).
-   - **Effect:** Rebrands core strings to **Flourish / FinnOS** and points error illustrations to `resource://flourish-brand/error-offline.svg` and `resource://flourish-brand/error-security.svg`.
+     - `toolkit/content/widgets/moz-page-nav/moz-page-nav.css`
+     - `browser/components/preferences/preferences.js`
+   - **Why a patch is needed:** Enterprise policies and `userContent.css` cannot rewrite Fluent branding strings (`— Mozilla Firefox` window titles, `about:*` copy), the Shadow-DOM `<net-error-card>` mascot SVG references (`no-connection.svg`, `security-error.svg`), the Shadow-DOM Settings header Firefox logo (`moz-page-nav.css` → `.logo`), or the locked `browser.settings-redesign.enabled` default pane (`paneSync` with `Account and sync` / default-browser fox banner).
+   - **Effect:** Rebrands core strings to **Flourish / FinnOS**, points error illustrations to `resource://flourish-brand/error-offline.svg` and `error-security.svg`, swaps the Settings header logo to `resource://flourish-brand/flourish-mark.svg`, and opens `about:preferences` on `paneHome` instead of `paneSync`.
 
 ## 3. Step-by-Step Firefox Upgrade Workflow
 

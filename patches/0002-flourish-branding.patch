@@ -1,13 +1,16 @@
 # Purpose: Replace visible Mozilla Firefox branding strings (window titles,
-#          error pages, about pages) and swap the Firefox mascot illustrations
-#          on about:neterror / about:certerror for Flourish's own MIT SVGs.
-#          Policies and userContent.css cannot modify brand.ftl or the
-#          Shadow-DOM <net-error-card> illustration URLs.
+#          error pages, about pages), swap the Firefox mascot illustrations
+#          on about:neterror / about:certerror for Flourish's own MIT SVGs,
+#          replace the Shadow-DOM Settings header Firefox logo in moz-page-nav,
+#          and change the default about:preferences pane away from paneSync
+#          (Account and sync / Default browser fox banner) to paneHome.
 # License: MPL-2.0
 # Upstream Firefox version tested against: 162.0.2
 # Rebase targets:
 #   - browser/branding/unofficial/locales/en-US/brand.ftl
 #   - toolkit/content/errors/net-error-illustrations.mjs
+#   - toolkit/content/widgets/moz-page-nav/moz-page-nav.css
+#   - browser/components/preferences/preferences.js
 
 diff --git a/browser/branding/unofficial/locales/en-US/brand.ftl b/browser/branding/unofficial/locales/en-US/brand.ftl
 index 29afc06..0b998c5 100644
@@ -30,6 +33,22 @@ index 29afc06..0b998c5 100644
 +-brand-product-name = Flourish
 +-vendor-short-name = FinnOS
 +trademarkInfo = Flourish is built by FinnOS on the Mozilla Gecko engine.
+diff --git a/browser/components/preferences/preferences.js b/browser/components/preferences/preferences.js
+index 3d1fb3e..3127822 100644
+--- a/browser/components/preferences/preferences.js
++++ b/browser/components/preferences/preferences.js
+@@ -729,9 +729,9 @@ async function gotoPref(
+   let redesignEnabled = srdSectionPrefs.all;
+   let categories = document.getElementById("categories");
+   const kDefaultCategoryInternalName = redesignEnabled
+-    ? "paneSync"
++    ? "paneHome"
+     : "paneGeneral";
+-  const kDefaultCategory = redesignEnabled ? "sync" : "general";
++  const kDefaultCategory = redesignEnabled ? "home" : "general";
+   let hash = document.location.hash;
+   let category = aCategory || hash.substring(1) || kDefaultCategoryInternalName;
+ 
 diff --git a/toolkit/content/errors/net-error-illustrations.mjs b/toolkit/content/errors/net-error-illustrations.mjs
 index 6db706d..bd8a43a 100644
 --- a/toolkit/content/errors/net-error-illustrations.mjs
@@ -47,3 +66,16 @@ index 6db706d..bd8a43a 100644
 +    src: "resource://flourish-brand/error-security.svg",
    },
  };
+diff --git a/toolkit/content/widgets/moz-page-nav/moz-page-nav.css b/toolkit/content/widgets/moz-page-nav/moz-page-nav.css
+index bb9a418..0ffbdb3 100644
+--- a/toolkit/content/widgets/moz-page-nav/moz-page-nav.css
++++ b/toolkit/content/widgets/moz-page-nav/moz-page-nav.css
+@@ -58,7 +58,7 @@ nav {
+     display: inline-block;
+     height: var(--page-nav-heading-logo-size);
+     width: var(--page-nav-heading-logo-size);
+-    background: image-set(url("chrome://branding/content/about-logo.png"), url("chrome://branding/content/about-logo@2x.png") 2x) no-repeat center;
++    background: url("resource://flourish-brand/flourish-mark.svg") no-repeat center;
+     background-size: auto;
+     background-size: var(--page-nav-heading-logo-size);
+     /* heading logo should be centered above button icons */
