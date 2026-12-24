@@ -233,12 +233,14 @@
   });
 
   const switcher = document.getElementById("er-switcher");
-  if (switcher) {
+  const isPreview = params.get("preview") === "1";
+  if (switcher && isPreview) {
+    switcher.hidden = false;
     switcher.textContent = "";
     for (const [key, item] of Object.entries(ERROR_CATALOG)) {
       const a = document.createElement("a");
       a.className = "er-sw-btn" + (key === type ? " is-active" : "");
-      a.href = `error.html?type=${encodeURIComponent(key)}`;
+      a.href = `error.html?type=${encodeURIComponent(key)}&preview=1`;
       a.textContent = item.label;
       switcher.append(a);
     }

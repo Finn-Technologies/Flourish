@@ -145,6 +145,10 @@ def main() -> int:
             "downloads.html",
             "downloads.css",
             "downloads.js",
+            "settings.html",
+            "settings.css",
+            "settings.js",
+            "theme.js",
         ):
             src_ui = ROOT / "ui" / ui_file
             if src_ui.is_file():

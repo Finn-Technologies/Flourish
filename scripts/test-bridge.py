@@ -126,6 +126,10 @@ def main() -> int:
         "downloads.html",
         "downloads.css",
         "downloads.js",
+        "settings.html",
+        "settings.css",
+        "settings.js",
+        "theme.js",
     ):
         src_ui = ROOT / "ui" / ui_file
         if src_ui.is_file():
@@ -305,6 +309,7 @@ def main() -> int:
                     const errorSynced = hasChromeFile("error.html");
                     const onboardingSynced = hasChromeFile("onboarding.html");
                     const downloadsSynced = hasChromeFile("downloads.html");
+                    const settingsSynced = hasChromeFile("settings.html");
 
                     return {
                         appVersion: Services.appinfo.version,
@@ -325,6 +330,9 @@ def main() -> int:
                         prefPortalFilePicker: Services.prefs.getIntPref("widget.use-xdg-desktop-portal.file-picker", -1),
                         prefPortalOpenUri: Services.prefs.getIntPref("widget.use-xdg-desktop-portal.open-uri", -1),
                         prefPortalMime: Services.prefs.getIntPref("widget.use-xdg-desktop-portal.mime-handler", -1),
+                        prefSplitView: Services.prefs.getBoolPref("browser.tabs.splitView.enabled", false),
+                        prefLinkPreview: Services.prefs.getBoolPref("browser.ml.linkPreview.enabled", false),
+                        prefLinkPreviewAiBlocked: Services.prefs.getStringPref("browser.ai.control.linkPreviewKeyPoints", ""),
                         downloadsReady,
                         bookmarksOk,
                         historyOk,
@@ -335,6 +343,7 @@ def main() -> int:
                         errorSynced,
                         onboardingSynced,
                         downloadsSynced,
+                        settingsSynced,
                         initialTabs,
                         countBeforeToggle,
                         countVertical,
@@ -352,7 +361,7 @@ def main() -> int:
         )["value"]
 
         check("appVersion matches lockfile", result["appVersion"] == expected_version, result["appVersion"])
-        check("userChrome.css loaded (--finnos-bridge-loaded)", "0.9.0" in (result["bridgeMarker"] or ""), repr(result["bridgeMarker"]))
+        check("userChrome.css loaded (--finnos-bridge-loaded)", "0.9.1" in (result["bridgeMarker"] or ""), repr(result["bridgeMarker"]))
         check("tokens.css loaded (--finn-radius-tab)", result["tokenRadiusTab"] in ("8px", "8.0px"), repr(result["tokenRadiusTab"]))
         check("tokens.css loaded (--finn-accent == #0066db)", result["tokenAccent"].lower() == "#0066db", repr(result["tokenAccent"]))
         check("tokens.css semantic surfaces (--finn-paper, --finn-raised)", bool(result["tokenPaper"]) and bool(result["tokenRaised"]), f"{result['tokenPaper']} / {result['tokenRaised']}")
@@ -361,11 +370,13 @@ def main() -> int:
         check("policy DisableFirefoxStudies=true", result["disableStudies"])
         check("policy DontCheckDefaultBrowser=true", result["dontCheckDefault"])
         check("policy has no stale Pocket keys", result["noStalePocketKeys"])
-        check("pref finnos.bridge.version==0.9.0", result["prefBridgeVersion"] == "0.9.0", result["prefBridgeVersion"])
+        check("pref finnos.bridge.version==0.9.1", result["prefBridgeVersion"] == "0.9.1", result["prefBridgeVersion"])
         check("pref legacyUserProfileCustomizations=true", result["prefStylesheets"] is True)
         check("pref portal file-picker==1", result["prefPortalFilePicker"] == 1)
         check("pref portal open-uri==1", result["prefPortalOpenUri"] == 1)
         check("pref portal mime-handler==1", result["prefPortalMime"] == 1)
+        check("pref native splitView enabled", result["prefSplitView"] is True)
+        check("pref zero-AI linkPreview enabled", result["prefLinkPreview"] is True and result["prefLinkPreviewAiBlocked"] == "blocked", result["prefLinkPreviewAiBlocked"])
         check("native Downloads.sys.mjs subsystem ready", result["downloadsReady"] is True)
         check("Phase 4 PlacesUtils bookmarks insert/fetch/remove", result["bookmarksOk"] is True)
         check("Phase 4 PlacesUtils history reachable", result["historyOk"] is True)
@@ -376,6 +387,7 @@ def main() -> int:
         check("Phase 5 error.html synced to profile", result["errorSynced"] is True)
         check("Phase 5 onboarding.html synced to profile", result["onboardingSynced"] is True)
         check("Phase 5 downloads.html synced to profile", result["downloadsSynced"] is True)
+        check("Phase 5 settings.html synced to profile", result["settingsSynced"] is True)
         check(
             "Classic <-> Sidebar layout marker switches cleanly",
             "classic" in (result["layoutClassic"] or "") and "sidebar" in (result["layoutSidebar"] or ""),

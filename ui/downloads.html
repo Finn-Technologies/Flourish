@@ -7,32 +7,26 @@
   <link rel="icon" type="image/svg+xml" href="brand/flourish-mark.svg">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="downloads.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <main class="dl-shell">
     <header class="dl-header">
-      <div class="dl-title-row">
-        <span class="dl-badge-icon" aria-hidden="true"></span>
-        <div>
-          <h1 class="dl-title">Downloads</h1>
-          <p class="dl-sub">Managed by Gecko <code>Downloads.sys.mjs</code>. Files are never opened or executed automatically.</p>
-        </div>
+      <div class="dl-title-wrap">
+        <h1 class="dl-title">Downloads</h1>
+        <p class="dl-sub">Files are never opened or run automatically.</p>
       </div>
       <div class="dl-header-actions">
-        <button type="button" class="dl-btn" id="dl-mode-toggle">Compact popover view</button>
+        <button type="button" class="dl-btn" id="dl-mode-toggle">Compact view</button>
         <button type="button" class="dl-btn" id="dl-clear-completed">Clear completed</button>
-        <a class="dl-btn" href="newtab.html">New Tab</a>
+        <a class="dl-btn is-ghost" href="newtab.html">New Tab</a>
       </div>
     </header>
-
-    <div class="dl-notice" role="note">
-      <strong>Preview notice:</strong> Standalone <code>file://</code> mode displays simulated sample entries to verify the FinnOS Download Manager UX states. In live browsing, Firefox's native <code>Downloads.sys.mjs</code> remains the sole download backend.
-    </div>
 
     <section class="dl-toolbar" aria-label="Filter downloads">
       <div class="dl-search">
         <span class="dl-ic-search" aria-hidden="true"></span>
-        <input id="dl-search" type="search" placeholder="Search by filename or site" aria-label="Search downloads">
+        <input id="dl-search" type="search" placeholder="Search files or sites" aria-label="Search downloads">
       </div>
       <div class="dl-filters" role="tablist" aria-label="Status filter">
         <button type="button" class="dl-filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
@@ -51,13 +45,15 @@
         <h2 class="dl-group-title">Recent</h2>
         <div class="dl-list" id="dl-recent-list"></div>
       </div>
-      <div class="dl-empty" id="dl-empty" hidden>No downloads match your current filter.</div>
+      <div class="dl-empty" id="dl-empty" hidden>No downloads match your filter.</div>
     </section>
+
+    <p class="dl-preview-note" role="note">Preview mode: showing sample entries. Live downloads are handled directly by the browser engine.</p>
   </main>
 
   <dialog class="dl-dialog" id="dl-delete-dialog">
     <h2>Delete file from disk?</h2>
-    <p id="dl-delete-msg">This permanently deletes the file from your Downloads folder. Use "Remove from list" to keep the file.</p>
+    <p id="dl-delete-msg">This permanently removes the file from your Downloads folder. Use "Remove from list" to keep it.</p>
     <div class="dl-dialog-actions">
       <button type="button" class="dl-btn" id="dl-delete-cancel">Cancel</button>
       <button type="button" class="dl-btn is-danger" id="dl-delete-confirm">Delete file</button>

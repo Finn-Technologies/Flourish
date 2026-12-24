@@ -7,55 +7,41 @@
   <link rel="icon" type="image/svg+xml" href="brand/flourish-mark.svg">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="error.css">
+  <script src="theme.js"></script>
 </head>
 <body data-severity="info">
-  <div class="er-glow" aria-hidden="true"></div>
-
   <main class="er-shell" aria-live="polite">
-    <header class="er-brand">
-      <img src="brand/flourish-mark.svg" alt="" width="24" height="24">
-      <span>Flourish</span>
-      <span class="er-badge" id="er-category">Network</span>
-    </header>
+    <div class="er-icon-box" aria-hidden="true">
+      <img class="er-illustration" id="er-illustration" src="brand/error-offline.svg" alt="" width="40" height="32">
+    </div>
 
-    <section class="er-card">
-      <div class="er-hero">
-        <img class="er-illustration" id="er-illustration" src="brand/error-offline.svg" alt="" width="180" height="140">
-      </div>
+    <h1 class="er-title" id="er-title">No internet connection</h1>
+    <p class="er-summary" id="er-summary">Flourish cannot reach the web right now. Your open tabs are safe and will reload once you reconnect.</p>
+    <p class="er-target" id="er-target" hidden></p>
 
-      <div class="er-body">
-        <h1 class="er-title" id="er-title">No internet connection</h1>
-        <p class="er-summary" id="er-summary">Flourish cannot reach the web right now. Your open tabs are safe and will reload once you reconnect.</p>
-        <p class="er-target" id="er-target" hidden></p>
+    <ul class="er-tips" id="er-tips"></ul>
 
-        <ul class="er-tips" id="er-tips"></ul>
+    <div class="er-actions">
+      <button type="button" class="er-btn is-primary" id="er-retry">
+        <span class="er-ic er-ic-refresh" aria-hidden="true"></span>
+        <span>Try again</span>
+      </button>
+      <button type="button" class="er-btn" id="er-back">Go back</button>
+      <a class="er-btn is-ghost" href="newtab.html">New Tab</a>
+      <button type="button" class="er-btn is-ghost" id="er-copy">Copy details</button>
+    </div>
 
-        <div class="er-actions">
-          <button type="button" class="er-btn is-primary" id="er-retry">
-            <span class="er-ic er-ic-refresh" aria-hidden="true"></span>
-            <span>Try again</span>
-          </button>
-          <button type="button" class="er-btn" id="er-back">
-            <span class="er-ic er-ic-back" aria-hidden="true"></span>
-            <span>Go back</span>
-          </button>
-          <a class="er-btn" href="newtab.html">New Tab</a>
-          <button type="button" class="er-btn is-ghost" id="er-copy">Copy details</button>
-        </div>
+    <details class="er-details">
+      <summary>Technical details</summary>
+      <dl class="er-dl">
+        <div><dt>Code</dt><dd id="er-code">NS_ERROR_OFFLINE</dd></div>
+        <div><dt>Host</dt><dd id="er-host">—</dd></div>
+        <div><dt>Category</dt><dd id="er-cat-detail">Network</dd></div>
+        <div><dt>Time</dt><dd id="er-time">—</dd></div>
+      </dl>
+    </details>
 
-        <details class="er-details">
-          <summary>Technical details</summary>
-          <dl class="er-dl">
-            <div><dt>Error code</dt><dd id="er-code">NS_ERROR_OFFLINE</dd></div>
-            <div><dt>Host</dt><dd id="er-host">—</dd></div>
-            <div><dt>Timestamp</dt><dd id="er-time">—</dd></div>
-            <div><dt>Category</dt><dd id="er-cat-detail">Network</dd></div>
-          </dl>
-        </details>
-      </div>
-    </section>
-
-    <nav class="er-switcher" id="er-switcher" aria-label="Preview all error pages"></nav>
+    <nav class="er-switcher" id="er-switcher" aria-label="Preview all error pages" hidden></nav>
   </main>
 
   <script src="error.js"></script>

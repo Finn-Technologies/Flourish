@@ -130,6 +130,7 @@ fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io:
 
     for file in [
         "tokens.css",
+        "theme.js",
         "userChrome.css",
         "userContent.css",
         "newtab.html",
@@ -144,6 +145,9 @@ fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io:
         "downloads.html",
         "downloads.css",
         "downloads.js",
+        "settings.html",
+        "settings.css",
+        "settings.js",
     ] {
         let src = root.join("ui").join(file);
         if src.is_file() {

@@ -7,42 +7,39 @@
   <link rel="icon" type="image/svg+xml" href="brand/flourish-mark.svg">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="newtab.css">
+  <script src="theme.js"></script>
 </head>
 <body>
-  <div class="nt-ambient" aria-hidden="true">
-    <div class="nt-orb nt-orb-a"></div>
-    <div class="nt-orb nt-orb-b"></div>
-    <div class="nt-orb nt-orb-c"></div>
-    <div class="nt-grain"></div>
-  </div>
+  <nav class="nt-corner" aria-label="Browser tools">
+    <a class="nt-icon-btn" href="downloads.html" title="Downloads" aria-label="Downloads">
+      <span class="nt-ic nt-ic-download" aria-hidden="true"></span>
+    </a>
+    <a class="nt-icon-btn" href="settings.html" title="Settings" aria-label="Settings">
+      <span class="nt-ic nt-ic-settings" aria-hidden="true"></span>
+    </a>
+  </nav>
 
-  <main class="nt-shell" aria-label="Flourish New Tab">
-    <header class="nt-top nt-reveal" style="--stagger: 0">
+  <main class="nt-shell" aria-label="New Tab">
+    <header class="nt-head nt-enter" style="--d: 0">
       <div class="nt-brand">
-        <span class="nt-mark-wrap">
-          <img class="nt-mark" src="brand/flourish-mark.svg" alt="" width="40" height="40">
-        </span>
-        <div class="nt-brand-text">
-          <span class="nt-wordmark">Flourish</span>
-          <span class="nt-sub" id="nt-greeting">Good day</span>
-        </div>
+        <img class="nt-mark" src="brand/flourish-mark.svg" alt="" width="34" height="34">
+        <span class="nt-wordmark">Flourish</span>
       </div>
-
-      <div class="nt-clock-card" aria-live="polite">
+      <div class="nt-clock">
         <span class="nt-time" id="nt-time">--:--</span>
         <span class="nt-date" id="nt-date"></span>
       </div>
     </header>
 
-    <section class="nt-search-wrap nt-reveal" style="--stagger: 1" aria-label="Search and address">
+    <section class="nt-search-wrap nt-enter" style="--d: 1" aria-label="Search and address">
       <form class="nt-search" id="nt-search-form" role="search" autocomplete="off">
         <span class="nt-search-icon" aria-hidden="true"></span>
         <input
           id="nt-search-input"
           class="nt-search-input"
           type="search"
-          placeholder="Search the web or enter an address"
-          aria-label="Search the web or enter an address"
+          placeholder="Search or enter an address"
+          aria-label="Search or enter an address"
           autofocus
         >
         <kbd class="nt-kbd" aria-hidden="true">/</kbd>
@@ -58,21 +55,21 @@
           <button type="button" class="nt-engine" data-engine="wiki" role="radio" aria-checked="false">Wikipedia</button>
           <button type="button" class="nt-engine" data-engine="github" role="radio" aria-checked="false">GitHub</button>
         </div>
-        <span class="nt-hint" id="nt-hint">Local &amp; private — no feeds or tracking</span>
+        <span class="nt-hint" id="nt-hint">Press / to search</span>
       </div>
     </section>
 
-    <section class="nt-favorites nt-reveal" style="--stagger: 2" aria-label="Pinned favorites">
+    <section class="nt-favorites nt-enter" style="--d: 2" aria-label="Favorites">
       <div class="nt-section-head">
         <span class="nt-section-title">Favorites</span>
-        <button type="button" class="nt-link-btn" id="nt-add-toggle" aria-expanded="false" aria-controls="nt-add-form">
+        <button type="button" class="nt-text-btn" id="nt-add-toggle" aria-expanded="false" aria-controls="nt-add-form">
           <span class="nt-plus-icon" aria-hidden="true"></span>
-          <span>Add</span>
+          <span>Add site</span>
         </button>
       </div>
 
       <form class="nt-add-form" id="nt-add-form" hidden>
-        <input id="nt-pin-label" class="nt-mini-input" type="text" placeholder="Label (e.g. Docs)" maxlength="32" required>
+        <input id="nt-pin-label" class="nt-mini-input" type="text" placeholder="Name" maxlength="32" required>
         <input id="nt-pin-url" class="nt-mini-input" type="text" placeholder="https://example.org" required>
         <button type="submit" class="nt-mini-btn is-primary">Save</button>
         <button type="button" class="nt-mini-btn" id="nt-add-cancel">Cancel</button>
@@ -81,21 +78,6 @@
 
       <div class="nt-grid" id="nt-grid"></div>
     </section>
-
-    <footer class="nt-dock nt-reveal" style="--stagger: 3" aria-label="Browser shortcuts">
-      <a class="nt-pill" href="downloads.html">
-        <span class="nt-pill-icon nt-ic-download" aria-hidden="true"></span>
-        <span>Downloads</span>
-      </a>
-      <a class="nt-pill" href="onboarding.html">
-        <span class="nt-pill-icon nt-ic-layout" aria-hidden="true"></span>
-        <span>Layout</span>
-      </a>
-      <a class="nt-pill" href="error.html?type=offline">
-        <span class="nt-pill-icon nt-ic-globe" aria-hidden="true"></span>
-        <span>Error pages</span>
-      </a>
-    </footer>
   </main>
 
   <script src="newtab.js"></script>

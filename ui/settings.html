@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings — Flourish</title>
+  <link rel="icon" type="image/svg+xml" href="brand/flourish-mark.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="settings.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="st-shell">
+    <aside class="st-nav" aria-label="Settings categories">
+      <div class="st-brand">
+        <img src="brand/flourish-mark.svg" alt="" width="24" height="24">
+        <span class="st-brand-name">Settings</span>
+      </div>
+
+      <label class="st-search">
+        <span class="st-ic st-ic-search" aria-hidden="true"></span>
+        <input id="st-search" type="search" placeholder="Search all settings" aria-label="Search settings">
+      </label>
+
+      <nav class="st-nav-list" id="st-nav-list" role="tablist" aria-orientation="vertical">
+        <div class="st-nav-indicator" id="st-nav-indicator" aria-hidden="true"></div>
+        <button type="button" class="st-nav-item is-active" data-pane="general" role="tab" aria-selected="true" aria-controls="pane-general">
+          <span class="st-ic st-ic-settings" aria-hidden="true"></span><span>General</span>
+        </button>
+        <button type="button" class="st-nav-item" data-pane="home" role="tab" aria-selected="false" aria-controls="pane-home">
+          <span class="st-ic st-ic-globe" aria-hidden="true"></span><span>Home &amp; New Tab</span>
+        </button>
+        <button type="button" class="st-nav-item" data-pane="search" role="tab" aria-selected="false" aria-controls="pane-search">
+          <span class="st-ic st-ic-search" aria-hidden="true"></span><span>Search</span>
+        </button>
+        <button type="button" class="st-nav-item" data-pane="appearance" role="tab" aria-selected="false" aria-controls="pane-appearance">
+          <span class="st-ic st-ic-layout" aria-hidden="true"></span><span>Appearance &amp; Theme</span>
+        </button>
+        <button type="button" class="st-nav-item" data-pane="tabs" role="tab" aria-selected="false" aria-controls="pane-tabs">
+          <span class="st-ic st-ic-split" aria-hidden="true"></span><span>Tabs &amp; Split View</span>
+        </button>
+        <button type="button" class="st-nav-item" data-pane="privacy" role="tab" aria-selected="false" aria-controls="pane-privacy">
+          <span class="st-ic st-ic-lock" aria-hidden="true"></span><span>Privacy &amp; Security</span>
+        </button>
+        <button type="button" class="st-nav-item" data-pane="passwords" role="tab" aria-selected="false" aria-controls="pane-passwords">
+          <span class="st-ic st-ic-lock" aria-hidden="true"></span><span>Passwords &amp; Autofill</span>
+        </button>
+        <button type="button" class="st-nav-item" data-pane="downloads" role="tab" aria-selected="false" aria-controls="pane-downloads">
+          <span class="st-ic st-ic-download" aria-hidden="true"></span><span>Downloads</span>
+        </button>
+        <button type="button" class="st-nav-item" data-pane="language" role="tab" aria-selected="false" aria-controls="pane-language">
+          <span class="st-ic st-ic-globe" aria-hidden="true"></span><span>Language &amp; Access</span>
+        </button>
+        <button type="button" class="st-nav-item" data-pane="data" role="tab" aria-selected="false" aria-controls="pane-data">
+          <span class="st-ic st-ic-settings" aria-hidden="true"></span><span>Import &amp; Data</span>
+        </button>
+        <button type="button" class="st-nav-item" data-pane="system" role="tab" aria-selected="false" aria-controls="pane-system">
+          <span class="st-ic st-ic-settings" aria-hidden="true"></span><span>Shortcuts &amp; System</span>
+        </button>
+      </nav>
+
+      <div class="st-nav-foot">
+        <a class="st-back-link" href="newtab.html">
+          <span class="st-ic st-ic-back" aria-hidden="true"></span><span>New Tab</span>
+        </a>
+        <button type="button" class="st-export-btn" id="st-export-prefs" title="Export Gecko user.js preferences">Export user.js</button>
+      </div>
+    </aside>
+
+    <main class="st-main" id="st-main">
+      <!-- 1. GENERAL -->
+      <section class="st-pane is-active" id="pane-general" role="tabpanel" data-keywords="startup restore session browser default zoom smooth scroll performance hardware acceleration drm media autoplay spellcheck proxy network picture in picture">
+        <header class="st-pane-head">
+          <h1>General</h1>
+          <p>Startup, browsing behavior, media, performance, and network defaults.</p>
+        </header>
+
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">On startup</div><div class="st-row-desc">Choose what opens when Flourish starts.</div></div>
+            <select class="st-select" data-key="startup">
+              <option value="newtab">Open New Tab</option>
+              <option value="restore">Restore previous session</option>
+              <option value="blank">Open a blank page</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Check if Flourish is your default browser</div><div class="st-row-desc">Managed from desktop settings rather than startup popups.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="checkDefault" aria-label="Check default browser"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Default page zoom</div><div class="st-row-desc">Applies across websites you open.</div></div>
+            <select class="st-select" data-key="pageZoom">
+              <option value="80">80%</option>
+              <option value="90">90%</option>
+              <option value="100">100%</option>
+              <option value="110">110%</option>
+              <option value="125">125%</option>
+              <option value="150">150%</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Smooth scrolling</div><div class="st-row-desc">Use gentle physics when scrolling with wheel or trackpad.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="smoothScroll" aria-label="Smooth scrolling"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Picture-in-Picture controls</div><div class="st-row-desc">Show floating video pop-out controls on playing media.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="pipEnabled" aria-label="Picture-in-Picture controls"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Autoplay media</div><div class="st-row-desc">Control whether sites can play sound or video automatically.</div></div>
+            <select class="st-select" data-key="autoplay">
+              <option value="block-audio">Block audio</option>
+              <option value="block-all">Block audio and video</option>
+              <option value="allow">Allow</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Check spelling as you type</div><div class="st-row-desc">Underline misspelled words in text fields.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="spellcheck" aria-label="Check spelling"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Play DRM-controlled content</div><div class="st-row-desc">Required for some streaming video services.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="drmEnabled" aria-label="Play DRM-controlled content"></button>
+          </div>
+        </div>
+
+        <h2 class="st-subhead">Performance &amp; Network</h2>
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Hardware acceleration</div><div class="st-row-desc">Use GPU compositing when available for smoother rendering.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="hwAccel" aria-label="Hardware acceleration"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Connection &amp; proxy</div><div class="st-row-desc">Choose how Flourish connects to the internet.</div></div>
+            <select class="st-select" data-key="proxyMode">
+              <option value="system">Use system proxy</option>
+              <option value="direct">No proxy</option>
+              <option value="auto">Auto-detect</option>
+              <option value="manual">Manual configuration</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">DNS over HTTPS</div><div class="st-row-desc">Encrypt domain name lookups for stronger privacy.</div></div>
+            <select class="st-select" data-key="dohMode">
+              <option value="default">Default protection</option>
+              <option value="increased">Increased (Cloudflare / Quad9)</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. HOME & NEW TAB -->
+      <section class="st-pane" id="pane-home" role="tabpanel" data-keywords="home newtab homepage clock favorites shortcuts">
+        <header class="st-pane-head">
+          <h1>Home &amp; New Tab</h1>
+          <p>Keep your starting page quiet, useful, and free from feeds.</p>
+        </header>
+
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Homepage</div><div class="st-row-desc">Address opened for new windows and the Home button.</div></div>
+            <input class="st-input" type="text" data-key="homepage" placeholder="Flourish New Tab" aria-label="Homepage URL">
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Show clock &amp; date</div><div class="st-row-desc">Display subtle tabular time on the New Tab page.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="showClock" aria-label="Show clock"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Show Favorites grid</div><div class="st-row-desc">Show your pinned sites directly under the search field.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="showFavorites" aria-label="Show Favorites"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Sponsored content &amp; news feeds</div><div class="st-row-desc">Permanently disabled in Flourish.</div></div>
+            <span class="st-status-ok">Always off</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SEARCH -->
+      <section class="st-pane" id="pane-search" role="tabpanel" data-keywords="search engine duckduckgo startpage brave qwant ecosia wikipedia github urlbar address bar suggestions">
+        <header class="st-pane-head">
+          <h1>Search</h1>
+          <p>Choose your default search engine and what the address bar suggests.</p>
+        </header>
+
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Default search engine</div><div class="st-row-desc">Used across New Tab and address-bar searches.</div></div>
+            <select class="st-select" data-key="engine">
+              <option value="ddg">DuckDuckGo</option>
+              <option value="startpage">Startpage</option>
+              <option value="brave">Brave Search</option>
+              <option value="qwant">Qwant</option>
+              <option value="ecosia">Ecosia</option>
+              <option value="wiki">Wikipedia</option>
+              <option value="github">GitHub</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Search suggestions</div><div class="st-row-desc">Send typed queries to your search engine while typing.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="searchSuggestions" aria-label="Search suggestions"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Suggest browsing history</div><div class="st-row-desc">Include previously visited pages in the address bar.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="suggestHistory" aria-label="Suggest browsing history"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Suggest bookmarks</div><div class="st-row-desc">Match saved bookmarks as you type.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="suggestBookmarks" aria-label="Suggest bookmarks"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Suggest open tabs</div><div class="st-row-desc">Jump straight to tabs you already have open.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="suggestOpenTabs" aria-label="Suggest open tabs"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Trim https:// in address bar</div><div class="st-row-desc">Show cleaner domain names when not editing.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="trimUrls" aria-label="Trim https prefix"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. APPEARANCE & THEME (Zen Customization + Live Custom Colors!) -->
+      <section class="st-pane" id="pane-appearance" role="tabpanel" data-keywords="appearance theme colors custom accent tint dark light zen compact mode frame gap radius density toolbar buttons animations font">
+        <header class="st-pane-head">
+          <h1>Appearance &amp; Theme</h1>
+          <p>Custom colors, Zen-style compact mode, layout switching, and live surface tuning.</p>
+        </header>
+
+        <div class="st-layout-picker" role="radiogroup" aria-label="Browser layout">
+          <button type="button" class="st-layout-option is-selected" data-layout="classic" role="radio" aria-checked="true">
+            <div class="st-mini st-mini-classic" aria-hidden="true">
+              <div class="st-mini-top"><span class="st-mini-tab is-on"></span><span class="st-mini-tab"></span><span class="st-mini-tab"></span></div>
+              <div class="st-mini-bar"><span class="st-mini-url"></span></div>
+              <div class="st-mini-page"></div>
+            </div>
+            <div class="st-layout-meta"><span class="st-layout-name">Classic</span><span class="st-layout-desc">Horizontal tabs across the top</span></div>
+          </button>
+
+          <button type="button" class="st-layout-option" data-layout="sidebar" role="radio" aria-checked="false">
+            <div class="st-mini st-mini-sidebar" aria-hidden="true">
+              <div class="st-mini-rail">
+                <span class="st-mini-url"></span>
+                <span class="st-mini-pins"><i></i><i></i><i></i></span>
+                <span class="st-mini-vtab is-on"></span><span class="st-mini-vtab"></span><span class="st-mini-vtab"></span>
+              </div>
+              <div class="st-mini-page"></div>
+            </div>
+            <div class="st-layout-meta"><span class="st-layout-name">Sidebar</span><span class="st-layout-desc">Vertical tabs with pinned sites</span></div>
+          </button>
+        </div>
+
+        <h2 class="st-subhead">Colors &amp; Theme</h2>
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Color scheme</div><div class="st-row-desc">Follow your OS or pin light/dark across all Flourish pages.</div></div>
+            <div class="st-seg" role="radiogroup" aria-label="Color scheme">
+              <button type="button" class="st-seg-btn" data-scheme="system">System</button>
+              <button type="button" class="st-seg-btn" data-scheme="light">Light</button>
+              <button type="button" class="st-seg-btn" data-scheme="dark">Dark</button>
+            </div>
+          </div>
+
+          <div class="st-row st-row-wrap">
+            <div class="st-row-text"><div class="st-row-label">Accent color</div><div class="st-row-desc">Updates live across buttons, focus rings, tabs, and highlights.</div></div>
+            <div class="st-swatches" id="st-accent-swatches">
+              <button type="button" class="st-swatch" data-color="#0066DB" style="--sw:#0066DB" aria-label="Finn Blue"></button>
+              <button type="button" class="st-swatch" data-color="#0F766E" style="--sw:#0F766E" aria-label="Teal"></button>
+              <button type="button" class="st-swatch" data-color="#2563EB" style="--sw:#2563EB" aria-label="Cobalt"></button>
+              <button type="button" class="st-swatch" data-color="#4F46E5" style="--sw:#4F46E5" aria-label="Indigo"></button>
+              <button type="button" class="st-swatch" data-color="#B45309" style="--sw:#B45309" aria-label="Amber"></button>
+              <button type="button" class="st-swatch" data-color="#BE123C" style="--sw:#BE123C" aria-label="Rose"></button>
+              <button type="button" class="st-swatch" data-color="#15803D" style="--sw:#15803D" aria-label="Forest"></button>
+              <button type="button" class="st-swatch" data-color="#334155" style="--sw:#334155" aria-label="Slate"></button>
+              <label class="st-color-picker" title="Custom accent color">
+                <input type="color" id="st-accent-picker" value="#0066DB" aria-label="Custom accent color">
+                <span>Custom</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="st-row st-row-wrap">
+            <div class="st-row-text"><div class="st-row-label">Window frame tint</div><div class="st-row-desc">Add a subtle Zen-style tint to the window frame and sidebar canvas.</div></div>
+            <div class="st-tint-controls">
+              <label class="st-color-picker" title="Tint hue">
+                <input type="color" id="st-tint-picker" value="#0066DB" aria-label="Window tint color">
+                <span>Hue</span>
+              </label>
+              <div class="st-range-wrap">
+                <input type="range" id="st-tint-strength" min="0" max="18" step="1" data-key="tintStrength" aria-label="Tint intensity">
+                <span class="st-range-val" id="st-tint-val">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="st-subhead">Zen Customization</h2>
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Compact mode</div><div class="st-row-desc">Auto-hide chrome until you move your pointer near the edge.</div></div>
+            <select class="st-select" data-key="compactMode">
+              <option value="off">Off</option>
+              <option value="sidebar">Hide sidebar</option>
+              <option value="toolbar">Hide top toolbar</option>
+              <option value="both">Hide both</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Sidebar position</div><div class="st-row-desc">Place vertical tabs on the left or right edge.</div></div>
+            <select class="st-select" data-key="sidebarSide">
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Expand collapsed sidebar on hover</div><div class="st-row-desc">Smoothly widen the icon rail when hovering tabs.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="expandOnHover" aria-label="Expand sidebar on hover"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Window frame gap</div><div class="st-row-desc">Breathing room around the rounded web content sheet.</div></div>
+            <div class="st-range-wrap">
+              <input type="range" min="0" max="16" step="1" data-key="frameGap" aria-label="Window frame gap">
+              <span class="st-range-val" data-val-for="frameGap">8px</span>
+            </div>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Corner radius</div><div class="st-row-desc">Roundness of controls, tabs, and surfaces.</div></div>
+            <div class="st-range-wrap">
+              <input type="range" min="4" max="18" step="1" data-key="radius" aria-label="Corner radius">
+              <span class="st-range-val" data-val-for="radius">10px</span>
+            </div>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">UI density</div><div class="st-row-desc">Adjust row padding and spacing.</div></div>
+            <select class="st-select" data-key="density">
+              <option value="compact">Compact</option>
+              <option value="comfortable">Comfortable</option>
+              <option value="spacious">Spacious</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Text size</div><div class="st-row-desc">Scale Flourish interface text gently.</div></div>
+            <div class="st-range-wrap">
+              <input type="range" min="90" max="115" step="5" data-key="fontScale" aria-label="Text size">
+              <span class="st-range-val" data-val-for="fontScale">100%</span>
+            </div>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Smooth transitions</div><div class="st-row-desc">Always respects your OS reduced-motion setting.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="smoothMotion" aria-label="Smooth transitions"></button>
+          </div>
+        </div>
+
+        <h2 class="st-subhead">Toolbar Buttons</h2>
+        <div class="st-chips" id="st-toolbar-chips">
+          <button type="button" class="st-chip" data-tb="back">Back / Forward</button>
+          <button type="button" class="st-chip" data-tb="reload">Reload</button>
+          <button type="button" class="st-chip" data-tb="sidebar">Sidebar toggle</button>
+          <button type="button" class="st-chip" data-tb="split">Split View</button>
+          <button type="button" class="st-chip" data-tb="downloads">Downloads</button>
+          <button type="button" class="st-chip" data-tb="extensions">Extensions</button>
+          <button type="button" class="st-chip" data-tb="bookmark">Bookmark star</button>
+        </div>
+
+        <div class="st-row st-row-spaced">
+          <div class="st-row-text"><div class="st-row-label">Apply layout on next launch</div><div class="st-row-desc">Run once to persist your layout in <code>flourish-launcher</code>.</div></div>
+          <div class="st-cmd-inline">
+            <code id="st-layout-cmd">flourish-launcher --set-layout classic</code>
+            <button type="button" class="st-btn" id="st-copy-layout">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TABS & SPLIT VIEW -->
+      <section class="st-pane" id="pane-tabs" role="tabpanel" data-keywords="tabs split view zen link preview hover long press shift ctrl tab containers workspaces unload sleep">
+        <header class="st-pane-head">
+          <h1>Tabs &amp; Split View</h1>
+          <p>Zen-style split screen, zero-AI link previews, and tab management.</p>
+        </header>
+
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Split View</div><div class="st-row-desc">Place two tabs side by side in one framed window. Right-click any tab and choose Add Split View.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="splitView" aria-label="Split View"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Split pane gap</div><div class="st-row-desc">Spacing between side-by-side web panes.</div></div>
+            <div class="st-range-wrap">
+              <input type="range" min="2" max="16" step="1" data-key="splitGap" aria-label="Split pane gap">
+              <span class="st-range-val" data-val-for="splitGap">6px</span>
+            </div>
+          </div>
+
+          <div class="st-demo-box" aria-label="Interactive Split View preview">
+            <div class="st-split-stage" id="st-split-stage">
+              <div class="st-split-pane" id="st-split-left">
+                <div class="st-split-bar">Notes</div>
+                <div class="st-split-lines"><span></span><span class="s-70"></span><span class="s-55"></span></div>
+              </div>
+              <div class="st-split-handle" id="st-split-handle" role="separator" aria-orientation="vertical" aria-label="Resize split preview" tabindex="0"></div>
+              <div class="st-split-pane" id="st-split-right">
+                <div class="st-split-bar">Reference</div>
+                <div class="st-split-lines"><span class="s-80"></span><span class="s-60"></span><span class="s-40"></span></div>
+              </div>
+            </div>
+            <span class="st-demo-caption">Drag the divider to test Split View sizing.</span>
+          </div>
+
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Live Link Preview</div><div class="st-row-desc">Peek at a link in a calm card before opening a tab. AI key points stay blocked.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="linkPreview" aria-label="Live Link Preview"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Preview trigger</div><div class="st-row-desc">How link preview activates while browsing.</div></div>
+            <select class="st-select" data-key="previewTrigger">
+              <option value="both">Long-press or Shift + hover</option>
+              <option value="longpress">Long-press only</option>
+              <option value="shift">Shift + hover only</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Long-press delay</div><div class="st-row-desc">How long to hold before opening the preview card.</div></div>
+            <div class="st-range-wrap">
+              <input type="range" min="300" max="1200" step="50" data-key="longPressMs" aria-label="Long-press delay">
+              <span class="st-range-val" data-val-for="longPressMs">650ms</span>
+            </div>
+          </div>
+
+          <div class="st-demo-box">
+            <div class="st-preview-trigger-wrap">
+              <button type="button" class="st-sample-link" id="st-sample-link">Hover or click to preview a link</button>
+              <div class="st-preview-card is-open" id="st-preview-card" role="region" aria-label="Sample link preview">
+                <div class="st-pc-host">finn-os.org</div>
+                <div class="st-pc-title">FinnOS Design System</div>
+                <p class="st-pc-desc">Lightweight tokens, calm motion, and crisp typography built for Linux.</p>
+                <span class="st-pc-meta">No AI summary &middot; Local preview</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="st-subhead">Tab Behavior</h2>
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Open links in tabs instead of new windows</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="linksInTabs" aria-label="Open links in tabs"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Switch to new tab immediately</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="switchToNewTab" aria-label="Switch to new tab"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Warn before closing multiple tabs</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="warnCloseTabs" aria-label="Warn before closing tabs"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Ctrl+Tab cycles in recently used order</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="ctrlTabMru" aria-label="Ctrl+Tab MRU order"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Container tabs (multi-account isolation)</div><div class="st-row-desc">Keep work and personal logins separated in one window.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="containers" aria-label="Container tabs"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Unload inactive tabs when memory is low</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="tabUnload" aria-label="Unload inactive tabs"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PRIVACY & SECURITY -->
+      <section class="st-pane" id="pane-privacy" role="tabpanel" data-keywords="privacy security tracking etp cookies https gpc dnt phishing camera microphone location notifications telemetry ai">
+        <header class="st-pane-head">
+          <h1>Privacy &amp; Security</h1>
+          <p>Zero telemetry, blocked AI assistants, and full tracking controls.</p>
+        </header>
+
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Enhanced Tracking Protection</div><div class="st-row-desc">Blocks cross-site trackers, cryptominers, and fingerprinters.</div></div>
+            <select class="st-select" data-key="etpMode">
+              <option value="standard">Standard</option>
+              <option value="strict">Strict</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Global Privacy Control (GPC)</div><div class="st-row-desc">Tell websites not to sell or share your personal data.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="gpc" aria-label="Global Privacy Control"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">HTTPS-Only Mode</div><div class="st-row-desc">Encrypt all connections and warn before plain HTTP pages.</div></div>
+            <select class="st-select" data-key="httpsOnly">
+              <option value="all">All windows</option>
+              <option value="private">Private windows only</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Delete cookies when closing Flourish</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="clearCookiesOnExit" aria-label="Delete cookies on exit"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Block deceptive content &amp; dangerous downloads</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="safeBrowsing" aria-label="Safe browsing"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Telemetry, studies &amp; built-in AI</div><div class="st-row-desc">Locked off by Flourish browser policy.</div></div>
+            <span class="st-status-ok">Blocked</span>
+          </div>
+        </div>
+
+        <h2 class="st-subhead">Site Permissions</h2>
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Camera, microphone &amp; location</div><div class="st-row-desc">Manage allowed sites in the browser permission store.</div></div>
+            <a class="st-btn" href="about:preferences#privacy">Manage</a>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Block pop-up windows</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="blockPopups" aria-label="Block pop-up windows"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Block notification requests</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="blockNotifications" aria-label="Block notifications"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PASSWORDS & AUTOFILL -->
+      <section class="st-pane" id="pane-passwords" role="tabpanel" data-keywords="passwords logins autofill credit card address vault">
+        <header class="st-pane-head">
+          <h1>Passwords &amp; Autofill</h1>
+          <p>Local credential storage and form autofill preferences.</p>
+        </header>
+
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Ask to save passwords</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="savePasswords" aria-label="Ask to save passwords"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Autofill saved logins automatically</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="autofillLogins" aria-label="Autofill logins"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Autofill addresses</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="autofillAddresses" aria-label="Autofill addresses"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Suggest strong generated passwords</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="generatePasswords" aria-label="Generate passwords"></button>
+          </div>
+          <a class="st-row st-row-link" href="about:logins">
+            <div class="st-row-text"><div class="st-row-label">Open Password Vault</div><div class="st-row-desc">View, copy, edit, or delete saved logins directly in Gecko.</div></div>
+            <span class="st-ic st-ic-arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 8. DOWNLOADS -->
+      <section class="st-pane" id="pane-downloads" role="tabpanel" data-keywords="downloads folder save open automatically">
+        <header class="st-pane-head">
+          <h1>Downloads</h1>
+          <p>Safe file handling powered by XDG Desktop Portals.</p>
+        </header>
+
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Default folder</div><div class="st-row-desc">Where completed files are saved.</div></div>
+            <span class="st-value">~/Downloads</span>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Always ask where to save files</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="askSave" aria-label="Always ask where to save"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Auto-open downloaded files</div><div class="st-row-desc">Disabled by policy so nothing runs automatically.</div></div>
+            <span class="st-status-ok">Never</span>
+          </div>
+          <a class="st-row st-row-link" href="downloads.html">
+            <div class="st-row-text"><div class="st-row-label">Open Download Manager</div><div class="st-row-desc">Filter, inspect, pause, or remove downloads.</div></div>
+            <span class="st-ic st-ic-arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 9. LANGUAGE & ACCESSIBILITY -->
+      <section class="st-pane" id="pane-language" role="tabpanel" data-keywords="language translation accessibility contrast underline caret reduced motion font">
+        <header class="st-pane-head">
+          <h1>Language &amp; Accessibility</h1>
+          <p>Language preferences, readability, and keyboard accessibility.</p>
+        </header>
+
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Preferred language</div></div>
+            <select class="st-select" data-key="language">
+              <option value="en-US">English (US)</option>
+              <option value="de-DE">Deutsch</option>
+              <option value="fr-FR">Français</option>
+              <option value="es-ES">Español</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Offer local page translations</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="translate" aria-label="Offer translations"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Always underline links</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="underlineLinks" aria-label="Always underline links"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Navigate pages with a text cursor (Caret browsing)</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="caretBrowsing" aria-label="Caret browsing"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Use high-contrast focus outlines</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="highContrastFocus" aria-label="High contrast focus"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. IMPORT & DATA -->
+      <section class="st-pane" id="pane-data" role="tabpanel" data-keywords="import export backup reset json user.js bookmarks history extensions addons">
+        <header class="st-pane-head">
+          <h1>Import &amp; Data</h1>
+          <p>Back up your Flourish setup, export Gecko prefs, or manage extensions.</p>
+        </header>
+
+        <div class="st-group">
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Export Flourish user.js</div><div class="st-row-desc">Download a real Gecko <code>user.js</code> snippet reflecting all toggles you set here.</div></div>
+            <button type="button" class="st-btn is-primary" id="st-export-userjs-inline">Export user.js</button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Export settings backup (JSON)</div><div class="st-row-desc">Save your colors, layout, and preferences to a file.</div></div>
+            <button type="button" class="st-btn" id="st-export-json">Export JSON</button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Import settings backup (JSON)</div><div class="st-row-desc">Restore colors and preferences from a saved file.</div></div>
+            <label class="st-btn">Import JSON<input type="file" id="st-import-json" accept="application/json" hidden></label>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Reset all Flourish settings</div><div class="st-row-desc">Restore defaults for colors, layout, and toggles on Flourish pages.</div></div>
+            <button type="button" class="st-btn is-danger" id="st-reset">Reset defaults</button>
+          </div>
+          <a class="st-row st-row-link" href="about:addons">
+            <div class="st-row-text"><div class="st-row-label">Extensions &amp; Themes</div><div class="st-row-desc">Install, inspect, or disable browser extensions.</div></div>
+            <span class="st-ic st-ic-arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 11. SHORTCUTS & SYSTEM -->
+      <section class="st-pane" id="pane-system" role="tabpanel" data-keywords="shortcuts keyboard about version license wayland portal finnos gecko error onboarding">
+        <header class="st-pane-head">
+          <h1>Shortcuts &amp; System</h1>
+          <p>Keyboard shortcuts, platform status, and Flourish runtime details.</p>
+        </header>
+
+        <div class="st-group">
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">New tab</div></div><kbd class="st-kbd">Ctrl + T</kbd></div>
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Focus address bar</div></div><kbd class="st-kbd">Ctrl + L</kbd></div>
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Reopen closed tab</div></div><kbd class="st-kbd">Ctrl + Shift + T</kbd></div>
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Toggle vertical sidebar</div></div><kbd class="st-kbd">Ctrl + Alt + Z</kbd></div>
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Split View</div></div><span class="st-value">Right-click tab</span></div>
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Link Preview</div></div><kbd class="st-kbd">Shift + hover</kbd></div>
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Find in page</div></div><kbd class="st-kbd">Ctrl + F</kbd></div>
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Private window</div></div><kbd class="st-kbd">Ctrl + Shift + P</kbd></div>
+        </div>
+
+        <h2 class="st-subhead">System &amp; About</h2>
+        <div class="st-group">
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Flourish Browser</div><div class="st-row-desc">FinnOS Browser UI (MIT) on Mozilla Gecko 162.0.2 (MPL-2.0).</div></div><span class="st-value">0.9.1</span></div>
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Display &amp; Portals</div><div class="st-row-desc">Wayland-first with XDG Desktop Portals enabled.</div></div><span class="st-status-ok">Active</span></div>
+          <a class="st-row st-row-link" href="onboarding.html">
+            <div class="st-row-text"><div class="st-row-label">Run layout welcome again</div><div class="st-row-desc">Compare Classic and Sidebar tab layouts.</div></div>
+            <span class="st-ic st-ic-arrow" aria-hidden="true"></span>
+          </a>
+          <a class="st-row st-row-link" href="error.html?type=offline&amp;preview=1">
+            <div class="st-row-text"><div class="st-row-label">Preview connection screens</div><div class="st-row-desc">Inspect all 10 offline, DNS, timeout, and security states.</div></div>
+            <span class="st-ic st-ic-arrow" aria-hidden="true"></span>
+          </a>
+          <a class="st-row st-row-link" href="about:preferences">
+            <div class="st-row-text"><div class="st-row-label">Raw engine settings</div><div class="st-row-desc">Open Gecko's native dialog for advanced engine internals.</div></div>
+            <span class="st-ic st-ic-arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <div class="st-toast" id="st-toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

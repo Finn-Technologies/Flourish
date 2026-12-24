@@ -177,7 +177,7 @@
     if (!input || !hint) return;
     const raw = input.value.trim();
     if (!raw) {
-      hint.textContent = "Local & private — no feeds or tracking";
+      hint.textContent = "Press / to search";
       return;
     }
     const resolved = resolveInput(raw);
@@ -290,6 +290,13 @@
   }
 
   // Initialize
+  try {
+    const cfg = window.FlourishTheme?.loadSettings?.() || {};
+    const clockEl = document.querySelector(".nt-clock");
+    const favSection = document.querySelector(".nt-favorites");
+    if (clockEl && cfg.showClock === false) clockEl.hidden = true;
+    if (favSection && cfg.showFavorites === false) favSection.hidden = true;
+  } catch (_) {}
   updateClock();
   setInterval(updateClock, 15000);
   syncEngineButtons();
