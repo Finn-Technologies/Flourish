@@ -73,6 +73,7 @@ fi
 
 mkdir -p "$PROFILE_DIR/chrome" "$ROOT/.cache"
 cp "$ROOT/bridge/user.js" "$PROFILE_DIR/user.js"
+cp "$ROOT/bridge/site-search.json" "$PROFILE_DIR/chrome/site-search.json"
 if [[ "$LAYOUT_OVERRIDE" == "sidebar" ]]; then
   printf '\nuser_pref("sidebar.verticalTabs", true);\n' >> "$PROFILE_DIR/user.js"
 elif [[ "$LAYOUT_OVERRIDE" == "classic" ]]; then

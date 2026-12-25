@@ -129,6 +129,7 @@ def main() -> int:
         chrome = profile / "chrome"
         chrome.mkdir(parents=True)
         shutil.copy2(ROOT / "bridge" / "user.js", profile / "user.js")
+        shutil.copy2(ROOT / "bridge" / "site-search.json", chrome / "site-search.json")
         shutil.copy2(ROOT / "ui" / "tokens.css", chrome / "tokens.css")
         shutil.copy2(ROOT / "ui" / "userChrome.css", chrome / "userChrome.css")
         shutil.copy2(ROOT / "ui" / "userContent.css", chrome / "userContent.css")

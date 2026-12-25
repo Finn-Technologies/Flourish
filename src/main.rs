@@ -181,6 +181,12 @@ fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io:
         }
     }
 
+    // Site-search shortcuts (site-search-dumps) consumed by Layer B.
+    let site_search_src = root.join("bridge").join("site-search.json");
+    if site_search_src.is_file() {
+        fs::copy(&site_search_src, chrome_dir.join("site-search.json"))?;
+    }
+
     // Export persisted 4-slot pins for the calm Flourish New Tab page.
     let pins = url::load_pins();
     fs::write(chrome_dir.join("newtab-pins.json"), export_pins_json(&pins))?;

@@ -61,7 +61,7 @@ The script is safe to re-run: patches already present in the source tree are det
 ./scripts/check.sh
 ./scripts/run-dev.sh --dump-bridge-check
 ```
-Confirm all **101** live checks pass: `scripts/test-bridge.py` (48), `scripts/test-ui.py` (23 interactive own pages), `scripts/test-profile-sync.py` (14, fresh-profile state seeding), `scripts/test-branding.py` (7, patched-runtime branding on the artifact build), and `scripts/test-native-host.py` (9, real WebExtension Native Messaging round trips).
+Confirm all **109** live checks pass: `scripts/test-bridge.py` (48), `scripts/test-ui.py` (23 interactive own pages), `scripts/test-profile-sync.py` (14, fresh-profile state seeding), `scripts/test-branding.py` (7, patched-runtime branding on the artifact build), `scripts/test-native-host.py` (9, real WebExtension Native Messaging round trips), and `scripts/test-site-search.py` (8, site-search keyword bookmarks + URL bar result). Optional desktop checks: `scripts/test-platform-portal.py` (2), `scripts/test-platform-mpris.py` (4), `scripts/test-platform-drag.py` (3).
 
 ### Step 5: Re-run Visual QA
 Capture fresh screenshots covering:

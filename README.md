@@ -9,6 +9,7 @@ Flourish runs the FinnOS browser UI on a reproducible **Mozilla Firefox / Gecko*
 - **Own browser chrome:** Classic (horizontal) and Sidebar (vertical) layouts over one Gecko `gBrowser`, compact pinned tabs and a calm horizontal tab strip, native Split View, native link preview (AI key points blocked), Flourish-styled toolbar, URL bar and menus.
 - **Own internal pages:** Calm New Tab with a flowing contour-line canvas and no search-engine picker, 10-state error pages, onboarding with real layout switching, downloads preview, and a full Flourish Settings UI (11 searchable panes, custom colors, frame gap / radius / tint / density / font scale / compact mode, `user.js` export). Internal surfaces that remain engine-native are restyled and de-branded with Flourish wording and marks.
 - **Live Settings bridge with fresh-profile persistence:** internal pages send messages through `ui/ipc.js` to the Layer B autoconfig bridge (`bridge/flourish.cfg`), which applies theme/layout prefs to chrome, sets the real default search engine (`DuckDuckGo`, `Google`, `Bing`, `Wikipedia`) via `SearchService`, and persists the full visual/behaviour state to `~/.config/finn/flourish-state.json`. `flourish-launcher --sync-profile` seeds a fresh profile from it (`chrome/profile-defaults.json` / `.js`); the bridge hydrates theme, accent, radius, gaps, density, toolbar, layout and engine on first run, so a new profile opens with the previous session's look before Settings is ever opened.
+- **Site search shortcuts:** `bridge/site-search.json` (generated from the vendored `site-search-dumps` data under `vendor/site-search-dumps/`, MPL-2.0) registers the primary keyword of each site (`yt`, `gh`, `hn`, `wiki`, `reddit`, `spotify`, `twitch`, `twitter`) as Firefox keyword bookmarks in a `Flourish Site Search` folder through Layer B, so typing e.g. `yt cats` searches YouTube directly. Setup is idempotent and never overwrites an existing user keyword.
 - **Phase 5 system integration:** pure-Rust `flourish-launcher` with profile sync, `--system-check`, desktop entry + icon + Native Messaging installer, and a framed-stdio Native Messaging host.
 
 See [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md), [docs/PHASE_5_SYSTEM_INTEGRATION.md](docs/PHASE_5_SYSTEM_INTEGRATION.md), and [docs/FINNUI_GECKO_GATE.md](docs/FINNUI_GECKO_GATE.md) for details and honest boundaries.
@@ -24,6 +25,7 @@ See [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md), [docs/PHASE_5_SYSTEM_INTEG
 | `src/` | FinnOS (MIT) | Pure-Rust `flourish-launcher`: profile sync, URL/pin handling, system probe, Native Messaging host |
 | `config/` | FinnOS (MIT) | Reproducible `mozconfig` profiles (`artifact`, `x86_64` native, `aarch64`) |
 | `scripts/` | FinnOS (MIT) | Fetch/verify runtime, patch validator, dev launcher, desktop installer, automated checks |
+| `vendor/site-search-dumps/` | Zen Browser (MPL-2.0) | Vendored site-search site definitions + upstream validator/generator (`UPSTREAM.md` records provenance) |
 | `docs/` | FinnOS (MIT) | Build paths, feature matrix, Phase 5 integration, FinnUI ↔ Gecko gate |
 
 ## Quickstart (Fast UI / Prebuilt Runtime Loop)
@@ -44,11 +46,15 @@ python3 ./scripts/test-ui.py                # 23 interactive own-page checks
 python3 ./scripts/test-profile-sync.py      # 14 checks: state -> fresh profile seeding (Settings + New Tab)
 python3 ./scripts/test-branding.py          # 7 checks: patched runtime branding (title, SVG resources, Settings, neterror)
 python3 ./scripts/test-native-host.py       # 9 checks: real WebExtension -> Native Messaging host round trips
+python3 ./scripts/test-site-search.py       # 8 checks: site-search-dumps keyword bookmarks + URL bar result
+python3 ./scripts/test-platform-portal.py   # 2 checks: real XDG portal FileChooser.OpenFile (needs desktop session)
+python3 ./scripts/test-platform-mpris.py    # 4 checks: real MPRIS2 D-Bus PlayPause controls
+python3 ./scripts/test-platform-drag.py     # 3 checks: cross-window tab drag & drop (needs display)
 cargo test --offline                        # 14 launcher unit tests
 ./scripts/install-desktop.sh --dry-run      # Preview user-level desktop + native-host install
 ./scripts/build-artifact.sh --verify-lock   # Verifies pinned Firefox source archive metadata
 ```
 
-The five live suites take `--firefox`, `--launcher` and `--profile-root` (for example `--firefox $PWD/upstream/firefox-source/obj-artifact/dist/bin/firefox --launcher $PWD/target/release/flourish-launcher --profile-root /tmp/opencode`) and together cover **101 checks** on host and in the FinnOS VM. `scripts/fetch-runtime.sh` automatically deploys the patched local artifact build when it exists and otherwise falls back to the prebuilt Mozilla binary.
+The six live suites take `--firefox`, `--launcher` and `--profile-root` (for example `--firefox $PWD/upstream/firefox-source/obj-artifact/dist/bin/firefox --launcher $PWD/target/release/flourish-launcher --profile-root /tmp/opencode`) and together cover **109 checks** on host and in the FinnOS VM. The three platform scripts add 9 live desktop checks (XDG portal, MPRIS2, cross-window tab drag). `scripts/fetch-runtime.sh` automatically deploys the patched local artifact build when it exists and otherwise falls back to the prebuilt Mozilla binary.
 
 See [docs/BUILD_PATHS.md](docs/BUILD_PATHS.md) for fast artifact/UI builds vs full native `x86_64` and `aarch64` builds.

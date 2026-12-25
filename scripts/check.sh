@@ -8,7 +8,7 @@ pass() { printf "PASS  %s\n" "$1"; }
 fail() { printf "FAIL  %s\n" "$1" >&2; FAIL=1; }
 
 # 1. Required files and license separation
-for f in LICENSE NOTICE CREDITS README.md Cargo.toml src/main.rs src/url.rs src/system.rs src/native_host.rs upstream/runtime.lock.json patches/series bridge/bridge.manifest.json bridge/policies.json bridge/user.js bridge/autoconfig.js bridge/flourish.cfg ui/tokens.css ui/theme.js ui/userChrome.css ui/userContent.css ui/newtab.html ui/newtab.css ui/newtab.js ui/error.html ui/error.css ui/error.js ui/onboarding.html ui/onboarding.css ui/onboarding.js ui/downloads.html ui/downloads.css ui/downloads.js ui/settings.html ui/settings.css ui/settings.js ui/ipc.js ui/bridge.html packaging/org.finnos.Flourish.desktop packaging/native-messaging/org.finnos.flourish.json config/mozconfig.artifact config/mozconfig.x86_64 config/mozconfig.aarch64 docs/BUILD_PATHS.md docs/PHASE_5_SYSTEM_INTEGRATION.md docs/FINNUI_GECKO_GATE.md docs/ARCHITECTURE_NORANEKO_ALIGNMENT.md .github/workflows/ci.yml .github/workflows/upstream-update.yml scripts/build-artifact.sh scripts/install-desktop.sh scripts/sync-tokens.py scripts/test-bridge.py scripts/test-branding.py scripts/test-profile-sync.py scripts/test-ui.py scripts/test-native-host.py; do
+for f in LICENSE NOTICE CREDITS README.md Cargo.toml src/main.rs src/url.rs src/system.rs src/native_host.rs upstream/runtime.lock.json patches/series bridge/bridge.manifest.json bridge/policies.json bridge/site-search.json bridge/user.js bridge/autoconfig.js bridge/flourish.cfg ui/tokens.css ui/theme.js ui/userChrome.css ui/userContent.css ui/newtab.html ui/newtab.css ui/newtab.js ui/error.html ui/error.css ui/error.js ui/onboarding.html ui/onboarding.css ui/onboarding.js ui/downloads.html ui/downloads.css ui/downloads.js ui/settings.html ui/settings.css ui/settings.js ui/ipc.js ui/bridge.html packaging/org.finnos.Flourish.desktop packaging/native-messaging/org.finnos.flourish.json config/mozconfig.artifact config/mozconfig.x86_64 config/mozconfig.aarch64 docs/BUILD_PATHS.md docs/PHASE_5_SYSTEM_INTEGRATION.md docs/FINNUI_GECKO_GATE.md docs/ARCHITECTURE_NORANEKO_ALIGNMENT.md .github/workflows/ci.yml .github/workflows/upstream-update.yml scripts/build-artifact.sh scripts/install-desktop.sh scripts/sync-tokens.py scripts/test-bridge.py scripts/test-branding.py scripts/test-profile-sync.py scripts/test-ui.py scripts/test-native-host.py scripts/test-site-search.py scripts/test-platform-portal.py scripts/test-platform-mpris.py scripts/test-platform-drag.py scripts/sync-site-search.py vendor/site-search-dumps/LICENSE vendor/site-search-dumps/UPSTREAM.md vendor/site-search-dumps/scripts/sites.py; do
   if [[ -f "$ROOT/$f" ]]; then
     pass "exists: $f"
   else
@@ -17,7 +17,7 @@ for f in LICENSE NOTICE CREDITS README.md Cargo.toml src/main.rs src/url.rs src/
 done
 
 # 2. JSON validation
-for j in upstream/runtime.lock.json bridge/bridge.manifest.json bridge/policies.json packaging/native-messaging/org.finnos.flourish.json; do
+for j in upstream/runtime.lock.json bridge/bridge.manifest.json bridge/policies.json bridge/site-search.json packaging/native-messaging/org.finnos.flourish.json; do
   if jq empty "$ROOT/$j" >/dev/null 2>&1; then
     pass "valid JSON: $j"
   else
@@ -62,10 +62,10 @@ else
   fail "build-artifact.sh --verify-lock"
 fi
 if command -v python3 >/dev/null 2>&1; then
-  if python3 -B -m py_compile "$ROOT/scripts/test-bridge.py" "$ROOT/scripts/test-branding.py" "$ROOT/scripts/test-profile-sync.py" "$ROOT/scripts/test-ui.py" "$ROOT/scripts/test-native-host.py" "$ROOT/scripts/sync-tokens.py"; then
-    pass "python3 syntax: test-bridge.py, test-branding.py, test-profile-sync.py, test-ui.py, test-native-host.py, sync-tokens.py"
+  if python3 -B -m py_compile "$ROOT/scripts/test-bridge.py" "$ROOT/scripts/test-branding.py" "$ROOT/scripts/test-profile-sync.py" "$ROOT/scripts/test-ui.py" "$ROOT/scripts/test-native-host.py" "$ROOT/scripts/test-site-search.py" "$ROOT/scripts/test-platform-portal.py" "$ROOT/scripts/test-platform-mpris.py" "$ROOT/scripts/test-platform-drag.py" "$ROOT/scripts/sync-site-search.py" "$ROOT/scripts/sync-tokens.py"; then
+    pass "python3 syntax: test-bridge.py, test-branding.py, test-profile-sync.py, test-ui.py, test-native-host.py, test-site-search.py, test-platform-portal.py, test-platform-mpris.py, test-platform-drag.py, sync-site-search.py, sync-tokens.py"
   else
-    fail "python3 syntax: test-bridge.py, test-branding.py, test-profile-sync.py, test-ui.py, test-native-host.py, sync-tokens.py"
+    fail "python3 syntax: test-bridge.py, test-branding.py, test-profile-sync.py, test-ui.py, test-native-host.py, test-site-search.py, test-platform-portal.py, test-platform-mpris.py, test-platform-drag.py, sync-site-search.py, sync-tokens.py"
   fi
   if [[ -f "$ROOT/../../finn os/ui/_tokens.fui" ]]; then
     if python3 -B "$ROOT/scripts/sync-tokens.py" --check >/dev/null; then
@@ -73,6 +73,11 @@ if command -v python3 >/dev/null 2>&1; then
     else
       fail "ui/tokens.css out of sync with finn os/ui/_tokens.fui"
     fi
+  fi
+  if python3 -B "$ROOT/scripts/sync-site-search.py" --check >/dev/null; then
+    pass "site-search data in sync with vendored site-search-dumps"
+  else
+    fail "site-search data out of sync; run scripts/sync-site-search.py --write"
   fi
 fi
 

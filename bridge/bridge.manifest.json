@@ -15,12 +15,13 @@
     "print": "XDG Desktop Portal / CUPS (org.freedesktop.impl.portal.Print=gtk)",
     "mediaControls": "Firefox built-in MPRIS over D-Bus",
     "windowing": "Firefox native Wayland backend (MOZ_ENABLE_WAYLAND=1)",
-    "extensions": "Standard Firefox WebExtensions (AddonManager / .xpi)"
+    "extensions": "Standard Firefox WebExtensions (AddonManager / .xpi)",
+    "siteSearch": "site-search-dumps (vendored, MPL-2.0) primary keywords registered as Firefox keyword bookmarks in the 'Flourish Site Search' folder"
   },
   "excludedUpstreamFeatures": [
     "Floorp workspaces / SSB / PWA runtime",
     "Floorp Shared Source License components",
     "Noraneko Deno feles-build toolchain",
-    "Zen Browser surfer overlay and feature set"
+    "Zen Browser surfer overlay (site-search-dumps data is vendored separately under MPL-2.0)"
   ]
 }

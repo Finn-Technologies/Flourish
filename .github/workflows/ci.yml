@@ -38,3 +38,6 @@ jobs:
 
       - name: Run real WebExtension native messaging checks
         run: python3 ./scripts/test-native-host.py
+
+      - name: Run site-search-dumps keyword checks
+        run: python3 ./scripts/test-site-search.py
