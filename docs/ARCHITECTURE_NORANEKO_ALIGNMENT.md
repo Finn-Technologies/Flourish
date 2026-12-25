@@ -17,11 +17,11 @@ CSS overrides restyle tabs, sidebar, URL bar, and split-view panes, and hide Fir
 - **Own routing:** `Ctrl+T` / New Tab open `chrome/newtab.html`; the Settings entry points open `chrome/settings.html`, so Firefox's stock `about:preferences` redesign pane is not shown in normal use.
 - **Live Settings:** `ui/settings.html` sends state via `ui/ipc.js` → hidden `chrome/bridge.html?d=…` → `gBrowser.addProgressListener`, and the bridge applies theme variables, layout attributes, layout prefs (`sidebar.revamp`, `sidebar.verticalTabs`), motion, and the real default search engine (`SearchService`).
 - **Layout switching from onboarding:** the Classic/Sidebar cards send `{op:"layout"}` through the same IPC channel; the chrome layout changes without dropping tabs.
-- **Persistence:** layer B persists state into `finnos.ui.state` and launch prefs so same-profile restarts restore all visual settings, and `flourish-launcher --sync-profile` carries layout/prefs/search engine into a fresh profile.
+- **Persistence:** layer B persists state into `finnos.ui.state`, launch prefs, and `~/.config/finn/flourish-state.json` so same-profile restarts restore all visual settings. `flourish-launcher --sync-profile` carries layout/prefs/search engine plus the full state snapshot into a fresh profile (`chrome/profile-defaults.json` + `.js`), and the bridge hydrates that snapshot on first run (theme, accent, radius, gaps, density, toolbar, engine), then mirrors runtime state to `chrome/profile-state.js`.
 
 Still requiring source patches or a native rebuild:
 
-- Replace Shadow-DOM Firefox icons/illustrations (`moz-page-nav`, `net-error-card`) without `patches/0002-flourish-branding.patch` compiled into `omni.ja` / the runtime.
+- Replace Shadow-DOM Firefox icons/illustrations (`moz-page-nav`, `net-error-card`) or Fluent brand strings without `patches/0002-flourish-branding.patch` built into the runtime. The artifact build (`docs/BUILD_PATHS.md`) does compile it and was verified live on host and VM; a stock runtime from `scripts/fetch-runtime.sh` does not contain it.
 - Swap Gecko's HTML chrome for native FinnUI widgets (no web/XUL renderer in `finn-ui`; see `docs/FINNUI_GECKO_GATE.md`).
 - Extend Firefox's own chrome internals beyond what `Cu`/`Ci`/`Services`/`ChromeUtils` expose in the autoconfig sandbox (no `IOUtils`/`PathUtils`/`URL` there).
 

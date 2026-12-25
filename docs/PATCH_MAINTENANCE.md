@@ -27,7 +27,8 @@ This document explains how **Flourish** tracks upstream Mozilla Firefox / Gecko 
      - `toolkit/content/widgets/moz-page-nav/moz-page-nav.css`
      - `browser/components/preferences/preferences.js`
    - **Why a patch is needed:** Enterprise policies and `userContent.css` cannot rewrite Fluent branding strings (`— Mozilla Firefox` window titles, `about:*` copy), the Shadow-DOM `<net-error-card>` mascot SVG references (`no-connection.svg`, `security-error.svg`), the Shadow-DOM Settings header Firefox logo (`moz-page-nav.css` → `.logo`), or the locked `browser.settings-redesign.enabled` default pane (`paneSync` with `Account and sync` / default-browser fox banner).
-   - **Effect:** Rebrands core strings to **Flourish / FinnOS**, points error illustrations to `resource://flourish-brand/error-offline.svg` and `error-security.svg`, swaps the Settings header logo to `resource://flourish-brand/flourish-mark.svg`, and opens `about:preferences` on `paneHome` instead of `paneSync`.
+   - **Effect:** Rebrands core strings to **Flourish / FinnOS** (`brand-shorter-name`/`brand-short-name`/`brand-shortcut-name`/`brand-product-name` = `Flourish`, `brand-full-name` = `Flourish Browser`, `vendor-short-name` = `FinnOS`), points error illustrations to `resource://flourish-brand/error-offline.svg` and `error-security.svg`, swaps the Settings header logo to `resource://flourish-brand/flourish-mark.svg`, and opens `about:preferences` on `paneHome` instead of `paneSync`.
+   - **Artifact-build note:** the artifact build compiles the `unofficial` branding, whose `brand.ftl` carries `Nightly` strings; the hunk therefore starts at line 19 (`@@ -19,9 +19,9 @@`) and must keep the following `trademarkInfo = { " " }` line as trailing context. Without it `git apply` rejects the hunk. `scripts/apply-patches.sh` is idempotent: it skips a patch when `git apply --reverse --check` succeeds, so re-running it on an already patched source tree neither fails nor duplicates changes.
 
 ## 3. Step-by-Step Firefox Upgrade Workflow
 
@@ -53,12 +54,14 @@ If a patch fails:
 3. Regenerate the patch using `git diff`, preserving the MPL-2.0 header and updating `# Upstream Firefox version tested against: <new-version>`.
 4. Never skip or disable failing patches silently.
 
+The script is safe to re-run: patches already present in the source tree are detected via `git apply --reverse --check` and skipped.
+
 ### Step 4: Verify assets, tokens, policies, and runtime
 ```bash
 ./scripts/check.sh
 ./scripts/run-dev.sh --dump-bridge-check
 ```
-Confirm all **20/20** Marionette bridge checks pass.
+Confirm all **68** live Marionette checks pass: `scripts/test-bridge.py` (47), `scripts/test-profile-sync.py` (14, fresh-profile state seeding), and `scripts/test-branding.py` (7, patched-runtime branding on the artifact build).
 
 ### Step 5: Re-run Visual QA
 Capture fresh screenshots covering:
@@ -77,6 +80,8 @@ Capture fresh screenshots covering:
   contentaccessible/flourish-brand/error-security.svg (flourish-brand/error-security.svg)
 ```
 This keeps the binary SVGs out of MPL-2.0 patch diffs while ensuring `resource://flourish-brand/*.svg` resolves cleanly inside `<net-error-card>` Shadow DOM during source builds.
+
+**Deploying an artifact build to another machine/VM:** `obj-artifact/dist/bin` produced by the artifact build contains thousands of absolute symlinks pointing back into the build host's source tree (7,859 of them for Firefox `162.0.2`; they appear as broken links on any other machine and cause `Missing chrome or resource URL` startup failures). Copy the tree with symlinks dereferenced, e.g. `tar -chzf - -C upstream/firefox-source/obj-artifact/dist bin | ssh <vm> 'tar -xzf - -C <runtime-dir>/firefox --strip-components=1'`, and verify the target has `0` symlinks. After deploying, copy `bridge/autoconfig.js` to `defaults/pref/`, `bridge/flourish.cfg` to the runtime root, and `bridge/policies.json` to `distribution/` (the launcher/tests do this when the runtime dir is writable).
 
 ## 5. Rollback
 Because patches are isolated in `patches/series` and upstream binaries are pinned by SHA-256 in `upstream/runtime.lock.json`, reverting a broken upgrade is a single `git revert` of the lockfile + patch commit followed by `./scripts/fetch-runtime.sh`.

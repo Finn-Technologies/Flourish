@@ -23,11 +23,15 @@ This document defines the three build paths for the FinnOS Browser (Flourish).
 - **Used for:** Editing Firefox's built-in JS/CSS/XUL/FTL browser-chrome files without compiling Gecko.
 - **Config:** `config/mozconfig.artifact` (`--enable-artifact-builds`, `--enable-default-toolkit=cairo-gtk3-wayland`).
 - **Disk:** ~10–15 GB (source checkout + `obj-artifact`).
-- **Commands (once Mozilla source is checked out into `upstream/firefox-source/`):**
+- **Commands (once Mozilla source is checked out and configured in `upstream/firefox-source/`):**
   ```sh
   ./scripts/apply-patches.sh upstream/firefox-source
-  MOZCONFIG="$PWD/config/mozconfig.artifact" ./upstream/firefox-source/mach build
+  cd upstream/firefox-source
+  MOZ_ARTIFACT_TASK=EbfD1hSaSDGCHgQQSSOraA MOZCONFIG="$PWD/../../config/mozconfig.artifact" ./mach build
   ```
+- **Output / verification:** incremental rebuild takes a few seconds; `obj-artifact/dist/bin` contains the patched chrome files (`brand.ftl`, `net-error-illustrations.mjs`, `moz-page-nav.css`, `preferences.js`) and the `resource://flourish-brand/` SVGs registered in `jar.mn` by `scripts/build-artifact.sh`. Run the live suites against it with `--firefox $PWD/upstream/firefox-source/obj-artifact/dist/bin/firefox --launcher $PWD/target/release/flourish-launcher --profile-root /tmp/opencode` (`test-bridge.py` 47, `test-profile-sync.py` 14, `test-branding.py` 7).
+- **Deployment pitfall:** the artifact `dist/bin` contains absolute symlinks into the build source tree; when copying it to a VM or another machine, dereference them (`tar -chzf -`) and check the target has zero symlinks (see `docs/PATCH_MAINTENANCE.md` §4).
+- **Patches vs. full build:** the artifact build already includes both patches in `patches/series`; a full native compile is only needed for Gecko C++/Rust changes.
 
 ---
 

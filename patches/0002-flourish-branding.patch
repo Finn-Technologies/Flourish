@@ -16,23 +16,22 @@ diff --git a/browser/branding/unofficial/locales/en-US/brand.ftl b/browser/brand
 index 29afc06..0b998c5 100644
 --- a/browser/branding/unofficial/locales/en-US/brand.ftl
 +++ b/browser/branding/unofficial/locales/en-US/brand.ftl
-@@ -1,9 +1,9 @@
- 
- 
---brand-shorter-name = Firefox
---brand-short-name = Firefox
---brand-shortcut-name = Firefox
---brand-full-name = Mozilla Firefox
---brand-product-name = Firefox
---vendor-short-name = Mozilla
--trademarkInfo = Firefox and the Firefox logos are trademarks of the Mozilla Foundation.
+@@ -19,9 +19,9 @@
+--brand-shorter-name = Nightly
+--brand-short-name = Nightly
+--brand-shortcut-name = Nightly
+--brand-full-name = Nightly
 +-brand-shorter-name = Flourish
 +-brand-short-name = Flourish
 +-brand-shortcut-name = Flourish
 +-brand-full-name = Flourish Browser
+ # This brand name can be used in messages where the product name needs to
+ # remain unchanged across different versions (Nightly, Beta, etc.).
+--brand-product-name = Firefox
+--vendor-short-name = Mozilla
 +-brand-product-name = Flourish
 +-vendor-short-name = FinnOS
-+trademarkInfo = Flourish is built by FinnOS on the Mozilla Gecko engine.
+ trademarkInfo = { " " }
 diff --git a/browser/components/preferences/preferences.js b/browser/components/preferences/preferences.js
 index 3d1fb3e..3127822 100644
 --- a/browser/components/preferences/preferences.js

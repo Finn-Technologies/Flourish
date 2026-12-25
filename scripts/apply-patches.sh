@@ -43,6 +43,10 @@ fi
 
 for p in "${PATCHES[@]}"; do
   p_path="$ROOT/patches/$p"
+  if git -C "$TARGET_DIR" apply --reverse --check "$p_path" >/dev/null 2>&1; then
+    echo "Patch $p already applied; skipping."
+    continue
+  fi
   echo "Checking patch $p..."
   git -C "$TARGET_DIR" apply --check "$p_path"
   echo "Applying patch $p..."
