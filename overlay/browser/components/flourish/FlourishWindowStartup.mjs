@@ -54,14 +54,23 @@ function applyLook(root, state) {
     style.setProperty("--fl-blur-panel", `${state.glassBlur ?? 35}px`);
     style.setProperty("--fl-chrome-bg", `color-mix(in srgb, ${accent} ${state.ambientTint ?? 12}%, var(--fl-chrome))`);
     style.setProperty("--fl-chrome-alpha", String((state.chromeOpacity ?? 85) / 100));
-    style.setProperty("--fl-gradient-accent", state.gradientAccent === false ? "none" : `linear-gradient(120deg, ${accent}, ${accent2})`);
+    style.setProperty("--fl-gradient-accent", accent);
   } catch (_) {}
 }
 
 export function applyStateToWindow(win, state) {
   const root = win.document.documentElement;
   applyLook(root, state);
-  FlourishLayout.apply(win, state.layout);
+  if (win.gBrowserInit && win.gBrowserInit.delayedStartupFinished) {
+    FlourishLayout.apply(win, state.layout);
+  } else {
+    root.setAttribute("data-flourish-layout", FlourishLayout.normalizeLayout(state.layout) || "top");
+    root.setAttribute("data-fl-layout-pending", "true");
+    win.setTimeout(() => {
+      root.removeAttribute("data-fl-layout-pending");
+      try { FlourishLayout.apply(win, state.layout); } catch (_) {}
+    }, 250);
+  }
   if (state.theme === "light" || state.theme === "dark") {
     root.setAttribute("data-fl-theme", state.theme);
   } else {

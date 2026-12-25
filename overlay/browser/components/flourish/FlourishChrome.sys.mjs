@@ -236,8 +236,9 @@ export function injectSidebarExtras(win) {
   const tabsRow = doc.createElementNS(HTML_NS, "button");
   tabsRow.className = "fl-sidebar-row fl-tabs-search-row";
   const tabsIcon = doc.createElementNS(HTML_NS, "span");
-  tabsIcon.className = "fl-sidebar-icon";
-  tabsIcon.innerHTML = ICONS.search;
+  tabsIcon.className = "fl-sidebar-icon fl-mask-icon";
+  tabsIcon.style.setProperty("--fl-icon-url", 'url("chrome://browser/content/flourish/icons/search.svg")');
+  tabsIcon.style.backgroundColor = "currentColor";
   const tabsLabel = doc.createElementNS(HTML_NS, "span");
   tabsLabel.className = "fl-sidebar-row-label";
   tabsLabel.textContent = "Tabs";

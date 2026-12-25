@@ -20,7 +20,7 @@
       style.setProperty("--fl-blur-panel", `${state.glassBlur ?? 35}px`);
       style.setProperty("--fl-chrome-bg", `color-mix(in srgb, ${accent} ${state.ambientTint ?? 12}%, var(--fl-chrome))`);
       style.setProperty("--fl-chrome-alpha", String((state.chromeOpacity ?? 85) / 100));
-      style.setProperty("--fl-gradient-accent", state.gradientAccent === false ? "none" : `linear-gradient(120deg, ${accent}, ${accent2})`);
+      style.setProperty("--fl-gradient-accent", accent);
       if (state.theme === "light" || state.theme === "dark") {
         root.setAttribute("data-fl-theme", state.theme);
         root.setAttribute("data-flourish-theme", state.theme);

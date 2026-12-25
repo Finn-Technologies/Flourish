@@ -134,7 +134,7 @@
     style.setProperty("--fl-blur-panel", `${s.glassBlur ?? 35}px`);
     style.setProperty("--fl-chrome-bg", `color-mix(in srgb, ${accent} ${s.ambientTint ?? 12}%, var(--fl-chrome))`);
     style.setProperty("--fl-chrome-alpha", String((s.chromeOpacity ?? 85) / 100));
-    style.setProperty("--fl-gradient-accent", s.gradientAccent === false ? "none" : `linear-gradient(120deg, ${accent}, ${accent2})`);
+    style.setProperty("--fl-gradient-accent", accent);
   }
 
   function hslToHex(h, sat, light) {
@@ -735,8 +735,8 @@
     for (let i = searchIndex.length - 1; i >= 0; i--) {
       if (searchIndex[i].pane === currentPane) searchIndex.splice(i, 1);
     }
-    for (const row of root.querySelectorAll(".fl-row[data-search]")) {
-      const label = row.querySelector(".fl-row-label")?.textContent || "";
+    for (const row of root.querySelectorAll(".fl-row[data-search], .fl-slider-row[data-search]")) {
+      const label = row.querySelector(".fl-row-label")?.textContent || row.getAttribute("aria-label") || "";
       if (!label) continue;
       const haystack = (row.getAttribute("data-search") || label).toLowerCase();
       searchIndex.push({ pane: currentPane, label, text: haystack, element: row });

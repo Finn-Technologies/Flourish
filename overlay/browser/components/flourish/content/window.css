@@ -297,15 +297,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .fl-nav-row:hover { background: var(--fl-hover); }
 .fl-nav-row[aria-current="page"] { background: var(--fl-nav-selected); font-weight: 400; }
 .fl-nav-row[aria-current="page"] svg { color: var(--fl-accent-ink); }
-.fl-nav-row[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 50%;
-  width: 2px; height: 16px;
-  margin-top: -8px;
-  border-radius: var(--fl-radius-xs);
-  background: var(--fl-accent-ink);
-}
 .fl-settings-content { flex: 1; min-width: 0; overflow-y: auto; padding: 16px 24px; }
 .fl-settings-pane { max-width: var(--fl-settings-content-max); margin: 0 auto; }
 .fl-sidebar-footer { margin-top: auto; padding-top: 12px; }
@@ -356,8 +347,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   text-align: start; font-family: var(--fl-font-family); cursor: default;
 }
 .fl-ext-row:hover { background: var(--fl-hover); }
-.fl-ext-row.fl-selected { background: var(--fl-nav-selected); position: relative; }
-.fl-ext-row.fl-selected::before { content: ""; position: absolute; left: 0; top: 50%; width: 2px; height: 16px; margin-top: -8px; border-radius: var(--fl-radius-xs); background: var(--fl-accent-ink); }
+.fl-ext-row.fl-selected { background: var(--fl-nav-selected); }
 .fl-ext-tile { width: 32px; height: 32px; border-radius: var(--fl-radius-md); background: var(--fl-input); display: flex; align-items: center; justify-content: center; color: var(--fl-mute); flex: none; }
 .fl-ext-tile img { width: 24px; height: 24px; }
 .fl-ext-tile svg { width: 16px; height: 16px; }
@@ -452,10 +442,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 
 /* ── Zen-inspired Quiet Glass pass for utility windows ─────────────────── */
 body.fl-window {
-  background:
-    radial-gradient(1200px 500px at 85% -10%, color-mix(in srgb, var(--fl-accent) 16%, transparent), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, color-mix(in srgb, var(--fl-accent-2, var(--fl-accent)) 14%, transparent), transparent 60%),
-    var(--fl-canvas);
+  background: var(--fl-canvas);
+  color: var(--fl-ink);
 }
 .fl-titlebar {
   background: color-mix(in srgb, var(--fl-chrome) 86%, transparent);
@@ -470,9 +458,6 @@ body.fl-window {
 
 /* Remove the left accent line markers from sidebar/list selections */
 .fl-nav-row[aria-current="page"]::before,
-.fl-ext-row.fl-selected::before {
-  display: none !important;
-}
 .fl-nav-row[aria-current="page"],
 .fl-ext-row.fl-selected {
   background: color-mix(in srgb, var(--fl-accent) 14%, transparent) !important;
@@ -499,7 +484,7 @@ body.fl-window {
 .fl-blurred-window { backdrop-filter: blur(var(--fl-blur-panel, 35px)); }
 
 .fl-button.fl-primary {
-  background: var(--fl-gradient-accent, var(--fl-accent)) !important;
+  background: var(--fl-accent) !important;
   box-shadow: 0 6px 18px color-mix(in srgb, var(--fl-accent) 28%, transparent);
 }
 .fl-button.fl-primary:hover {
@@ -512,13 +497,12 @@ body.fl-window {
   box-shadow: 0 0 0 2px var(--fl-ground), 0 0 0 4px var(--fl-accent-ink);
 }
 .fl-toggle[aria-checked="true"] {
-  background: var(--fl-gradient-accent, var(--fl-accent)) !important;
+  background: var(--fl-accent) !important;
 }
 .fl-toggle[disabled], .fl-toggle[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
 
 .fl-settings-sidebar {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--fl-accent) 12%, var(--fl-chrome)) 0%, var(--fl-chrome) 42%);
+  background: var(--fl-chrome);
   backdrop-filter: blur(var(--fl-blur-panel));
 }
 
@@ -564,20 +548,17 @@ body.fl-window {
 }
 .fl-source-card:hover { transform: translateY(-1px); box-shadow: 0 8px 22px color-mix(in srgb, var(--fl-accent) 14%, transparent); }
 .fl-source-card[aria-checked="true"] {
-  border-color: transparent;
-  background: linear-gradient(var(--fl-tile), var(--fl-tile)) padding-box,
-              var(--fl-gradient-accent) border-box;
-  border: 1px solid transparent;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--fl-accent) 22%, transparent);
+  background: color-mix(in srgb, var(--fl-accent) 10%, var(--fl-tile));
+  border: 1px solid var(--fl-accent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--fl-accent) 18%, transparent);
 }
 .fl-preview-window {
-  box-shadow: 0 14px 40px color-mix(in srgb, var(--fl-accent) 18%, transparent);
-  border: 1px solid transparent;
-  background: linear-gradient(var(--fl-canvas), var(--fl-canvas)) padding-box,
-              var(--fl-gradient-accent) border-box;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--fl-accent) 14%, transparent);
+  border: 1px solid var(--fl-accent);
+  background: var(--fl-canvas);
 }
 .fl-onboarding-wordmark svg { color: var(--fl-accent-ink); }
-.fl-dots .fl-dot.current { background: var(--fl-gradient-accent); }
+.fl-dots .fl-dot.current { background: var(--fl-accent); }
 
 /* Colour picker wheel in Settings > Appearance */
 .fl-color-wheel-wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 8px 10px 4px; }

@@ -734,7 +734,7 @@ tab[data-fl-timer] .tab-label::after {
 /* ── Zen-inspired Quiet Glass pass ───────────────────────────────────────── */
 :root {
   --fl-chrome-bg: color-mix(in srgb, var(--fl-accent) 12%, var(--fl-chrome));
-  --fl-gradient-accent: linear-gradient(120deg, var(--fl-accent), var(--fl-accent-2, var(--fl-accent)));
+  --fl-gradient-accent: var(--fl-accent);
 }
 
 /* No robot/remote-control icon next to the site icon */
@@ -784,9 +784,8 @@ tab[data-fl-timer] .tab-label::after {
 
 /* Selected tab / address pill get a subtle accent gradient edge */
 .tabbrowser-tab[selected] > .tab-stack > .tab-background {
-  background: linear-gradient(var(--fl-tile), var(--fl-tile)) padding-box,
-              var(--fl-gradient-accent) border-box !important;
-  border: 1px solid transparent !important;
+  background: var(--fl-tile) !important;
+  border: 1px solid var(--fl-hairline) !important;
 }
 #urlbar:hover > .urlbar-background,
 #urlbar .urlbar-background:hover {
@@ -803,7 +802,7 @@ tab[data-fl-timer] .tab-label::after {
 }
 #nav-bar toolbarbutton.toolbarbutton-1[open],
 .fl-toolbar-button[aria-pressed="true"] {
-  background: var(--fl-gradient-accent) !important;
+  background: var(--fl-accent) !important;
   color: var(--fl-on-accent) !important;
 }
 
@@ -836,7 +835,7 @@ sidebar-main,
   border-radius: 0 var(--fl-radius-lg) var(--fl-radius-lg) 0;
 }
 .fl-sidebar-header {
-  background: var(--fl-gradient-accent);
+  background: var(--fl-accent);
   border-radius: var(--fl-radius-md);
   padding: 4px !important;
   margin-bottom: 6px;
@@ -874,7 +873,7 @@ sidebar-main,
   border-radius: var(--fl-radius-sm) !important;
 }
 #fl-ublock-button:hover {
-  background: var(--fl-gradient-accent) !important;
+  background: var(--fl-accent) !important;
   color: var(--fl-on-accent) !important;
 }
 
@@ -909,7 +908,7 @@ sidebar-pins-promo,
 }
 .tabbrowser-tab[selected] > .tab-stack > .tab-background {
   background: var(--fl-tile) !important;
-  box-shadow: inset 0 -2px 0 var(--fl-accent), 0 1px 2px color-mix(in srgb, var(--fl-ink) 10%, transparent) !important;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--fl-ink) 10%, transparent) !important;
   border: 1px solid color-mix(in srgb, var(--fl-accent) 35%, var(--fl-hairline)) !important;
 }
 .tabbrowser-tab:not([selected]) .tab-background { border: 1px solid transparent !important; }
@@ -981,3 +980,14 @@ sidebar-pins-promo,
 }
 .fl-sidebar-dock-button:hover { background: var(--fl-hover); color: var(--fl-ink); }
 .fl-sidebar-dock-button img { filter: none; }
+
+/* Ensure no active-tab underline highlight remains */
+tab .tab-line,
+.tabbrowser-tab .tab-line,
+.tab-selected-line {
+  display: none !important;
+}
+.tabbrowser-tab[selected] > .tab-stack > .tab-background {
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--fl-ink) 8%, transparent) !important;
+  border: 1px solid var(--fl-hairline) !important;
+}
