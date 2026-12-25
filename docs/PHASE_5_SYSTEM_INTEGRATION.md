@@ -46,9 +46,11 @@ cargo build --manifest-path Cargo.toml --release --offline
 ./scripts/install-desktop.sh --dry-run
 ./scripts/check.sh
 ./scripts/run-dev.sh --dump-bridge-check
-python3 ./scripts/test-bridge.py --profile-root /tmp          # 47 checks; isolated profile under /tmp when / is full
+python3 ./scripts/test-bridge.py --profile-root /tmp          # 48 checks; isolated profile under /tmp when / is full
+python3 ./scripts/test-ui.py --profile-root /tmp              # 23 interactive own-page checks
 python3 ./scripts/test-profile-sync.py --profile-root /tmp    # 14 checks: state -> fresh-profile seeding
 python3 ./scripts/test-branding.py --profile-root /tmp        # 7 checks: patched-runtime branding
+python3 ./scripts/test-native-host.py --profile-root /tmp      # 9 checks: real WebExtension native messaging
 ```
 
 ### Evidence collected 2026-12-25
@@ -57,28 +59,34 @@ python3 ./scripts/test-branding.py --profile-root /tmp        # 7 checks: patche
 | :--- | :--- |
 | `cargo test --offline` (host) | 14 passed, 0 failed |
 | `bash scripts/check.sh` (host) | 83 PASS, 0 FAIL |
-| `python3 scripts/test-bridge.py` (host) | 47 Marionette checks PASSED (patched Firefox 162.0.2 artifact build) |
+| `python3 scripts/test-bridge.py` (host) | 48 Marionette checks PASSED (patched Firefox 162.0.2 artifact build) |
 | `python3 scripts/test-profile-sync.py` (host) | 14 checks PASSED: bridge `state` → `flourish-state.json` → `--sync-profile` → fresh profile chrome attrs/tokens/prefs, Settings form + theme, New Tab theme/engine |
 | `python3 scripts/test-branding.py` (host) | 7 checks PASSED: window title `Flourish Browser`, 3 readable `resource://flourish-brand/*.svg`, raw `about:preferences` on `paneHome`, Shadow-DOM `moz-page-nav` logo, Settings/neterror window titles, `<net-error-card>` offline illustration |
 | `bash scripts/check.sh` in VM `/data/flourish-vm` | 81 PASS, 0 FAIL (Cargo and `finn os/` token-sync checks are skipped there because the VM has no Rust toolchain and no `finn os/` checkout) |
-| `python3 scripts/test-bridge.py --profile-root /tmp` in VM | 47 checks PASSED |
+| `python3 scripts/test-bridge.py --profile-root /tmp` in VM | 48 checks PASSED |
+| `python3 scripts/test-ui.py --profile-root /tmp` in VM | 23 checks PASSED |
 | `python3 scripts/test-profile-sync.py --profile-root /tmp` in VM | 14 checks PASSED (same assertions against the deployed independent runtime copy) |
 | `python3 scripts/test-branding.py --profile-root /tmp` in VM | 7 checks PASSED (same assertions against the deployed independent runtime copy) |
+| `python3 scripts/test-native-host.py` (host) | 9 checks PASSED: real temporary WebExtension `browser.runtime.connectNative("org.finnos.flourish")` ping/get_layout/get_pins/set_layout round trips and persisted layout file |
 | Artifact build with patches (`MOZCONFIG=config/mozconfig.artifact ./mach build`) | incremental build ~7 s; `dist/bin` contains `brand.ftl` (`Flourish`, `Flourish Browser`, `FinnOS`), `net-error-illustrations.mjs` (`resource://flourish-brand/error-{offline,security}.svg`), `moz-page-nav.css` (`flourish-mark.svg`), `preferences.js` (`paneHome`); `git apply` accepts both patches cleanly and `apply-patches.sh` skips already-applied patches |
 | VM runtime deployment | `obj-artifact/dist/bin` contains 7,859 absolute symlinks into the host source tree; deployed as an independent tree (8,198 files, 567 MB, 0 symlinks) by dereferencing (`tar -chzf -`), otherwise the VM fails with missing chrome/resource URLs |
 | Live GUI in FinnOS VM (Wayland, fresh synced profile `/tmp/flourish-home/profile`) | bridge state (dark scheme, accent `#BE123C`, radius 13, 110 % zoom, sidebar right, engine `bing`) → `flourish-state.json` → `--sync-profile` → fresh profile hydrated on first run; window title `Settings — Flourish — Flourish Browser`; VM screenshot captured; GUI browser terminated afterwards |
 | `flourish-launcher --system-check` in live FinnOS Wayland env + isolated HOME | exit 0, `session type: wayland`, D-Bus yes, portal yes, clipboard none; desktop entry/native manifest reported "no" because that isolated HOME has no integration installed |
 | Simulated Firefox native-host invocation (framed stdio: extension id + `--parent-window=0`; `ping`, `get_layout`, `get_pins`) | 3 valid replies, exit 0, no stderr, no leftover bytes |
 | `install-desktop.sh --dry-run / --install / --uninstall` in isolated HOME + `XDG_DATA_HOME` (`desktop-file-validate` available) | dry-run wrote 0 files; install wrote desktop entry, icon, native-host manifest; desktop entry validated; uninstall removed the 3 files (2 `update-desktop-database` cache files remain) |
+| `install-desktop.sh --install --set-default` in isolated HOME + `XDG_CONFIG_HOME` | wrote `mimeapps.list` with `[Default Applications]` for http/https/html/about; `xdg-settings get default-web-browser` returned `org.finnos.Flourish.desktop` |
+| `scripts/fetch-runtime.sh x86_64 --from-artifact` | deployed the patched artifact build to `.runtime/x86_64/firefox` with 0 symlinks; `scripts/test-branding.py` 7/7 passed against it |
 | Live GUI (Wayland, `/tmp/flourish-profile*`): onboarding layout switch, Settings panes/custom colors, split view open/menu/separate, link preview, engine switch `bing`/`google`/`ddg` via real `<select>`, same-profile restart persistence, fresh synced profile engine seeding, private window, font scale 115 % on URL bar and tab labels | verified via Marionette chrome/content probes and screenshots; no browser processes left running afterwards |
 | Fresh synced profile (`/tmp/flourish-profile4`, launch state Sidebar + right + Bing): bridge mirrors runtime state to `chrome/profile-state.js`; fresh Settings opens showing Sidebar/right/Bing, changing the engine to Google keeps Sidebar/right (`sidebar.verticalTabs`/`sidebar.revamp` true, sidebar 240 px) and only swaps the engine; restored to Bing for the final state | verified live; regression test “Fresh Settings page shows runtime layout and engine, not defaults” and “Changing engine in fresh Settings keeps sidebar layout” added to `scripts/test-bridge.py` |
+| `scripts/test-ui.py` (host, 23 checks) | All passed: new tab favorites/empty state, settings panes/search/keyboard/export, onboarding radio + arrow keys, 10 error states, downloads filters/compact view, 420px overflow check |
+| `scripts/test-bridge.py` (host, 48 checks) | All passed after UI polish, including compact pinned tabs in Classic layout |
+| UI copy and icon hygiene in `scripts/check.sh` | Passed: no em dashes in own HTML/JS, no engine branding strings in own HTML/JS, all chrome icon assets present |
 | Taste `motion-lint.mjs` on the five own pages (`newtab`, `settings`, `error`, `downloads`, `onboarding`) | 0 FAIL, 0 WARN on newtab/onboarding, 1 WARN each on settings/error/downloads (compound hover selectors whose base class already declares a transition); timer-driven copy feedback replaced by blur/pointer-leave reset and the clock now wakes at minute boundaries |
 
 ## 5. Honest Remaining Boundaries
 
-- **Real WebExtension end-to-end test:** no extension is installed in the pinned runtime; the Native Messaging protocol was verified with a simulated Firefox invocation (caller id + `--parent-window`), not with a real `browser.runtime.connectNative` caller.
 - **Native Gecko rebuild:** the artifact build (Firefox source + prebuilt Gecko binaries) with both patches works and was live-verified on host and VM. A full native Firefox rebuild (`config/mozconfig.x86_64` / `aarch64`) has still not been executed here because the host lacks `cbindgen`, `nasm`, `nss-devel`, `nspr-devel`, `pulseaudio-libs-devel`.
-- **Stock prebuilt runtime vs. patched runtime:** `scripts/fetch-runtime.sh` downloads Mozilla's unpatched binary; the branding patch results (window titles, Settings/error illustrations, `paneHome`) only exist in a runtime built from source via the artifact build (`docs/BUILD_PATHS.md`).
+- **Stock prebuilt runtime vs. patched runtime:** `scripts/fetch-runtime.sh` now prefers the patched local artifact build when present and deploys it with symlinks dereferenced via `scripts/deploy-artifact-runtime.sh`; on a machine without an artifact build it still falls back to Mozilla's unpatched binary, where the branding results only appear after `scripts/build-artifact.sh`.
 - **AArch64 runtime verification:** Lockfile, `mozconfig.aarch64`, and Rust arch detection cover `aarch64`, but no local ARM64 host is available in this environment to execute live GUI tests.
-- **Interactive platform tests:** a real portal file-picker dialog, cross-window drag-and-drop, hardware media-key MPRIS controls, and `--set-default` browser registration still need verification on a live FinnOS Wayland session.
+- **Interactive platform tests:** a real portal file-picker dialog, cross-window drag-and-drop, and hardware media-key MPRIS controls still need verification on a live FinnOS Wayland desktop session. `--set-default` was verified in an isolated XDG environment.
 - **VM test environment:** the VM root filesystem is full; live tests used `/tmp` profiles/HOMEs and `/data/flourish-vm`, leaving `/home/finn` and the VM's own build tree untouched.

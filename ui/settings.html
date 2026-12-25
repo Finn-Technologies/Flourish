@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Settings — Flourish</title>
+  <title>Settings · Flourish</title>
   <link rel="icon" type="image/svg+xml" href="brand/flourish-mark.svg">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="settings.css">
@@ -63,7 +63,7 @@
         <a class="st-back-link" href="newtab.html">
           <span class="st-ic st-ic-back" aria-hidden="true"></span><span>New Tab</span>
         </a>
-        <button type="button" class="st-export-btn" id="st-export-prefs" title="Export Gecko user.js preferences">Export user.js</button>
+        <button type="button" class="st-export-btn" id="st-export-prefs" title="Export user.js preferences">Export user.js</button>
       </div>
     </aside>
 
@@ -85,8 +85,8 @@
             </select>
           </div>
           <div class="st-row">
-            <div class="st-row-text"><div class="st-row-label">Default browser</div><div class="st-row-desc">Flourish is registered as the browser from FinnOS desktop settings.</div></div>
-            <span class="st-status">Managed by FinnOS</span>
+            <div class="st-row-text"><div class="st-row-label">Default browser</div><div class="st-row-desc">Choose Flourish as the default browser in FinnOS desktop settings.</div></div>
+            <span class="st-status">Set in FinnOS</span>
           </div>
           <div class="st-row">
             <div class="st-row-text"><div class="st-row-label">Default page zoom</div><div class="st-row-desc">Applies across websites you open.</div></div>
@@ -155,7 +155,7 @@
       <section class="st-pane" id="pane-home" role="tabpanel" data-keywords="home newtab homepage clock favorites shortcuts">
         <header class="st-pane-head">
           <h1>Home &amp; New Tab</h1>
-          <p>Choose what appears on your starting page—no feeds or recommendations.</p>
+          <p>Choose what appears on your starting page. Feeds and recommendations stay off.</p>
         </header>
 
         <div class="st-group">
@@ -179,7 +179,7 @@
       </section>
 
       <!-- 3. SEARCH -->
-      <section class="st-pane" id="pane-search" role="tabpanel" data-keywords="search engine duckduckgo startpage brave qwant ecosia wikipedia github urlbar address bar suggestions">
+      <section class="st-pane" id="pane-search" role="tabpanel" data-keywords="search engine duckduckgo google bing wikipedia urlbar address bar suggestions">
         <header class="st-pane-head">
           <h1>Search</h1>
           <p>Choose your default search engine and what the address bar suggests.</p>
@@ -218,11 +218,11 @@
         </div>
       </section>
 
-      <!-- 4. APPEARANCE & THEME (Zen Customization + Live Custom Colors!) -->
+      <!-- 4. APPEARANCE & THEME (Window tuning + live custom colors) -->
       <section class="st-pane" id="pane-appearance" role="tabpanel" data-keywords="appearance theme colors custom accent tint dark light zen compact mode frame gap radius density toolbar buttons animations font">
         <header class="st-pane-head">
           <h1>Appearance &amp; Theme</h1>
-          <p>Custom colors, Zen-style compact mode, layout switching, and live surface tuning.</p>
+          <p>Custom colors, compact mode, layout switching, and live surface tuning.</p>
         </header>
 
         <div class="st-layout-picker" role="radiogroup" aria-label="Browser layout">
@@ -278,7 +278,7 @@
           </div>
 
           <div class="st-row st-row-wrap">
-            <div class="st-row-text"><div class="st-row-label">Window frame tint</div><div class="st-row-desc">Add a subtle Zen-style tint to the window frame and sidebar canvas.</div></div>
+            <div class="st-row-text"><div class="st-row-label">Window frame tint</div><div class="st-row-desc">Add a subtle tint to the window frame and sidebar canvas.</div></div>
             <div class="st-tint-controls">
               <label class="st-color-picker" title="Tint hue">
                 <input type="color" id="st-tint-picker" value="#0066DB" aria-label="Window tint color">
@@ -292,7 +292,7 @@
           </div>
         </div>
 
-        <h2 class="st-subhead">Zen Customization</h2>
+        <h2 class="st-subhead">Window &amp; Chrome</h2>
         <div class="st-group">
           <div class="st-row">
             <div class="st-row-text"><div class="st-row-label">Compact mode</div><div class="st-row-desc">Auto-hide chrome until you move your pointer near the edge.</div></div>
@@ -304,7 +304,7 @@
             </select>
           </div>
           <div class="st-row">
-            <div class="st-row-text"><div class="st-row-label">Sidebar position</div><div class="st-row-desc">Place vertical tabs on the left or right edge.</div></div>
+            <div class="st-row-text"><div class="st-row-label">Sidebar position</div><div class="st-row-desc">Place vertical tabs on the left or right edge in Sidebar layout.</div></div>
             <select class="st-select" data-key="sidebarSide">
               <option value="left">Left</option>
               <option value="right">Right</option>
@@ -361,11 +361,8 @@
         </div>
 
         <div class="st-row st-row-spaced">
-          <div class="st-row-text"><div class="st-row-label">Apply layout on next launch</div><div class="st-row-desc">Run once to persist your layout in <code>flourish-launcher</code>.</div></div>
-          <div class="st-cmd-inline">
-            <code id="st-layout-cmd">flourish-launcher --set-layout classic</code>
-            <button type="button" class="st-btn" id="st-copy-layout">Copy</button>
-          </div>
+          <div class="st-row-text"><div class="st-row-label">Layout is saved automatically</div><div class="st-row-desc">Changes apply immediately and stay active after a restart.</div></div>
+          <span class="st-status-ok">Saved</span>
         </div>
       </section>
 
@@ -373,7 +370,7 @@
       <section class="st-pane" id="pane-tabs" role="tabpanel" data-keywords="tabs split view zen link preview hover long press shift ctrl tab containers workspaces unload sleep">
         <header class="st-pane-head">
           <h1>Tabs &amp; Split View</h1>
-          <p>Zen-style split screen, zero-AI link previews, and tab management.</p>
+          <p>Split View, link previews without AI summaries, and tab management.</p>
         </header>
 
         <div class="st-group">
@@ -550,7 +547,7 @@
             <button type="button" class="st-switch" role="switch" data-key="generatePasswords" aria-label="Generate passwords"></button>
           </div>
           <a class="st-row st-row-link" href="about:logins">
-            <div class="st-row-text"><div class="st-row-label">Open Password Vault</div><div class="st-row-desc">View, copy, edit, or delete saved logins directly in Gecko.</div></div>
+            <div class="st-row-text"><div class="st-row-label">Open Password Manager</div><div class="st-row-desc">View, copy, edit, or delete saved logins on this device.</div></div>
             <span class="st-ic st-ic-arrow" aria-hidden="true"></span>
           </a>
         </div>
@@ -595,9 +592,15 @@
             <div class="st-row-text"><div class="st-row-label">Preferred language</div></div>
             <select class="st-select" data-key="language">
               <option value="en-US">English (US)</option>
+              <option value="en-GB">English (UK)</option>
               <option value="de-DE">Deutsch</option>
               <option value="fr-FR">Français</option>
               <option value="es-ES">Español</option>
+              <option value="it-IT">Italiano</option>
+              <option value="nl-NL">Nederlands</option>
+              <option value="pl-PL">Polski</option>
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="sv-SE">Svenska</option>
             </select>
           </div>
           <div class="st-row">
@@ -623,12 +626,12 @@
       <section class="st-pane" id="pane-data" role="tabpanel" data-keywords="import export backup reset json user.js bookmarks history extensions addons">
         <header class="st-pane-head">
           <h1>Import &amp; Data</h1>
-          <p>Back up your Flourish setup, export Gecko prefs, or manage extensions.</p>
+          <p>Back up your settings, export preferences, or manage extensions.</p>
         </header>
 
         <div class="st-group">
           <div class="st-row">
-            <div class="st-row-text"><div class="st-row-label">Export Flourish user.js</div><div class="st-row-desc">Download a real Gecko <code>user.js</code> snippet reflecting all toggles you set here.</div></div>
+            <div class="st-row-text"><div class="st-row-label">Export Flourish user.js</div><div class="st-row-desc">Save a <code>user.js</code> file with the preferences matching the options you set here.</div></div>
             <button type="button" class="st-btn is-primary" id="st-export-userjs-inline">Export user.js</button>
           </div>
           <div class="st-row">
@@ -670,8 +673,8 @@
 
         <h2 class="st-subhead">Runtime &amp; About</h2>
         <div class="st-group">
-          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Flourish Browser</div><div class="st-row-desc">FinnOS Browser UI (MIT) on Mozilla Gecko 162.0.2 (MPL-2.0).</div></div><span class="st-value">0.9.2</span></div>
-          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Display &amp; Portals</div><div class="st-row-desc">Wayland-first with XDG Desktop Portals enabled.</div></div><span class="st-status-ok">Active</span></div>
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Flourish Browser</div><div class="st-row-desc">FinnOS browser with the Gecko engine (MPL-2.0).</div></div><span class="st-value">0.9.2</span></div>
+          <div class="st-row"><div class="st-row-text"><div class="st-row-label">Display &amp; Portals</div><div class="st-row-desc">Wayland first, with XDG Desktop Portals configured for file dialogs and links.</div></div><span class="st-status">Configured</span></div>
           <a class="st-row st-row-link" href="onboarding.html">
             <div class="st-row-text"><div class="st-row-label">Run layout welcome again</div><div class="st-row-desc">Compare Classic and Sidebar tab layouts.</div></div>
             <span class="st-ic st-ic-arrow" aria-hidden="true"></span>
@@ -681,7 +684,7 @@
             <span class="st-ic st-ic-arrow" aria-hidden="true"></span>
           </a>
           <a class="st-row st-row-link" href="about:preferences">
-            <div class="st-row-text"><div class="st-row-label">Raw engine settings</div><div class="st-row-desc">Open Gecko's native dialog for advanced engine internals.</div></div>
+            <div class="st-row-text"><div class="st-row-label">Advanced engine settings</div><div class="st-row-desc">Open the full engine preferences for options not shown here.</div></div>
             <span class="st-ic st-ic-arrow" aria-hidden="true"></span>
           </a>
         </div>

@@ -1,4 +1,4 @@
-/* Flourish (FinnOS Browser) — Layout Onboarding Script (MIT) */
+/* Flourish (FinnOS Browser) - Layout Onboarding Script (MIT) */
 (() => {
   "use strict";
 
@@ -10,54 +10,40 @@
   } catch (_) {}
 
   const cards = Array.from(document.querySelectorAll(".ob-card"));
-  const cmdEl = document.getElementById("ob-cmd");
   const statusEl = document.getElementById("ob-status");
-  const copyBtn = document.getElementById("ob-copy");
 
-  function applySelection(layout) {
+  function applySelection(layout, announce = false) {
     selected = layout === "sidebar" ? "sidebar" : "classic";
     for (const card of cards) {
       const match = card.dataset.layout === selected;
       card.classList.toggle("is-selected", match);
       card.setAttribute("aria-checked", match ? "true" : "false");
+      card.tabIndex = match ? 0 : -1;
     }
     const label = selected === "sidebar" ? "Sidebar" : "Classic";
-    if (cmdEl) cmdEl.textContent = `flourish-launcher --layout ${selected}`;
-    if (statusEl) statusEl.textContent = `Selected: ${label}`;
+    if (statusEl) statusEl.textContent = `${label} selected`;
     try {
       localStorage.setItem(STORAGE_KEY, selected);
     } catch (_) {}
+    if (announce && window.FlourishIPC) {
+      window.FlourishIPC.send({ op: "layout", layout: selected });
+    }
   }
 
-  for (const card of cards) {
+  for (const [index, card] of cards.entries()) {
     card.addEventListener("click", () => {
-      applySelection(card.dataset.layout);
-      // Apply the chosen layout to the running browser, not only to this page.
-      if (window.FlourishIPC) window.FlourishIPC.send({ op: "layout", layout: selected });
+      applySelection(card.dataset.layout, true);
+    });
+    card.addEventListener("keydown", (ev) => {
+      const keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
+      if (!keys.includes(ev.key)) return;
+      ev.preventDefault();
+      const step = ev.key === "ArrowRight" || ev.key === "ArrowDown" ? 1 : -1;
+      const next = cards[(index + step + cards.length) % cards.length];
+      next.focus();
+      applySelection(next.dataset.layout, true);
     });
   }
-
-  copyBtn?.addEventListener("click", async () => {
-    const cmd = `flourish-launcher --layout ${selected}`;
-    let label = "Copied";
-    try {
-      await navigator.clipboard.writeText(cmd);
-    } catch (_) {
-      label = "Unavailable";
-    }
-    copyBtn.textContent = label;
-    // Restore the label when focus or the pointer leaves, so the confirmation
-    // stays readable for as long as the user is still on the button.
-    const reset = () => {
-      copyBtn.textContent = "Copy";
-      copyBtn.removeEventListener("blur", reset);
-      copyBtn.removeEventListener("pointerleave", reset);
-    };
-    if (copyBtn._flResetCopy) copyBtn._flResetCopy();
-    copyBtn._flResetCopy = reset;
-    copyBtn.addEventListener("blur", reset);
-    copyBtn.addEventListener("pointerleave", reset);
-  });
 
   applySelection(selected);
 })();

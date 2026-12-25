@@ -330,17 +330,28 @@ fn print_help() {
 /// origin) plus an optional `--parent-window=<id>`. The installed manifest
 /// points at this binary, so recognise that invocation and speak the framed
 /// stdio protocol instead of treating the caller as a URL.
+fn is_extension_caller(value: &str) -> bool {
+    value == "finnos-integration@finn-os.org" || value.starts_with("chrome-extension://")
+}
+
 fn is_native_host_invocation(args: &[String]) -> bool {
     let Some(first) = args.first() else {
         return false;
     };
-    let caller_ok =
-        first == "finnos-integration@finn-os.org" || first.starts_with("chrome-extension://");
-    caller_ok
-        && args
-            .iter()
-            .skip(1)
-            .all(|a| a.starts_with("--parent-window="))
+    // Firefox on Linux may pass the manifest path as argv[1] followed by the
+    // caller extension id; older/simulated invocations start with the caller.
+    let rest_start = if is_extension_caller(first) {
+        1
+    } else if first.ends_with(".json")
+        && args.get(1).map(|a| is_extension_caller(a)).unwrap_or(false)
+    {
+        2
+    } else {
+        return false;
+    };
+    args.iter()
+        .skip(rest_start)
+        .all(|a| a.starts_with("--parent-window="))
 }
 
 fn main() -> ExitCode {
@@ -675,6 +686,15 @@ mod tests {
         assert!(!is_native_host_invocation(&a(&[
             "finnos-integration@finn-os.org",
             "https://example.org"
+        ])));
+        assert!(is_native_host_invocation(&a(&[
+            "/home/user/.mozilla/native-messaging-hosts/org.finnos.flourish.json",
+            "finnos-integration@finn-os.org"
+        ])));
+        assert!(is_native_host_invocation(&a(&[
+            "/home/user/.mozilla/native-messaging-hosts/org.finnos.flourish.json",
+            "finnos-integration@finn-os.org",
+            "--parent-window=42"
         ])));
     }
 

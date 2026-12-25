@@ -1,4 +1,4 @@
-/* Flourish (FinnOS Browser) — file:// content -> browser chrome bridge client (MIT)
+/* Flourish (FinnOS Browser) - file:// content -> browser chrome bridge client (MIT)
  *
  * The browser chrome process observes navigations to chrome/bridge.html?d=...
  * through a tab progress listener (see bridge/flourish.cfg). A hidden iframe

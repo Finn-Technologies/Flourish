@@ -61,7 +61,7 @@ The script is safe to re-run: patches already present in the source tree are det
 ./scripts/check.sh
 ./scripts/run-dev.sh --dump-bridge-check
 ```
-Confirm all **68** live Marionette checks pass: `scripts/test-bridge.py` (47), `scripts/test-profile-sync.py` (14, fresh-profile state seeding), and `scripts/test-branding.py` (7, patched-runtime branding on the artifact build).
+Confirm all **101** live checks pass: `scripts/test-bridge.py` (48), `scripts/test-ui.py` (23 interactive own pages), `scripts/test-profile-sync.py` (14, fresh-profile state seeding), `scripts/test-branding.py` (7, patched-runtime branding on the artifact build), and `scripts/test-native-host.py` (9, real WebExtension Native Messaging round trips).
 
 ### Step 5: Re-run Visual QA
 Capture fresh screenshots covering:

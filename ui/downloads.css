@@ -1,4 +1,4 @@
-/* Flourish (FinnOS Browser) — Calm Download Manager (MIT)
+/* Flourish (FinnOS Browser) - Calm Download Manager (MIT)
  * Flat hairline list, zero nested card-in-card clutter, restrained motion. */
 
 * {
@@ -60,6 +60,24 @@ body {
 
 .dl-title-wrap {
   min-width: 0;
+}
+
+.dl-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dl-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--finn-hair);
+  color: var(--finn-mute);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .dl-title {
@@ -235,7 +253,7 @@ body {
   outline-offset: 1px;
 }
 
-/* Flat hairline surface — no nested bordered boxes */
+/* Flat hairline surface - no nested bordered boxes */
 .dl-surface {
   display: flex;
   flex-direction: column;

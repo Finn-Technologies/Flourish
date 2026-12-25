@@ -3,7 +3,16 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LOCK="$ROOT/upstream/runtime.lock.json"
-ARCH="${1:-$(uname -m)}"
+ARCH=""
+FROM_ARTIFACT=0
+for arg in "$@"; do
+  case "$arg" in
+    --from-artifact) FROM_ARTIFACT=1 ;;
+    -*) echo "error: unknown option '$arg'" >&2; exit 1 ;;
+    *) ARCH="$arg" ;;
+  esac
+done
+ARCH="${ARCH:-$(uname -m)}"
 
 case "$ARCH" in
   x86_64|aarch64) ;;
@@ -21,6 +30,15 @@ EXPECTED_SHA="$(jq -r --arg a "$ARCH" '.targets[$a].sha256 // empty' "$LOCK")"
 if [[ -z "$URL" || -z "$EXPECTED_SHA" ]]; then
   echo "error: target '$ARCH' missing from $LOCK" >&2
   exit 1
+fi
+
+# Prefer the patched local artifact build when present; otherwise fall back to
+# Mozilla's prebuilt binary (which does not carry the branding patches).
+HOST_ARCH="$(uname -m)"
+[[ "$HOST_ARCH" == "arm64" ]] && HOST_ARCH="aarch64"
+ARTIFACT_BIN="$ROOT/upstream/firefox-source/obj-artifact/dist/bin/firefox"
+if [[ "$FROM_ARTIFACT" -eq 1 || ( -x "$ARTIFACT_BIN" && "$ARCH" == "$HOST_ARCH" ) ]]; then
+  exec "$ROOT/scripts/deploy-artifact-runtime.sh" "$ARCH"
 fi
 
 CACHE_DIR="$ROOT/.cache"

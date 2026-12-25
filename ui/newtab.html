@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>New Tab — Flourish</title>
+  <title>New Tab · Flourish</title>
   <link rel="icon" type="image/svg+xml" href="brand/flourish-mark.svg">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="newtab.css">
@@ -54,6 +54,7 @@
 
     <section class="nt-favorites nt-enter" id="nt-favorites" style="--d: 2" aria-label="Favorites">
       <div class="nt-grid" id="nt-grid"></div>
+      <p class="nt-fav-empty" id="nt-fav-empty" hidden>No favorites yet. Use Add favorite to pin a site.</p>
 
       <div class="nt-fav-bar">
         <button type="button" class="nt-add-trigger" id="nt-add-toggle" aria-expanded="false" aria-controls="nt-add-form">
@@ -63,8 +64,8 @@
       </div>
 
       <form class="nt-add-form" id="nt-add-form" hidden>
-        <input id="nt-pin-label" class="nt-mini-input" type="text" placeholder="Name" maxlength="32" required>
-        <input id="nt-pin-url" class="nt-mini-input" type="text" placeholder="https://example.org" required>
+        <input id="nt-pin-label" class="nt-mini-input" type="text" placeholder="Name" aria-label="Favorite name" maxlength="32" required>
+        <input id="nt-pin-url" class="nt-mini-input" type="text" placeholder="https://example.org" aria-label="Favorite address" required>
         <button type="submit" class="nt-mini-btn is-primary">Save</button>
         <button type="button" class="nt-mini-btn" id="nt-add-cancel">Cancel</button>
         <span class="nt-form-error" id="nt-form-error" role="alert" hidden></span>

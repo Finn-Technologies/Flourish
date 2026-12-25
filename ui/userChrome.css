@@ -1,5 +1,5 @@
 /*
- * Flourish (FinnOS Browser) — Custom Dual-Mode Browser Chrome (MIT)
+ * Flourish (FinnOS Browser) - Custom Dual-Mode Browser Chrome (MIT)
  * Version: 0.9.0
  *
  * Strategy: Token-Sync + Deep Firefox-Chrome Restructuring (Option A)
@@ -20,7 +20,7 @@
 
 /* ---- Flourish Surface & Geometry Tokens --------------------------------- */
 :root {
-  /* Light — clean crisp off-white canvas */
+  /* Light - clean crisp off-white canvas */
   --fl-frame: #eef0f4;
   --fl-sidebar-bg: #f3f4f7;
   --fl-toolbar: #ffffff;
@@ -76,7 +76,7 @@
 }
 
 :root[data-fl-scheme="dark"] {
-    /* Dark — deep obsidian-slate hierarchy with clean soft shadows */
+    /* Dark - deep obsidian-slate hierarchy with clean soft shadows */
     --fl-frame: #16181d;
     --fl-sidebar-bg: #1c1f26;
     --fl-toolbar: #242830;
@@ -102,7 +102,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-fl-scheme="light"]):not([data-fl-scheme="dark"]) {
-    /* Dark — deep obsidian-slate hierarchy with clean soft shadows */
+    /* Dark - deep obsidian-slate hierarchy with clean soft shadows */
     --fl-frame: #16181d;
     --fl-sidebar-bg: #1c1f26;
     --fl-toolbar: #242830;
@@ -154,6 +154,13 @@ body,
 :root #appMenu-more-from-mozilla,
 :root #appMenu-whatsnew-button,
 :root #appMenu-report-broken-site-button,
+:root #aboutName,
+:root #menu_referralsPage,
+:root #menu_openFirefoxView,
+:root #sync-reauthitem,
+:root #translations-panel-about,
+:root #select-translations-panel-about-translations-menuitem,
+:root #sidebar-context-menu-remove-extension,
 :root #sidebar-pins-promo,
 :root sidebar-pins-promo,
 :root #alltabs-button,
@@ -197,7 +204,7 @@ body,
   --finnos-layout-mode: "sidebar";
 }
 
-/* Shared compact toolbar icons — unified 8px radius */
+/* Shared compact toolbar icons - unified 8px radius */
 toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
 toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack {
   border-radius: var(--fl-radius-ui) !important;
@@ -272,7 +279,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 }
 
 /* =========================================================================
- * MODE A — CLASSIC HORIZONTAL (Wide calm pill tabs + aligned 32px nav bar)
+ * MODE A - CLASSIC HORIZONTAL (Wide calm pill tabs + aligned 32px nav bar)
  * ========================================================================= */
 :root:not(:has(#vertical-tabs #tabbrowser-tabs)) #TabsToolbar {
   background-color: var(--fl-frame) !important;
@@ -349,6 +356,49 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   margin: 0 !important;
 }
 
+/* Pinned tabs stay compact at the start of the classic tab strip */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[pinned] {
+  min-width: 34px !important;
+  max-width: 34px !important;
+  width: 34px !important;
+  flex: 0 0 34px !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[pinned] .tab-content {
+  padding-inline: 0 !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[pinned] .tab-label-container,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[pinned] .tab-close-button {
+  display: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[pinned] .tab-icon-image {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[pinned][selected] > .tab-stack > .tab-background {
+  background-color: var(--fl-toolbar) !important;
+  box-shadow: var(--fl-shadow-card) !important;
+}
+
+/* Give the active tab a quiet resting shadow and keep its close action discoverable */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[selected] {
+  z-index: 1 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[selected] .tab-close-button {
+  opacity: 0.55 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[selected]:hover .tab-close-button {
+  opacity: 1 !important;
+}
+
 :root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-label {
   font-size: calc(12.5px * var(--fl-font-scale-factor, 1)) !important;
   font-weight: 450 !important;
@@ -384,7 +434,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   color: var(--fl-dim) !important;
 }
 
-/* Classic Navigation Bar — ONE exact horizontal centerline, zero dark line */
+/* Classic Navigation Bar - ONE exact horizontal centerline, zero dark line */
 :root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar {
   background-color: var(--fl-frame) !important;
   padding: 2px 8px 8px 8px !important;
@@ -477,7 +527,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 }
 
 /* =========================================================================
- * MODE B — SIDEBAR VERTICAL (Aligned 12px axis, unified 8px radius)
+ * MODE B - SIDEBAR VERTICAL (Aligned 12px axis, unified 8px radius)
  * ========================================================================= */
 :root:has(#vertical-tabs #tabbrowser-tabs) #TabsToolbar {
   display: none !important;
@@ -650,7 +700,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   box-sizing: border-box !important;
 }
 
-/* Pinned favorites — 3-column grid, unified 8px radius, crisp centering */
+/* Pinned favorites - 3-column grid, unified 8px radius, crisp centering */
 :root:has(#vertical-tabs #tabbrowser-tabs) #vertical-pinned-tabs-container {
   --tab-pinned-min-width-expanded: 60px !important;
   --tab-pinned-container-margin-inline-expanded: 0px !important;
@@ -730,7 +780,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   padding: 0 10px 6px 10px;
 }
 
-/* Vertical tab rows — unified 8px radius, crisp centering, zero border overlap */
+/* Vertical tab rows - unified 8px radius, crisp centering, zero border overlap */
 :root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox .tabbrowser-tab {
   width: 100% !important;
   max-width: 100% !important;
@@ -861,7 +911,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   color: var(--fl-ink) !important;
 }
 
-/* Inset floating rounded web content sheet — clean symmetrical gap from sidebar */
+/* Inset floating rounded web content sheet - clean symmetrical gap from sidebar */
 :root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-tabbox {
   margin: var(--fl-frame-gap) var(--fl-frame-gap) var(--fl-frame-gap) 4px !important;
   border-radius: var(--fl-radius-sheet) !important;
@@ -959,10 +1009,18 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   mask-size: 16px 16px !important;
 }
 
-/* Replace Firefox logo favicon on internal tabs (New Tab, Home, Preferences) */
+/* Replace engine brand favicons on internal tabs with the Flourish mark */
 .tabbrowser-tab[label="New Tab"] .tab-icon-image,
 .tabbrowser-tab[label="Settings"] .tab-icon-image,
-.tabbrowser-tab[image*="chrome://branding/"] .tab-icon-image {
+.tabbrowser-tab[label="Add-ons Manager"] .tab-icon-image,
+.tabbrowser-tab[label="Passwords"] .tab-icon-image,
+.tabbrowser-tab[label="Protections Dashboard"] .tab-icon-image,
+.tabbrowser-tab[label="about:privatebrowsing"] .tab-icon-image,
+.tabbrowser-tab[label="about:addons"] .tab-icon-image,
+.tabbrowser-tab[label="about:logins"] .tab-icon-image,
+.tabbrowser-tab[label="about:preferences"] .tab-icon-image,
+.tabbrowser-tab[image*="chrome://branding/"] .tab-icon-image,
+.tabbrowser-tab[image*="privatebrowsing"] .tab-icon-image {
   content: url("brand/flourish-mark.svg") !important;
   display: block !important;
   width: 15px !important;
@@ -978,7 +1036,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   border-radius: 4px !important;
 }
 
-/* Missing favicon fallback — crisp Hugeicons globe (16px) */
+/* Missing favicon fallback - crisp Hugeicons globe (16px) */
 .tabbrowser-tab:not([busy]):not([pinned]) .tab-icon-image:not([src]) {
   content: url("icons/globe.svg") !important;
   display: block !important;
@@ -1157,7 +1215,7 @@ splitter.split-view-splitter {
 }
 
 /* =========================================================================
- * LIVE SETTINGS STATE — driven by bridge/flourish.cfg (data-fl-* on :root)
+ * LIVE SETTINGS STATE - driven by bridge/flourish.cfg (data-fl-* on :root)
  * Absent attributes keep the classic defaults above (toolbar chips off).
  * ========================================================================= */
 

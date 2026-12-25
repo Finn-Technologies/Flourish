@@ -63,7 +63,13 @@ if command -v update-desktop-database >/dev/null 2>&1; then
 fi
 
 if [[ "$SET_DEFAULT" -eq 1 ]] && command -v xdg-settings >/dev/null 2>&1; then
-  xdg-settings set default-web-browser org.finnos.Flourish.desktop || true
+  # xdg-settings expects the config directory to exist before writing mimeapps.list.
+  mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}"
+  if xdg-settings set default-web-browser org.finnos.Flourish.desktop; then
+    echo "Default browser set: org.finnos.Flourish.desktop"
+  else
+    echo "warning: xdg-settings could not set the default browser; set it in desktop settings" >&2
+  fi
 fi
 
 echo "Installed Flourish user-level desktop integration:"

@@ -1,5 +1,5 @@
-/* Flourish (FinnOS Browser) — Download Manager UI Preview (MIT)
- * Real downloads are backed exclusively by Firefox Downloads.sys.mjs. */
+/* Flourish (FinnOS Browser) - Download Manager UI Preview (MIT)
+ * In the live browser, downloads are backed by the engine download list. */
 (() => {
   "use strict";
 
@@ -144,7 +144,15 @@
       } catch (_) {
         btn.textContent = "Copy unavailable";
       }
-      setTimeout(() => { btn.textContent = fallbackLabel; }, 1400);
+      const reset = () => {
+        btn.textContent = fallbackLabel;
+        btn.removeEventListener("blur", reset);
+        btn.removeEventListener("pointerleave", reset);
+      };
+      if (btn._flResetCopy) btn._flResetCopy();
+      btn._flResetCopy = reset;
+      btn.addEventListener("blur", reset);
+      btn.addEventListener("pointerleave", reset);
     };
 
     const actions = document.createElement("div");

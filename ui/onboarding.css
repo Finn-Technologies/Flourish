@@ -1,4 +1,4 @@
-/* Flourish (FinnOS Browser) — Calm Layout Onboarding (MIT) */
+/* Flourish (FinnOS Browser) - Calm Layout Onboarding (MIT) */
 
 * {
   box-sizing: border-box;
@@ -332,32 +332,9 @@ body {
   gap: 8px;
 }
 
-.ob-cmd {
-  padding: 6px 9px;
-  border-radius: 7px;
-  background: var(--finn-surface-input);
-  border: 1px solid var(--finn-hair-soft);
-  color: var(--finn-dim);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
-}
-
-.ob-copy-btn {
-  height: 34px;
-  padding: 0 11px;
-  border-radius: 8px;
-  border: 1px solid var(--finn-hair);
-  background: var(--finn-raised);
-  color: var(--finn-ink);
-  font: inherit;
+.ob-hint {
   font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.ob-copy-btn:hover {
-  background: var(--finn-surface-hover);
+  color: var(--finn-mute);
 }
 
 .ob-continue {
@@ -368,7 +345,7 @@ body {
   padding: 0 16px;
   border-radius: 8px;
   background: var(--finn-accent);
-  color: #ffffff;
+  color: var(--fl-on-accent, #ffffff);
   text-decoration: none;
   font-size: 13.5px;
   font-weight: 500;
@@ -383,8 +360,7 @@ body {
   transform: scale(0.97);
 }
 
-.ob-continue:focus-visible,
-.ob-copy-btn:focus-visible {
+.ob-continue:focus-visible {
   outline: 2px solid var(--finn-accent);
   outline-offset: 2px;
 }
@@ -395,6 +371,10 @@ body {
   }
   .ob-title {
     font-size: 26px;
+  }
+  .ob-continue,
+  .ob-card {
+    min-height: 44px;
   }
 }
 

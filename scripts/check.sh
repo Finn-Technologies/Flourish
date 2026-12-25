@@ -8,7 +8,7 @@ pass() { printf "PASS  %s\n" "$1"; }
 fail() { printf "FAIL  %s\n" "$1" >&2; FAIL=1; }
 
 # 1. Required files and license separation
-for f in LICENSE NOTICE CREDITS README.md Cargo.toml src/main.rs src/url.rs src/system.rs src/native_host.rs upstream/runtime.lock.json patches/series bridge/bridge.manifest.json bridge/policies.json bridge/user.js bridge/autoconfig.js bridge/flourish.cfg ui/tokens.css ui/theme.js ui/userChrome.css ui/userContent.css ui/newtab.html ui/newtab.css ui/newtab.js ui/error.html ui/error.css ui/error.js ui/onboarding.html ui/onboarding.css ui/onboarding.js ui/downloads.html ui/downloads.css ui/downloads.js ui/settings.html ui/settings.css ui/settings.js ui/ipc.js ui/bridge.html packaging/org.finnos.Flourish.desktop packaging/native-messaging/org.finnos.flourish.json config/mozconfig.artifact config/mozconfig.x86_64 config/mozconfig.aarch64 docs/BUILD_PATHS.md docs/PHASE_5_SYSTEM_INTEGRATION.md docs/FINNUI_GECKO_GATE.md docs/ARCHITECTURE_NORANEKO_ALIGNMENT.md .github/workflows/ci.yml .github/workflows/upstream-update.yml scripts/build-artifact.sh scripts/install-desktop.sh scripts/sync-tokens.py scripts/test-bridge.py scripts/test-branding.py scripts/test-profile-sync.py; do
+for f in LICENSE NOTICE CREDITS README.md Cargo.toml src/main.rs src/url.rs src/system.rs src/native_host.rs upstream/runtime.lock.json patches/series bridge/bridge.manifest.json bridge/policies.json bridge/user.js bridge/autoconfig.js bridge/flourish.cfg ui/tokens.css ui/theme.js ui/userChrome.css ui/userContent.css ui/newtab.html ui/newtab.css ui/newtab.js ui/error.html ui/error.css ui/error.js ui/onboarding.html ui/onboarding.css ui/onboarding.js ui/downloads.html ui/downloads.css ui/downloads.js ui/settings.html ui/settings.css ui/settings.js ui/ipc.js ui/bridge.html packaging/org.finnos.Flourish.desktop packaging/native-messaging/org.finnos.flourish.json config/mozconfig.artifact config/mozconfig.x86_64 config/mozconfig.aarch64 docs/BUILD_PATHS.md docs/PHASE_5_SYSTEM_INTEGRATION.md docs/FINNUI_GECKO_GATE.md docs/ARCHITECTURE_NORANEKO_ALIGNMENT.md .github/workflows/ci.yml .github/workflows/upstream-update.yml scripts/build-artifact.sh scripts/install-desktop.sh scripts/sync-tokens.py scripts/test-bridge.py scripts/test-branding.py scripts/test-profile-sync.py scripts/test-ui.py scripts/test-native-host.py; do
   if [[ -f "$ROOT/$f" ]]; then
     pass "exists: $f"
   else
@@ -62,10 +62,10 @@ else
   fail "build-artifact.sh --verify-lock"
 fi
 if command -v python3 >/dev/null 2>&1; then
-  if python3 -B -m py_compile "$ROOT/scripts/test-bridge.py" "$ROOT/scripts/test-branding.py" "$ROOT/scripts/test-profile-sync.py" "$ROOT/scripts/sync-tokens.py"; then
-    pass "python3 syntax: test-bridge.py, test-branding.py, test-profile-sync.py, sync-tokens.py"
+  if python3 -B -m py_compile "$ROOT/scripts/test-bridge.py" "$ROOT/scripts/test-branding.py" "$ROOT/scripts/test-profile-sync.py" "$ROOT/scripts/test-ui.py" "$ROOT/scripts/test-native-host.py" "$ROOT/scripts/sync-tokens.py"; then
+    pass "python3 syntax: test-bridge.py, test-branding.py, test-profile-sync.py, test-ui.py, test-native-host.py, sync-tokens.py"
   else
-    fail "python3 syntax: test-bridge.py, test-branding.py, test-profile-sync.py, sync-tokens.py"
+    fail "python3 syntax: test-bridge.py, test-branding.py, test-profile-sync.py, test-ui.py, test-native-host.py, sync-tokens.py"
   fi
   if [[ -f "$ROOT/../../finn os/ui/_tokens.fui" ]]; then
     if python3 -B "$ROOT/scripts/sync-tokens.py" --check >/dev/null; then
@@ -81,6 +81,29 @@ if grep -rqi "Floorp Shared Source" "$ROOT/ui" "$ROOT/patches" "$ROOT/bridge/use
   fail "unexpected Floorp Shared Source reference in bridge/ui/patches"
 else
   pass "no Floorp Shared Source code in bridge/ui/patches"
+fi
+
+# 6b. UI copy hygiene: no em dash in own pages and no visible engine branding
+if grep -nE "—" "$ROOT"/ui/*.html "$ROOT"/ui/*.js >/dev/null 2>&1; then
+  fail "em dash found in ui HTML/JS"
+else
+  pass "no em dash in ui HTML/JS"
+fi
+if grep -nE "Firefox|Mozilla" "$ROOT"/ui/*.html "$ROOT"/ui/*.js >/dev/null 2>&1; then
+  fail "engine branding found in ui HTML/JS"
+else
+  pass "no Firefox/Mozilla branding in ui HTML/JS"
+fi
+# Required icon assets must be present for chrome masks and page masks.
+missing_icon=0
+for icon in arrow-left arrow-right download globe lock menu plus refresh search settings sidebar-toggle x; do
+  if [[ ! -f "$ROOT/ui/icons/$icon.svg" ]]; then
+    fail "missing icon: ui/icons/$icon.svg"
+    missing_icon=1
+  fi
+done
+if [[ "$missing_icon" -eq 0 ]]; then
+  pass "all chrome icon assets present"
 fi
 
 # 7. Check Wayland & Portal prefs present
