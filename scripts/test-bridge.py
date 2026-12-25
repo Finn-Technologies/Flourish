@@ -130,6 +130,8 @@ def main() -> int:
         "settings.css",
         "settings.js",
         "theme.js",
+        "ipc.js",
+        "bridge.html",
     ):
         src_ui = ROOT / "ui" / ui_file
         if src_ui.is_file():
@@ -329,6 +331,8 @@ def main() -> int:
                     } catch (e) {
                         aboutNewTabOverridden = false;
                     }
+                    const bridgeVersion = window.__flourishBridgeStatus?.version || "";
+                    const touBypass = Services.prefs.getBoolPref("termsofuse.bypassNotification", false);
 
                     return {
                         appVersion: Services.appinfo.version,
@@ -366,6 +370,8 @@ def main() -> int:
                         layerBActive,
                         aboutNewTabOverridden,
                         bridgeSettingsUri,
+                        bridgeVersion,
+                        touBypass,
                         initialTabs,
                         countBeforeToggle,
                         countVertical,
@@ -383,7 +389,7 @@ def main() -> int:
         )["value"]
 
         check("appVersion matches lockfile", result["appVersion"] == expected_version, result["appVersion"])
-        check("userChrome.css loaded (--finnos-bridge-loaded)", "0.9.1" in (result["bridgeMarker"] or ""), repr(result["bridgeMarker"]))
+        check("userChrome.css loaded (--finnos-bridge-loaded)", "0.9.2" in (result["bridgeMarker"] or ""), repr(result["bridgeMarker"]))
         check("tokens.css loaded (--finn-radius-tab)", result["tokenRadiusTab"] in ("8px", "8.0px"), repr(result["tokenRadiusTab"]))
         check("tokens.css loaded (--finn-accent == #0066db)", result["tokenAccent"].lower() == "#0066db", repr(result["tokenAccent"]))
         check("tokens.css semantic surfaces (--finn-paper, --finn-raised)", bool(result["tokenPaper"]) and bool(result["tokenRaised"]), f"{result['tokenPaper']} / {result['tokenRaised']}")
@@ -392,7 +398,7 @@ def main() -> int:
         check("policy DisableFirefoxStudies=true", result["disableStudies"])
         check("policy DontCheckDefaultBrowser=true", result["dontCheckDefault"])
         check("policy has no stale Pocket keys", result["noStalePocketKeys"])
-        check("pref finnos.bridge.version==0.9.1", result["prefBridgeVersion"] == "0.9.1", result["prefBridgeVersion"])
+        check("pref finnos.bridge.version==0.9.2", result["prefBridgeVersion"] == "0.9.2", result["prefBridgeVersion"])
         check("pref legacyUserProfileCustomizations=true", result["prefStylesheets"] is True)
         check("pref portal file-picker==1", result["prefPortalFilePicker"] == 1)
         check("pref portal open-uri==1", result["prefPortalOpenUri"] == 1)
@@ -413,6 +419,8 @@ def main() -> int:
         check("Layer B autoconfig active", result["layerBActive"] is True)
         check("Ctrl+T AboutNewTab routed to Flourish newtab.html", result["aboutNewTabOverridden"] is True)
         check("openPreferences routed to Flourish settings.html", (result["bridgeSettingsUri"] or "").endswith("/chrome/settings.html"), result["bridgeSettingsUri"])
+        check("Layer B bridge version 0.9.2", result["bridgeVersion"] == "0.9.2", result["bridgeVersion"])
+        check("Terms-of-Use bypass pref active", result["touBypass"] is True)
         check(
             "Classic <-> Sidebar layout marker switches cleanly",
             "classic" in (result["layoutClassic"] or "") and "sidebar" in (result["layoutSidebar"] or ""),
@@ -427,6 +435,200 @@ def main() -> int:
             and result["urlVertical"] == result["expectedTabUrl"]
             and result["urlHorizontal"] == result["expectedTabUrl"],
             f"init={result['initialTabs']} v={result['countVertical']} h={result['countHorizontalAgain']} sameObj={result['sameTabObject']} urlV={result['urlVertical']} urlH={result['urlHorizontal']}",
+        )
+        # Live Settings -> chrome bridge through the file:// IPC iframe channel.
+        state_js = r"""
+            window.FlourishIPC.send({op:"state", state:{
+              layout:"sidebar", scheme:"dark", accent:"#BE123C", compactMode:"toolbar",
+              toolbarButtons:{back:false, extensions:true, bookmark:true},
+              splitView:false, linkPreview:false, pageZoom:"125", startup:"restore",
+              homepage:"example.org", sidebarSide:"right", engine:"bing"
+            }});
+            return true;
+        """
+        client.cmd("Marionette:SetContext", {"value": "content"})
+        client.cmd("WebDriver:Navigate", {"url": (chrome_dir / "settings.html").as_uri()})
+        time.sleep(1.0)
+        client.cmd("WebDriver:ExecuteScript", {"script": state_js, "args": []})
+        time.sleep(1.5)
+        client.cmd("Marionette:SetContext", {"value": "chrome"})
+        bridged = client.cmd(
+            "WebDriver:ExecuteScript",
+            {
+                "script": r"""
+                    const root = document.documentElement;
+                    return {
+                      layout: root.getAttribute("data-fl-layout"),
+                      scheme: root.getAttribute("data-fl-scheme"),
+                      compact: root.getAttribute("data-fl-compact"),
+                      side: root.getAttribute("data-fl-sidebar-side"),
+                      tbBack: root.getAttribute("data-fl-tb-back"),
+                      tbExt: root.getAttribute("data-fl-tb-extensions"),
+                      accent: (root.style.getPropertyValue("--finn-accent") || "").trim(),
+                      radius: (root.style.getPropertyValue("--fl-radius-ui") || "").trim(),
+                      vt: Services.prefs.getBoolPref("sidebar.verticalTabs", false),
+                      revamp: Services.prefs.getBoolPref("sidebar.revamp", true),
+                      posStart: Services.prefs.getBoolPref("sidebar.position_start", true),
+                      linkPreview: Services.prefs.getBoolPref("browser.ml.linkPreview.enabled", true),
+                      homepage: Services.prefs.getStringPref("browser.startup.homepage", ""),
+                      zoom: gBrowser.selectedBrowser.fullZoom,
+                    };
+                """,
+                "args": [],
+            },
+        )["value"]
+        check(
+            "Settings state reaches chrome live (layout/theme/compact/sidebar side)",
+            bridged["layout"] == "sidebar"
+            and bridged["scheme"] == "dark"
+            and bridged["compact"] == "toolbar"
+            and bridged["side"] == "right",
+            repr({k: bridged[k] for k in ("layout", "scheme", "compact", "side")}),
+        )
+        check(
+            "Settings state toggles toolbar buttons live",
+            bridged["tbBack"] == "off" and bridged["tbExt"] == "on",
+            f"back={bridged['tbBack']} extensions={bridged['tbExt']}",
+        )
+        check(
+            "Settings state applies custom accent + radius inline",
+            bridged["accent"].lower() == "#be123c" and bridged["radius"] == "10px",
+            f"accent={bridged['accent']} radius={bridged['radius']}",
+        )
+        check(
+            "Settings state applies Gecko prefs (vertical tabs, sidebar side, link preview, homepage)",
+            bridged["vt"] is True
+            and bridged["posStart"] is False
+            and bridged["linkPreview"] is False
+            and bridged["homepage"].startswith("https://example.org"),
+            f"vt={bridged['vt']} posStart={bridged['posStart']} lp={bridged['linkPreview']} hp={bridged['homepage']}",
+        )
+        check("Settings state applies default page zoom", abs(float(bridged["zoom"]) - 1.25) < 0.01, str(bridged["zoom"]))
+        check("Sidebar layout enables sidebar.revamp (vertical tabs)", bridged["revamp"] is True, str(bridged["revamp"]))
+        # Settings -> Search must change the real Firefox default engine, not only
+        # the New Tab placeholder. SearchService is async, so poll briefly.
+        engine_script = r"""
+            const cb = arguments[arguments.length - 1];
+            (async () => {
+              try {
+                const { SearchService } = ChromeUtils.importESModule("resource://gre/moz-src/toolkit/components/search/SearchService.sys.mjs");
+                if (!SearchService.isInitialized) SearchService.init();
+                await SearchService.promiseInitialized;
+                cb(SearchService.defaultEngine ? SearchService.defaultEngine.id : null);
+              } catch (e) { cb("err:" + e); }
+            })();
+        """
+        engine_default = None
+        engine_deadline = time.time() + 8
+        while time.time() < engine_deadline:
+            engine_default = client.cmd(
+                "WebDriver:ExecuteAsyncScript",
+                {"script": engine_script, "args": [], "scriptTimeout": 10000},
+            )["value"]
+            if engine_default == "bing":
+                break
+            time.sleep(0.3)
+        check("Settings search engine switches Firefox default engine", engine_default == "bing", str(engine_default))
+
+        # A fresh Settings page (empty localStorage, e.g. first open after
+        # profile sync) must adopt the runtime state mirrored by the bridge,
+        # and changing the engine there must not reset the layout to defaults.
+        client.cmd("Marionette:SetContext", {"value": "content"})
+        client.cmd("WebDriver:Navigate", {"url": (chrome_dir / "settings.html").as_uri()})
+        time.sleep(1.0)
+        client.cmd(
+            "WebDriver:ExecuteScript",
+            {"script": "try { localStorage.removeItem('flourish.settings.v2'); } catch (_) {} return true;", "args": []},
+        )
+        client.cmd("WebDriver:Navigate", {"url": (chrome_dir / "settings.html").as_uri() + "?fresh=1"})
+        time.sleep(1.2)
+        seeded = client.cmd(
+            "WebDriver:ExecuteScript",
+            {
+                "script": r"""
+                    const sel = document.querySelector('select[data-key="engine"]');
+                    const side = document.querySelector('input[data-key="expandOnHover"], .st-switch[data-key="expandOnHover"]');
+                    const layout = document.querySelector('.st-layout-option.is-selected[data-layout]');
+                    return {
+                      engine: sel ? sel.value : null,
+                      layout: layout ? layout.dataset.layout : null,
+                      sideRight: document.querySelector('.st-seg-btn.is-active[data-sidebar-side="right"], .st-layout-side.is-selected[data-side="right"]') !== null,
+                      mirrored: !!(window.FlourishChromeState && window.FlourishChromeState.layout === "sidebar"),
+                    };
+                """,
+                "args": [],
+            },
+        )["value"]
+        check(
+            "Fresh Settings page shows runtime layout and engine, not defaults",
+            seeded["engine"] == "bing" and seeded["layout"] == "sidebar" and seeded["mirrored"] is True,
+            repr(seeded),
+        )
+        client.cmd(
+            "WebDriver:ExecuteScript",
+            {
+                "script": r"""
+                    const sel = document.querySelector('select[data-key="engine"]');
+                    sel.value = "ddg";
+                    sel.dispatchEvent(new Event("change", {bubbles: true}));
+                    return sel.value;
+                """,
+                "args": [],
+            },
+        )
+        time.sleep(1.5)
+        client.cmd("Marionette:SetContext", {"value": "chrome"})
+        after_engine = client.cmd(
+            "WebDriver:ExecuteScript",
+            {
+                "script": r"""
+                    return {
+                      layout: document.documentElement.getAttribute("data-fl-layout"),
+                      layoutPref: Services.prefs.getStringPref("finnos.layout.default", ""),
+                      engine: JSON.parse(Services.prefs.getStringPref("finnos.ui.state", "{}")).engine || "",
+                      vt: Services.prefs.getBoolPref("sidebar.verticalTabs", false),
+                      revamp: Services.prefs.getBoolPref("sidebar.revamp", true),
+                    };
+                """,
+                "args": [],
+            },
+        )["value"]
+        launch_prefs = (Path(tmp_ctx.name) / "home" / ".config" / "finn" / "flourish-launch-prefs").read_text()
+        check(
+            "Changing engine in fresh Settings keeps sidebar layout",
+            after_engine["layout"] == "sidebar"
+            and after_engine["layoutPref"] == "sidebar"
+            and after_engine["engine"] == "ddg"
+            and after_engine["vt"] is True
+            and after_engine["revamp"] is True
+            and 'user_pref("finnos.engine.default", "ddg");' in launch_prefs,
+            repr(after_engine),
+        )
+
+        # Classic layout must switch sidebar.revamp back off so the launcher rail disappears.
+        client.cmd("Marionette:SetContext", {"value": "content"})
+        client.cmd("WebDriver:Navigate", {"url": (chrome_dir / "settings.html").as_uri()})
+        time.sleep(1.0)
+        client.cmd(
+            "WebDriver:ExecuteScript",
+            {
+                "script": "window.FlourishIPC.send({op:'state', state:{layout:'classic', compactMode:'off'}}); return true;",
+                "args": [],
+            },
+        )
+        time.sleep(1.5)
+        client.cmd("Marionette:SetContext", {"value": "chrome"})
+        classic = client.cmd(
+            "WebDriver:ExecuteScript",
+            {
+                "script": "return {layout: document.documentElement.getAttribute('data-fl-layout'), revamp: Services.prefs.getBoolPref('sidebar.revamp', true), vt: Services.prefs.getBoolPref('sidebar.verticalTabs', false)};",
+                "args": [],
+            },
+        )["value"]
+        check(
+            "Classic layout disables sidebar.revamp (no launcher rail)",
+            classic["layout"] == "classic" and classic["revamp"] is False and classic["vt"] is False,
+            repr(classic),
         )
     finally:
         if client is not None:

@@ -36,6 +36,7 @@
       "SkipOnboarding": true,
       "MoreFromMozilla": false,
       "FirefoxLabs": false
-    }
+    },
+    "SkipTermsOfUse": true
   }
 }

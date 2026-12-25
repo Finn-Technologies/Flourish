@@ -14,19 +14,23 @@
     { label: "FinnOS", url: "https://finn-os.org/" },
   ];
 
+  // Must stay in sync with the engines shipped in the Firefox runtime.
   const ENGINES = {
     ddg: { name: "DuckDuckGo", tpl: (q) => `https://duckduckgo.com/?q=${encodeURIComponent(q)}` },
-    startpage: { name: "Startpage", tpl: (q) => `https://www.startpage.com/sp/search?query=${encodeURIComponent(q)}` },
-    brave: { name: "Brave Search", tpl: (q) => `https://search.brave.com/search?q=${encodeURIComponent(q)}` },
-    qwant: { name: "Qwant", tpl: (q) => `https://www.qwant.com/?q=${encodeURIComponent(q)}` },
-    ecosia: { name: "Ecosia", tpl: (q) => `https://www.ecosia.org/search?q=${encodeURIComponent(q)}` },
+    google: { name: "Google", tpl: (q) => `https://www.google.com/search?q=${encodeURIComponent(q)}` },
+    bing: { name: "Bing", tpl: (q) => `https://www.bing.com/search?q=${encodeURIComponent(q)}` },
     wiki: { name: "Wikipedia", tpl: (q) => `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(q)}` },
-    github: { name: "GitHub", tpl: (q) => `https://github.com/search?q=${encodeURIComponent(q)}` },
   };
 
   function getActiveEngine() {
     try {
       const cfg = window.FlourishTheme?.loadSettings?.();
+      const stored = localStorage.getItem("flourish.settings.v2");
+      if (stored && cfg?.engine && ENGINES[cfg.engine]) return cfg.engine;
+      // Fresh profile: localStorage has no Settings yet. Use the engine the
+      // launcher persisted for this profile so New Tab matches the address bar.
+      const seeded = window.FlourishProfileDefaults?.engine;
+      if (ENGINES[seeded]) return seeded;
       if (cfg?.engine && ENGINES[cfg.engine]) return cfg.engine;
       const legacy = localStorage.getItem("flourish.newtab.engine.v1");
       if (legacy && ENGINES[legacy]) return legacy;
@@ -378,8 +382,21 @@
     if (favSection && cfg.showFavorites === false) favSection.hidden = true;
   } catch (_) {}
 
-  updateClock();
-  setInterval(updateClock, 15000);
+  // The clock shows minutes, so wake exactly at the next minute boundary
+  // instead of polling four times a minute. A hidden tab catches up on return.
+  function scheduleClock() {
+    updateClock();
+    const now = new Date();
+    const untilNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50;
+    setTimeout(() => {
+      updateClock();
+      scheduleClock();
+    }, Math.max(1000, untilNextMinute));
+  }
+  scheduleClock();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateClock();
+  });
   startContourCanvas();
 
   const localPins = loadLocalPins();

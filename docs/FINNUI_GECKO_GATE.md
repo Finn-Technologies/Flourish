@@ -9,11 +9,14 @@ Firefox's desktop browser chrome renders inside Mozilla's privileged web-technol
 
 Therefore, per Section 3 of the UX concept, this project explicitly records:
 
-- **CSS/HTML styling inside `ui/userChrome.css`, `ui/userContent.css`, `ui/newtab.*`, `ui/error.*`, `ui/onboarding.*`, and `ui/downloads.*` is *not* an embedded native FinnUI widget tree.**
-- It faithfully mirrors FinnOS's canonical design tokens (`finn os/ui/_tokens.fui` → `ui/tokens.css`), Fixel Display typography, MIT Hugeicons stroke grid (`24×24`, `1.5px`), reduced-motion (`0ms`), and calm surface hierarchy.
+- **CSS/HTML styling inside `ui/userChrome.css`, `ui/userContent.css`, `ui/newtab.*`, `ui/settings.*`, `ui/error.*`, `ui/onboarding.*`, and `ui/downloads.*` is *not* an embedded native FinnUI widget tree.**
+- It faithfully mirrors FinnOS's canonical design tokens (`finn os/ui/_tokens.fui` → `ui/tokens.css`), Fixel Display typography, MIT Hugeicons stroke grid (`24×24`, `1.5px`), reduced-motion (`0ms`), and calm surface hierarchy. Custom colors entered in Settings are a user preference layered on top of those tokens.
 - **No parallel toolkit** (Qt6/QML, GPUI, Tauri, Elaris UI, React/Vue/Svelte) is introduced.
 - **Native Rust integration** lives in the clean, decoupled `flourish-launcher` crate (`src/main.rs`, `src/url.rs`, `src/system.rs`, `src/native_host.rs`).
 - **Single tab model:** Classic (horizontal) and Sidebar (vertical) are views over the exact same Gecko `gBrowser` instance.
+- **Two-layer bridge, no private Gecko patches for UI behaviour:** Layer A is `bridge/user.js` + `ui/userChrome.css` + `ui/userContent.css` + own internal pages. Layer B (`bridge/autoconfig.js` → `bridge/flourish.cfg`) runs in the Firefox autoconfig sandbox: it routes New Tab / Settings to the own pages, applies persisted state to chrome and windows, switches layout prefs and the real default search engine (`SearchService`), and watches `chrome/bridge.html?d=…` navigations through a `gBrowser` progress listener. Internal pages talk to it with `window.FlourishIPC.send()` (`ui/ipc.js`); there is no direct content-to-chrome privilege shortcut.
+- **Runtime state mirror:** the bridge writes the hydrated runtime state to the profile-local `chrome/profile-state.js`; Settings overlays the runtime-owned fields (layout, engine, sidebar side, hover, split view, link preview, preview trigger, long-press) on load so a fresh page never shows defaults or resets the layout when only the search engine changes. The content→chrome channel stays one-way.
+- **Short message for extending FinnUI (English):** *Flourish currently mirrors FinnOS tokens in Gecko's HTML/CSS chrome because FinnUI is a native Rust toolkit with no web/XUL renderer. To replace that chrome with real FinnUI widgets later, please expose either a web-renderer backend for FinnUI or a supported browser-chrome embedding surface; until then Flourish stays on Firefox chrome plus the native Rust launcher.*
 
 ## 2. Reference Browser Code & License Audit
 
@@ -29,9 +32,15 @@ Therefore, per Section 3 of the UX concept, this project explicitly records:
 
 ## 3. Acceptance Criteria Status (UX Concept Section 9)
 
-- [x] Classic & Sidebar onboarding (`ui/onboarding.html`) with live previews; layout switchable without losing tabs.
+- [x] Classic & Sidebar onboarding (`ui/onboarding.html`) with live previews; selecting a card switches the real chrome layout over `ui/ipc.js` without losing tabs.
 - [x] Single `gBrowser` tab model powers both horizontal and vertical presentations (verified in `scripts/test-bridge.py`).
-- [x] Keyboard & mouse accessible controls with visible focus rings and `prefers-reduced-motion: reduce` (`0ms`).
+- [x] Keyboard & mouse accessible controls with visible focus rings and `prefers-reduced-motion: reduce` (`0ms`); smooth-motion toggle and reduced-motion overrides cover the custom animations.
+- [x] Own Settings UI (`ui/settings.html`) instead of stock Firefox preferences: 11 searchable panes, custom colors, Zen-style frame gap / radius / tint / density / font scale / compact mode, toolbar buttons, tab behavior, permissions, and export. Changes apply live to chrome through the Layer B bridge; font scale drives URL bar and tab-label sizing as well as internal pages.
+- [x] Search engine choice lives only in Settings → Search (DuckDuckGo, Google, Bing, Wikipedia — the engines shipped in Firefox 162.0.2), applied to the real Gecko default engine and reflected in URL bar and New Tab, including fresh synced profiles.
+- [x] Zen-style Split View uses native `gBrowser.addTabSplitView` with styled panes, splitter, paired tab wrapper, toolbar button, and Separate / Reverse / Close menu.
+- [x] Live Link Preview is the native Gecko panel with AI key points blocked, restyled to Flourish surfaces.
+- [x] Calm New Tab (`ui/newtab.html`) has no engine picker, a contour-line canvas background, and stops animation under reduced motion.
+- [x] Phase 5 launcher: profile sync, system probe, user-level desktop/native-host installer, and a framed-stdio Native Messaging host that also recognises Firefox's caller-id + `--parent-window=` invocation.
 - [x] Download Manager UX (`ui/downloads.html`) with pause/resume/cancel/retry/copy-path/remove-from-list and explicit confirmation dialog separating list removal from disk deletion.
 - [x] Standalone `file://` preview clearly labeled as simulated; live backend remains Gecko `Downloads.sys.mjs`.
 - [x] No automatic opening or execution of downloaded files.

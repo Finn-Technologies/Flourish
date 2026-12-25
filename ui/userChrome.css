@@ -55,6 +55,7 @@
   --fl-sidebar-inner: 216px;                 /* 240 - 2*12 */
   --fl-sidebar-nav-h: 92px;
   --fl-frame-gap: 8px;
+  --fl-font-scale-factor: 1;
   --fl-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Sync Firefox internal chrome vars */
@@ -74,8 +75,33 @@
   --sidebar-width: var(--fl-sidebar-w) !important;
 }
 
+:root[data-fl-scheme="dark"] {
+    /* Dark — deep obsidian-slate hierarchy with clean soft shadows */
+    --fl-frame: #16181d;
+    --fl-sidebar-bg: #1c1f26;
+    --fl-toolbar: #242830;
+    --fl-sheet: #0f1115;
+    --fl-field: #242830;
+    --fl-field-sidebar: rgba(255, 255, 255, 0.065);
+    --fl-field-focus: #2c313b;
+    --fl-pin-bg: rgba(255, 255, 255, 0.06);
+    --fl-pin-hover: rgba(255, 255, 255, 0.11);
+    --fl-tab-active: rgba(255, 255, 255, 0.125);
+    --fl-tab-hover: rgba(255, 255, 255, 0.06);
+    --fl-press: rgba(255, 255, 255, 0.13);
+    --fl-hair: rgba(255, 255, 255, 0.10);
+    --fl-hair-soft: rgba(255, 255, 255, 0.06);
+    --fl-ink: #f3f5f8;
+    --fl-dim: rgba(243, 245, 248, 0.74);
+    --fl-mute: rgba(243, 245, 248, 0.48);
+
+    --fl-shadow-sheet: 0 6px 24px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.09);
+    --fl-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    --fl-shadow-pin: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-fl-scheme="light"]):not([data-fl-scheme="dark"]) {
     /* Dark — deep obsidian-slate hierarchy with clean soft shadows */
     --fl-frame: #16181d;
     --fl-sidebar-bg: #1c1f26;
@@ -131,11 +157,8 @@ body,
 :root #sidebar-pins-promo,
 :root sidebar-pins-promo,
 :root #alltabs-button,
-:root #unified-extensions-button,
-:root #star-button-box,
 :root #tracking-protection-icon-container,
 :root #identity-icon-label,
-:root #page-action-buttons,
 :root #customizableui-special-spring1,
 :root #customizableui-special-spring2,
 :root #vertical-spacer,
@@ -160,7 +183,7 @@ body,
 }
 
 #navigator-toolbox {
-  --finnos-bridge-loaded: "0.9.1";
+  --finnos-bridge-loaded: "0.9.2";
   --finnos-layout-mode: "classic";
   font-family: var(--finn-font-family) !important;
   background-color: var(--fl-frame) !important;
@@ -227,7 +250,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 
 #urlbar-input {
   font-family: var(--finn-font-family) !important;
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--fl-font-scale-factor, 1)) !important;
   font-weight: 450 !important;
   letter-spacing: -0.005em !important;
   color: var(--fl-ink) !important;
@@ -327,7 +350,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 }
 
 :root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-label {
-  font-size: 12.5px !important;
+  font-size: calc(12.5px * var(--fl-font-scale-factor, 1)) !important;
   font-weight: 450 !important;
   color: var(--fl-dim) !important;
   letter-spacing: -0.01em !important;
@@ -384,7 +407,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   padding: 0 !important;
 }
 
-:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar toolbarbutton.toolbarbutton-1:not([hidden]):not(#fxa-toolbar-menu-button):not(#unified-extensions-button):not(#alltabs-button):not(#document-pip-return-to-opener-button):not(#taskbar-tabs-audio):not(#mini-window-audio-button):not(#mini-window-restore-button):not(#mini-window-close-button):not(#nav-bar-overflow-button):not(#stop-button) {
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar toolbarbutton.toolbarbutton-1:not([hidden]):not(#fxa-toolbar-menu-button):not(#alltabs-button):not(#document-pip-return-to-opener-button):not(#taskbar-tabs-audio):not(#mini-window-audio-button):not(#mini-window-restore-button):not(#mini-window-close-button):not(#nav-bar-overflow-button):not(#stop-button) {
   height: 32px !important;
   min-height: 32px !important;
   align-items: center !important;
@@ -701,7 +724,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 :root:has(#vertical-tabs #tabbrowser-tabs) sidebar-main[expanded] #tabbrowser-arrowscrollbox::before {
   content: "Tabs";
   display: block;
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--fl-font-scale-factor, 1));
   font-weight: 500;
   color: var(--fl-mute);
   padding: 0 10px 6px 10px;
@@ -766,7 +789,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 }
 
 :root:has(#vertical-tabs #tabbrowser-tabs) .tabbrowser-tab .tab-label {
-  font-size: 12.75px !important;
+  font-size: calc(12.75px * var(--fl-font-scale-factor, 1)) !important;
   font-weight: 450 !important;
   color: var(--fl-dim) !important;
   letter-spacing: -0.01em !important;
@@ -818,8 +841,12 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   transition: background-color var(--finn-motion-hover-in) var(--fl-ease), color var(--finn-motion-hover-in) var(--fl-ease) !important;
 }
 
+:root[data-fl-scheme="dark"]:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox #tabs-newtab-button {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.5v11M2.5 8h11' stroke='%23d0d5dd' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox #tabs-newtab-button {
+  :root:not([data-fl-scheme="light"]):not([data-fl-scheme="dark"]):has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox #tabs-newtab-button {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.5v11M2.5 8h11' stroke='%23d0d5dd' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") !important;
   }
 }
@@ -960,8 +987,13 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
   opacity: 0.55 !important;
 }
 
+:root[data-fl-scheme="dark"] .tabbrowser-tab:not([busy]):not([pinned]) .tab-icon-image:not([src]) {
+  filter: invert(1) !important;
+  opacity: 0.6 !important;
+}
+
 @media (prefers-color-scheme: dark) {
-  .tabbrowser-tab:not([busy]):not([pinned]) .tab-icon-image:not([src]) {
+  :root:not([data-fl-scheme="light"]):not([data-fl-scheme="dark"]) .tabbrowser-tab:not([busy]):not([pinned]) .tab-icon-image:not([src]) {
     filter: invert(1) !important;
     opacity: 0.6 !important;
   }
@@ -1028,7 +1060,7 @@ toolbarbutton.toolbarbutton-1:focus-visible,
 }
 
 #tabbrowser-tabpanels[splitview] {
-  gap: 6px !important;
+  gap: var(--fl-split-gap, 6px) !important;
   padding: 4px !important;
   background-color: var(--fl-frame) !important;
 }
@@ -1049,7 +1081,7 @@ toolbarbutton.toolbarbutton-1:focus-visible,
 
 .split-view-splitter,
 splitter.split-view-splitter {
-  width: 6px !important;
+  width: var(--fl-split-gap, 6px) !important;
   border: none !important;
   background-color: transparent !important;
   position: relative !important;
@@ -1098,8 +1130,229 @@ splitter.split-view-splitter {
   #tabs-newtab-button,
   #tabbrowser-tabs tab-split-view-wrapper,
   #tabbrowser-tabpanels[splitview] > .split-view-panel,
-  .split-view-splitter {
+  .split-view-splitter,
+  #navigator-toolbox,
+  #sidebar-container {
     transition: none !important;
     animation: none !important;
   }
+}
+
+:root[data-fl-motion="reduced"] .tabbrowser-tab,
+:root[data-fl-motion="reduced"] .tabbrowser-tab .tab-background,
+:root[data-fl-motion="reduced"] .tab-close-button,
+:root[data-fl-motion="reduced"] toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
+:root[data-fl-motion="reduced"] toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack,
+:root[data-fl-motion="reduced"] #urlbar .urlbar-background,
+:root[data-fl-motion="reduced"] #tabs-newtab-button,
+:root[data-fl-motion="reduced"] #tabbrowser-tabs tab-split-view-wrapper,
+:root[data-fl-motion="reduced"] #tabbrowser-tabpanels[splitview] > .split-view-panel,
+:root[data-fl-motion="reduced"] .split-view-splitter,
+:root[data-fl-motion="reduced"] #navigator-toolbox,
+:root[data-fl-motion="reduced"] #sidebar-container,
+:root[data-fl-motion="reduced"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="toolbar"] #navigator-toolbox,
+:root[data-fl-motion="reduced"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="toolbar"] #sidebar-container {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* =========================================================================
+ * LIVE SETTINGS STATE — driven by bridge/flourish.cfg (data-fl-* on :root)
+ * Absent attributes keep the classic defaults above (toolbar chips off).
+ * ========================================================================= */
+
+/* Toolbar visibility chips */
+:root:not([data-fl-tb-extensions="on"]) #unified-extensions-button,
+:root[data-fl-tb-extensions="off"] #unified-extensions-button {
+  display: none !important;
+}
+
+:root[data-fl-tb-extensions="on"] #unified-extensions-button {
+  display: revert !important;
+}
+
+:root:not([data-fl-tb-bookmark="on"]):not([data-fl-tb-split="on"]) #page-action-buttons,
+:root[data-fl-tb-bookmark="off"]:not([data-fl-tb-split="on"]) #page-action-buttons {
+  display: none !important;
+}
+
+:root[data-fl-tb-bookmark="on"] #page-action-buttons,
+:root[data-fl-tb-split="on"] #page-action-buttons {
+  display: revert !important;
+}
+
+:root:not([data-fl-tb-bookmark="on"]) #star-button-box,
+:root[data-fl-tb-bookmark="off"] #star-button-box {
+  display: none !important;
+}
+
+:root[data-fl-tb-bookmark="on"] #star-button-box {
+  display: revert !important;
+}
+
+:root:not([data-fl-tb-split="on"]) #split-view-button,
+:root[data-fl-tb-split="off"] #split-view-button {
+  display: none !important;
+}
+
+:root[data-fl-tb-back="off"] #back-button,
+:root[data-fl-tb-back="off"] #forward-button {
+  display: none !important;
+}
+
+:root[data-fl-tb-reload="off"] #stop-reload-button {
+  display: none !important;
+}
+
+:root[data-fl-tb-sidebar="off"] #sidebar-button {
+  display: none !important;
+}
+
+:root[data-fl-tb-downloads="off"] #downloads-button {
+  display: none !important;
+}
+
+/* Density: gentle chrome rhythm adjustments */
+:root[data-fl-density="compact"] .tabbrowser-tab .tab-label {
+  font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+}
+
+:root[data-fl-density="compact"] #urlbar-input {
+  font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+}
+
+:root[data-fl-density="spacious"] .tabbrowser-tab .tab-label {
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+}
+
+:root[data-fl-density="spacious"] #urlbar-input {
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+}
+
+/* High-contrast focus mode */
+:root[data-fl-focus="on"] :focus-visible {
+  outline: 2px solid var(--fl-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---- Sidebar on the right edge (vertical tabs layout) ------------------- */
+/* Firefox orders #browser's flex children itself from sidebar.position_start
+ * (SidebarController.setPosition), so the sidebar column is not flipped here;
+ * only the fixed sidebar header (toolbox) and content margins follow it. */
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs) #navigator-toolbox {
+  left: auto !important;
+  right: 0 !important;
+}
+
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-tabbox {
+  margin: var(--fl-frame-gap) 4px var(--fl-frame-gap) var(--fl-frame-gap) !important;
+}
+
+/* ---- Compact mode: auto-hidden sidebar (reveals from edge on hover) ----- */
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="sidebar"] #sidebar-container,
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="both"] #sidebar-container {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  z-index: 25 !important;
+  width: var(--fl-sidebar-w) !important;
+  min-width: var(--fl-sidebar-w) !important;
+  max-width: var(--fl-sidebar-w) !important;
+  padding-top: calc(var(--fl-sidebar-nav-h) + 6px) !important;
+  background-color: var(--fl-sidebar-bg) !important;
+  transform: translateX(calc(-1 * (var(--fl-sidebar-w) - 6px))) !important;
+  transition: transform 200ms var(--fl-ease), box-shadow 200ms var(--fl-ease) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="sidebar"] #navigator-toolbox,
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="both"] #navigator-toolbox {
+  transform: translateX(calc(-1 * (var(--fl-sidebar-w) - 6px))) !important;
+  transition: transform 200ms var(--fl-ease), box-shadow 200ms var(--fl-ease) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="sidebar"] #tabbrowser-tabbox,
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="both"] #tabbrowser-tabbox {
+  margin-left: 6px !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="sidebar"]:has(#sidebar-container:hover, #navigator-toolbox:hover, #sidebar-container:focus-within, #navigator-toolbox:focus-within) #sidebar-container,
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="both"]:has(#sidebar-container:hover, #navigator-toolbox:hover, #sidebar-container:focus-within, #navigator-toolbox:focus-within) #sidebar-container,
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="sidebar"]:has(#sidebar-container:hover, #navigator-toolbox:hover, #sidebar-container:focus-within, #navigator-toolbox:focus-within) #navigator-toolbox,
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="both"]:has(#sidebar-container:hover, #navigator-toolbox:hover, #sidebar-container:focus-within, #navigator-toolbox:focus-within) #navigator-toolbox {
+  transform: translateX(0) !important;
+  box-shadow: var(--fl-shadow-sheet) !important;
+}
+
+/* Compact sidebar on the right edge */
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="sidebar"] #sidebar-container,
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="both"] #sidebar-container {
+  left: auto !important;
+  right: 0 !important;
+  transform: translateX(calc(var(--fl-sidebar-w) - 6px)) !important;
+}
+
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="sidebar"] #navigator-toolbox,
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="both"] #navigator-toolbox {
+  transform: translateX(calc(var(--fl-sidebar-w) - 6px)) !important;
+}
+
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="sidebar"] #tabbrowser-tabbox,
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="both"] #tabbrowser-tabbox {
+  margin-left: var(--fl-frame-gap) !important;
+  margin-right: 6px !important;
+}
+
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="sidebar"]:has(#sidebar-container:hover, #navigator-toolbox:hover, #sidebar-container:focus-within, #navigator-toolbox:focus-within) #sidebar-container,
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="both"]:has(#sidebar-container:hover, #navigator-toolbox:hover, #sidebar-container:focus-within, #navigator-toolbox:focus-within) #sidebar-container,
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="sidebar"]:has(#sidebar-container:hover, #navigator-toolbox:hover, #sidebar-container:focus-within, #navigator-toolbox:focus-within) #navigator-toolbox,
+:root[data-fl-sidebar-side="right"]:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="both"]:has(#sidebar-container:hover, #navigator-toolbox:hover, #sidebar-container:focus-within, #navigator-toolbox:focus-within) #navigator-toolbox {
+  transform: translateX(0) !important;
+  box-shadow: var(--fl-shadow-sheet) !important;
+}
+
+/* ---- Compact mode: auto-hidden top toolbar (Sidebar layout) ------------- */
+/* The address bar sits in the sidebar header; slide it above the window edge
+ * and reveal it on the top strip, letting the tab list use the freed space. */
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="toolbar"] #navigator-toolbox {
+  transform: translateY(calc(-100% + 8px)) !important;
+  transition: transform 200ms var(--fl-ease), box-shadow 200ms var(--fl-ease) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="toolbar"]:has(#navigator-toolbox:hover, #navigator-toolbox:focus-within) #navigator-toolbox {
+  transform: translateY(0) !important;
+  box-shadow: var(--fl-shadow-sheet) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="toolbar"] #sidebar-container {
+  padding-top: 10px !important;
+  transition: padding-top 200ms var(--fl-ease) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs)[data-fl-compact="toolbar"]:has(#navigator-toolbox:hover, #navigator-toolbox:focus-within) #sidebar-container {
+  padding-top: var(--fl-sidebar-nav-h) !important;
+}
+
+/* ---- Compact mode: auto-hidden top toolbar (Classic layout) ------------- */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs))[data-fl-compact="toolbar"] #navigator-toolbox,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs))[data-fl-compact="both"] #navigator-toolbox {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 30 !important;
+  background-color: var(--fl-frame) !important;
+  transform: translateY(calc(-100% + 8px)) !important;
+  transition: transform 200ms var(--fl-ease), box-shadow 200ms var(--fl-ease) !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs))[data-fl-compact="toolbar"]:has(#navigator-toolbox:hover, #navigator-toolbox:focus-within) #navigator-toolbox,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs))[data-fl-compact="both"]:has(#navigator-toolbox:hover, #navigator-toolbox:focus-within) #navigator-toolbox {
+  transform: translateY(0) !important;
+  box-shadow: var(--fl-shadow-sheet) !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs))[data-fl-compact="toolbar"] #tabbrowser-tabbox,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs))[data-fl-compact="both"] #tabbrowser-tabbox {
+  margin-top: 8px !important;
 }

@@ -6,7 +6,7 @@
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 
 // Single tab model: Classic (horizontal) default, Sidebar (vertical) toggleable.
-user_pref("sidebar.revamp", true);
+user_pref("sidebar.revamp", false);
 user_pref("sidebar.verticalTabs", false);
 user_pref("sidebar.visibility", "always-show");
 user_pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
@@ -90,5 +90,8 @@ user_pref("app.normandy.enabled", false);
 user_pref("app.shield.optoutstudies.enabled", false);
 user_pref("browser.aboutConfig.showWarning", false);
 
+// Suppress the upstream Firefox Terms of Use bootstrap modal.
+user_pref("termsofuse.bypassNotification", true);
+
 // Explicit marker pref verified by automated checks.
-user_pref("finnos.bridge.version", "0.9.1");
+user_pref("finnos.bridge.version", "0.9.2");

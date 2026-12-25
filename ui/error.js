@@ -221,15 +221,24 @@
       `Host: ${hostText}`,
       `Time: ${new Date().toISOString()}`,
     ].join("\n");
+    let label = "Copied";
     try {
       await navigator.clipboard.writeText(payload);
-      copyBtn.textContent = "Copied";
     } catch (_) {
-      copyBtn.textContent = "Unavailable";
+      label = "Unavailable";
     }
-    setTimeout(() => {
+    copyBtn.textContent = label;
+    // Restore when focus or the pointer leaves instead of hiding the
+    // confirmation behind a timer.
+    const reset = () => {
       copyBtn.textContent = "Copy details";
-    }, 1800);
+      copyBtn.removeEventListener("blur", reset);
+      copyBtn.removeEventListener("pointerleave", reset);
+    };
+    if (copyBtn._flResetCopy) copyBtn._flResetCopy();
+    copyBtn._flResetCopy = reset;
+    copyBtn.addEventListener("blur", reset);
+    copyBtn.addEventListener("pointerleave", reset);
   });
 
   const switcher = document.getElementById("er-switcher");

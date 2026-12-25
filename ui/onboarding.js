@@ -30,20 +30,33 @@
   }
 
   for (const card of cards) {
-    card.addEventListener("click", () => applySelection(card.dataset.layout));
+    card.addEventListener("click", () => {
+      applySelection(card.dataset.layout);
+      // Apply the chosen layout to the running browser, not only to this page.
+      if (window.FlourishIPC) window.FlourishIPC.send({ op: "layout", layout: selected });
+    });
   }
 
   copyBtn?.addEventListener("click", async () => {
     const cmd = `flourish-launcher --layout ${selected}`;
+    let label = "Copied";
     try {
       await navigator.clipboard.writeText(cmd);
-      copyBtn.textContent = "Copied";
     } catch (_) {
-      copyBtn.textContent = "Unavailable";
+      label = "Unavailable";
     }
-    setTimeout(() => {
+    copyBtn.textContent = label;
+    // Restore the label when focus or the pointer leaves, so the confirmation
+    // stays readable for as long as the user is still on the button.
+    const reset = () => {
       copyBtn.textContent = "Copy";
-    }, 1600);
+      copyBtn.removeEventListener("blur", reset);
+      copyBtn.removeEventListener("pointerleave", reset);
+    };
+    if (copyBtn._flResetCopy) copyBtn._flResetCopy();
+    copyBtn._flResetCopy = reset;
+    copyBtn.addEventListener("blur", reset);
+    copyBtn.addEventListener("pointerleave", reset);
   });
 
   applySelection(selected);

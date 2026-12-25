@@ -39,7 +39,7 @@ if [[ "$MODE" == "dry-run" ]]; then
   echo "[dry-run] Would install:"
   echo "  desktop entry:  $DESKTOP_DST (Exec -> $BIN_PATH)"
   echo "  app icon:       $ICON_DST"
-  echo "  native host:    $NM_DST (path -> $BIN_PATH --native-host)"
+  echo "  native host:    $NM_DST (path -> $BIN_PATH, launched by Firefox with extension id)"
   if [[ "$SET_DEFAULT" -eq 1 ]]; then
     echo "  default browser: xdg-settings set default-web-browser org.finnos.Flourish.desktop"
   fi

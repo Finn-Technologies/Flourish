@@ -77,19 +77,49 @@
     highContrastFocus: false,
   };
 
+  // Chrome can change these without going through Settings (onboarding layout
+  // cards, first-run hydration from launch prefs), so the bridge's mirrored
+  // runtime state wins over a stale localStorage copy.
+  const RUNTIME_KEYS = ["layout", "engine", "sidebarSide", "expandOnHover", "splitView", "linkPreview", "previewTrigger", "longPressMs"];
+
+  function runtimeState() {
+    const live = window.FlourishChromeState;
+    return live && typeof live === "object" ? live : null;
+  }
+
+  function overlayRuntime(base, live) {
+    if (!live) return base;
+    const next = { ...base };
+    for (const key of RUNTIME_KEYS) {
+      if (key in live) next[key] = live[key];
+    }
+    return next;
+  }
+
   function load() {
+    const live = runtimeState();
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        return {
+        return overlayRuntime({
           ...DEFAULTS,
           ...parsed,
           toolbarButtons: { ...DEFAULTS.toolbarButtons, ...(parsed.toolbarButtons || {}) },
-        };
+        }, live);
       }
     } catch (_) {}
-    return { ...DEFAULTS, toolbarButtons: { ...DEFAULTS.toolbarButtons } };
+    const seeded = {
+      ...DEFAULTS,
+      ...(live || {}),
+      toolbarButtons: { ...DEFAULTS.toolbarButtons, ...((live && live.toolbarButtons) || {}) },
+    };
+    if (live) {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(seeded));
+      } catch (_) {}
+    }
+    return seeded;
   }
 
   let state = load();
@@ -104,65 +134,10 @@
     toastTimer = setTimeout(() => el.classList.remove("is-show"), 1800);
   }
 
-  function emitLivePref(pref, value) {
-    try {
-      document.dispatchEvent(new CustomEvent("flourish:set-pref", {
-        bubbles: true,
-        detail: { pref, value },
-      }));
-    } catch (_) {}
-  }
-
   function syncLivePrefsToGecko() {
-    const dohMap = { default: 2, increased: 3, off: 5 };
-    const autoplayMap = { "block-audio": 1, "block-all": 5, allow: 0 };
-    const proxyMap = { system: 5, direct: 0, auto: 4, manual: 1 };
-    const entries = [
-      ["sidebar.verticalTabs", state.layout === "sidebar"],
-      ["sidebar.position_start", state.sidebarSide !== "right"],
-      ["sidebar.expandOnHover", !!state.expandOnHover],
-      ["browser.startup.page", state.startup === "restore" ? 3 : state.startup === "blank" ? 0 : 1],
-      ["browser.tabs.splitView.enabled", !!state.splitView],
-      ["browser.ml.linkPreview.enabled", !!state.linkPreview],
-      ["browser.ml.linkPreview.longPress", state.previewTrigger !== "shift"],
-      ["browser.ml.linkPreview.longPressMs", Number(state.longPressMs) || 650],
-      ["browser.ml.linkPreview.shift", state.previewTrigger !== "longpress"],
-      ["browser.tabs.loadInBackground", !state.switchToNewTab],
-      ["browser.tabs.warnOnClose", !!state.warnCloseTabs],
-      ["browser.ctrlTab.sortByRecentlyUsed", !!state.ctrlTabMru],
-      ["privacy.userContext.enabled", !!state.containers],
-      ["browser.tabs.unloadOnLowMemory", !!state.tabUnload],
-      ["browser.urlbar.trimURLs", !!state.trimUrls],
-      ["browser.search.suggest.enabled", !!state.searchSuggestions],
-      ["browser.urlbar.suggest.history", !!state.suggestHistory],
-      ["browser.urlbar.suggest.bookmark", !!state.suggestBookmarks],
-      ["browser.urlbar.suggest.openpage", !!state.suggestOpenTabs],
-      ["general.smoothScroll", !!state.smoothScroll],
-      ["media.videocontrols.picture-in-picture.video-toggle.enabled", !!state.pipEnabled],
-      ["media.autoplay.default", autoplayMap[state.autoplay] ?? 1],
-      ["media.eme.enabled", !!state.drmEnabled],
-      ["layout.spellcheckDefault", state.spellcheck ? 1 : 0],
-      ["layers.acceleration.disabled", !state.hwAccel],
-      ["network.proxy.type", proxyMap[state.proxyMode] ?? 5],
-      ["network.trr.mode", dohMap[state.dohMode] ?? 2],
-      ["browser.contentblocking.category", String(state.etpMode || "strict")],
-      ["privacy.globalprivacycontrol.enabled", !!state.gpc],
-      ["dom.security.https_only_mode", state.httpsOnly === "all"],
-      ["dom.security.https_only_mode_pbm", state.httpsOnly !== "off"],
-      ["privacy.sanitize.sanitizeOnShutdown", !!state.clearCookiesOnExit],
-      ["dom.disable_open_during_load", !!state.blockPopups],
-      ["permissions.default.desktop-notification", state.blockNotifications ? 2 : 0],
-      ["signon.rememberSignons", !!state.savePasswords],
-      ["signon.autofillForms", !!state.autofillLogins],
-      ["signon.generation.enabled", !!state.generatePasswords],
-      ["browser.download.useDownloadDir", !state.askSave],
-      ["browser.translations.enable", !!state.translate],
-      ["accessibility.browsewithcaret", !!state.caretBrowsing],
-      ["layout.css.always_underline_links", !!state.underlineLinks],
-    ];
-    for (const [pref, value] of entries) {
-      emitLivePref(pref, value);
-    }
+    // The privileged chrome bridge applies the complete state to Gecko prefs,
+    // toolbar/theme attributes, zoom and persisted launch prefs in one message.
+    if (window.FlourishIPC) window.FlourishIPC.send({ op: "state", state });
   }
 
   function persist(msg) {
@@ -285,9 +260,33 @@
     });
   });
 
+  function normalizeHomepage(raw) {
+    const value = String(raw || "").trim();
+    if (!value) return "";
+    const candidate = /^[a-z][a-z0-9+.-]*:/i.test(value) ? value : `https://${value}`;
+    try {
+      const url = new URL(candidate);
+      if (url.protocol === "https:" || url.protocol === "http:") return url.spec;
+    } catch (_) {}
+    return null;
+  }
+
   document.querySelectorAll("select[data-key], input.st-input[data-key]").forEach((el) => {
     el.addEventListener("change", () => {
-      state[el.dataset.key] = el.value;
+      const key = el.dataset.key;
+      if (key === "homepage") {
+        const next = normalizeHomepage(el.value);
+        if (next === null) {
+          el.value = state.homepage || "";
+          showToast("Enter a valid http(s) address");
+          return;
+        }
+        state.homepage = next;
+        el.value = next;
+        persist(next ? "Homepage saved" : "Homepage cleared");
+        return;
+      }
+      state[key] = el.value;
       persist("Saved");
     });
   });
@@ -374,6 +373,13 @@
       `user_pref("sidebar.position_start", ${state.sidebarSide !== "right"});`,
       `user_pref("sidebar.expandOnHover", ${!!state.expandOnHover});`,
       `user_pref("browser.startup.page", ${state.startup === "restore" ? 3 : state.startup === "blank" ? 0 : 1});`,
+      ...(state.homepage ? [`user_pref("browser.startup.homepage", "${String(state.homepage).replace(/["\\]/g, "\\$&")}");`] : []),
+      `user_pref("browser.link.open_newwindow", ${state.linksInTabs ? 3 : 2});`,
+      `user_pref("browser.safebrowsing.malware.enabled", ${!!state.safeBrowsing});`,
+      `user_pref("browser.safebrowsing.phishing.enabled", ${!!state.safeBrowsing});`,
+      `user_pref("extensions.formautofill.addresses.enabled", ${!!state.autofillAddresses});`,
+      `user_pref("intl.accept_languages", "${state.language || "en-US"}");`,
+      `user_pref("browser.zoom.siteSpecific", false);`,
       `user_pref("browser.tabs.splitView.enabled", ${!!state.splitView});`,
       `user_pref("browser.ml.linkPreview.enabled", ${!!state.linkPreview});`,
       `user_pref("browser.ml.linkPreview.longPress", ${state.previewTrigger !== "shift"});`,
@@ -457,6 +463,15 @@
     state = { ...DEFAULTS, toolbarButtons: { ...DEFAULTS.toolbarButtons } };
     hydrateControls();
     persist("Reset to defaults");
+  });
+
+  // Route internal about:* links through the privileged chrome bridge; file://
+  // content pages are not allowed to open about:* URIs on their own.
+  document.addEventListener("click", (ev) => {
+    const link = ev.target && ev.target.closest ? ev.target.closest('a[href^="about:"]') : null;
+    if (!link) return;
+    ev.preventDefault();
+    if (window.FlourishIPC) window.FlourishIPC.send({ op: "open", url: link.getAttribute("href") });
   });
 
   // Interactive Split View divider demo
