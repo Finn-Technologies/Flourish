@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" windowtype="flourish-downloads">
+<head>
+  <meta charset="utf-8" />
+  <title>Downloads</title>
+  <link rel="stylesheet" href="chrome://browser/content/flourish/tokens.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/dialog.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/menu.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/window.css" />
+</head>
+<body class="fl-window">
+  <div class="fl-titlebar">
+    <span class="fl-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg></span>
+    <span class="fl-window-title">Downloads</span>
+    <div class="fl-window-controls">
+      <button class="fl-window-button" id="fl-close-window" aria-label="Close window">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="fl-window-body">
+    <header class="fl-page-header" style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <h1 class="fl-page-title">Downloads</h1>
+      <label class="fl-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="fl-downloads-search" type="search" placeholder="Search downloads" aria-label="Search downloads" />
+      </label>
+    </header>
+    <div class="fl-pills" id="fl-download-pills" role="group" aria-label="Filter downloads">
+      <button class="fl-pill" data-filter="all" aria-pressed="true">All</button>
+      <button class="fl-pill" data-filter="active" aria-pressed="false">Active</button>
+      <button class="fl-pill" data-filter="completed" aria-pressed="false">Completed</button>
+      <button class="fl-pill" data-filter="failed" aria-pressed="false">Failed</button>
+    </div>
+    <div id="fl-download-list" class="fl-download-list"></div>
+  </div>
+  <script src="chrome://browser/content/flourish/common.js"></script>
+  <script src="chrome://browser/content/flourish/downloads.js"></script>
+</body>
+</html>

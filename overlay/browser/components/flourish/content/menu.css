@@ -1,3 +1,167 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 The FinnOS contributors */
-/* Quiet Glass menu styles. Tokens only; populated by the 12.9+ restyle tasks. */
+/* Quiet Glass menu component (DESIGN 7.6). Tokens only. */
+
+.fl-menu {
+  position: fixed;
+  z-index: 100000;
+  box-sizing: border-box;
+  min-width: 240px;
+  max-width: 320px;
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--fl-space-2);
+  border-radius: var(--fl-radius-lg);
+  background: var(--fl-glass-panel);
+  border: 1px solid var(--fl-hairline-soft);
+  box-shadow: var(--fl-shadow-floating);
+  backdrop-filter: blur(var(--fl-blur-panel));
+  color: var(--fl-ink);
+  font-family: var(--fl-font-family);
+  font-size: var(--fl-type-body-size);
+  line-height: var(--fl-type-body-line);
+  -moz-window-input-handling: none;
+  animation: fl-menu-open var(--fl-motion-surface-open) var(--fl-motion-surface-open-ease);
+}
+
+@keyframes fl-menu-open {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fl-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--fl-space-2);
+  height: var(--fl-menu-row-height);
+  padding: 0 var(--fl-space-2);
+  border-radius: var(--fl-radius-sm);
+  color: var(--fl-ink);
+  cursor: default;
+  white-space: nowrap;
+  outline: none;
+  position: relative;
+}
+
+.fl-menu-item:hover,
+.fl-menu-item.fl-focus {
+  background: var(--fl-nav-selected);
+}
+
+.fl-menu-item.fl-focus::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 2px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: var(--fl-radius-xs);
+  background: var(--fl-accent-ink);
+}
+
+.fl-menu-item.fl-disabled {
+  opacity: 0.45;
+}
+
+.fl-menu-item.fl-destructive {
+  color: var(--fl-danger);
+}
+.fl-menu-item.fl-destructive .fl-menu-icon {
+  color: var(--fl-danger);
+  fill: currentColor;
+}
+
+.fl-menu-icon {
+  display: inline-flex;
+  width: var(--fl-icon);
+  height: var(--fl-icon);
+  align-items: center;
+  justify-content: center;
+  color: var(--fl-mute);
+  flex: none;
+}
+.fl-menu-icon svg {
+  width: var(--fl-icon);
+  height: var(--fl-icon);
+}
+
+.fl-menu-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fl-menu-shortcut {
+  color: var(--fl-mute);
+  font-size: var(--fl-type-detail-size);
+  line-height: var(--fl-type-detail-line);
+  margin-left: var(--fl-space-4);
+}
+
+.fl-menu-check {
+  display: none;
+  width: var(--fl-icon);
+  height: var(--fl-icon);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--fl-accent-ink);
+}
+.fl-menu-item[aria-checked="true"] .fl-menu-check::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg) translateY(-1px);
+}
+.fl-menu-item[aria-checked="true"] .fl-menu-check {
+  display: inline-flex;
+}
+
+.fl-menu-separator {
+  height: 1px;
+  margin: var(--fl-space-2) 0;
+  background: var(--fl-hairline-soft);
+}
+
+.fl-menu-group-label {
+  padding: var(--fl-space-2) var(--fl-space-2) var(--fl-space-1);
+  color: var(--fl-mute);
+  font-size: var(--fl-type-section-heading-size);
+  line-height: var(--fl-type-section-heading-line);
+}
+
+.fl-menu-header {
+  display: flex;
+  align-items: center;
+  gap: var(--fl-space-2);
+  height: 36px;
+  padding: 0 var(--fl-space-2);
+  color: var(--fl-ink);
+  font-size: var(--fl-type-body-size);
+  line-height: var(--fl-type-body-line);
+}
+
+.fl-space-dot {
+  width: var(--fl-space-dot);
+  height: var(--fl-space-dot);
+  border-radius: var(--fl-radius-pill);
+  background: var(--fl-accent);
+  flex: none;
+}
+.fl-space-blue { background: var(--fl-space-blue); }
+.fl-space-teal { background: var(--fl-space-teal); }
+.fl-space-green { background: var(--fl-space-green); }
+.fl-space-amber { background: var(--fl-space-amber); }
+.fl-space-violet { background: var(--fl-space-violet); }
+.fl-space-rose { background: var(--fl-space-rose); }
+.fl-space-none { background: transparent; border: 1px solid var(--fl-hairline); box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-menu { animation: none; }
+}

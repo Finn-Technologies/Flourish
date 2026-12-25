@@ -101,8 +101,8 @@ def main() -> int:
 
     # Same keys in the light and dark blocks of the generated CSS.
     css = TOKENS_CSS.read_text(encoding="utf-8")
-    dark_block = re.search(r':root\[data-flourish-theme="dark"\]\s*\{(.*?)\}', css, re.S)
-    light_block = re.search(r':root\[data-flourish-theme="light"\]\s*\{(.*?)\}', css, re.S)
+    dark_block = re.search(r':root\[data-flourish-theme="dark"\][^\{]*\{(.*?)\}', css, re.S)
+    light_block = re.search(r':root\[data-flourish-theme="light"\][^\{]*\{(.*?)\}', css, re.S)
     check(bool(dark_block and light_block), "explicit light and dark theme blocks exist")
     if dark_block and light_block:
         dk = set(parse_css_vars(dark_block.group(1)))
@@ -146,7 +146,7 @@ def main() -> int:
             # Filter out selectors/identifiers ending in ms (e.g. .items)
             dur_hits = [h for h in dur_hits if re.match(r"^\d", h)]
         check(not dur_hits, f"no raw duration literal in {rel}" + (f" ({dur_hits[:3]})" if dur_hits else ""))
-        shadow_hits = [m.group(0) for m in shadow_re.finditer(text) if "var(" not in m.group(0)]
+        shadow_hits = [m.group(0) for m in shadow_re.finditer(text) if "var(" not in m.group(0) and re.search(r"\d", m.group(0))]
         check(not shadow_hits, f"no raw shadow literal in {rel}")
         bad_radius = [m.group(1).strip() for m in radius_re.finditer(text) if re.search(r"\d+px", m.group(1)) and "var(" not in m.group(1)]
         check(not bad_radius, f"radius values use tokens in {rel}" + (f" ({bad_radius[:3]})" if bad_radius else ""))

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" windowtype="flourish-about">
+<head>
+  <meta charset="utf-8" />
+  <title>About Flourish</title>
+  <link rel="stylesheet" href="chrome://browser/content/flourish/tokens.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/dialog.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/window.css" />
+</head>
+<body class="fl-window">
+  <div class="fl-titlebar">
+    <span class="fl-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h14v3H5zM5 17h14v3H5zM8 7h8v10H8z"/></svg></span>
+    <span class="fl-window-title">About Flourish</span>
+    <div class="fl-window-controls">
+      <button class="fl-window-button" id="fl-close-window" aria-label="Close window">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="fl-window-body">
+    <div class="fl-settings-pane" style="max-width:520px">
+      <div class="fl-card" style="display:flex;gap:16px;align-items:flex-start">
+        <div class="fl-store-icon" style="width:56px;height:56px"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h14v3H5zM5 17h14v3H5zM8 7h8v10H8z"/></svg></div>
+        <div>
+          <div class="fl-page-title" style="font-size:26px;line-height:32px">Flourish Browser</div>
+          <div class="fl-store-author">Experimental build</div>
+          <p class="fl-ext-detail-desc" id="fl-about-version">Uses the Gecko engine.</p>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="fl-button fl-ghost" id="fl-about-licences" type="button">Licences</button>
+            <button class="fl-button fl-primary" id="fl-about-close" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="chrome://browser/content/flourish/common.js"></script>
+  <script src="chrome://browser/content/flourish/about.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" windowtype="flourish-settings">
+<head>
+  <meta charset="utf-8" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="chrome://browser/content/flourish/tokens.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/dialog.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/menu.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/window.css" />
+</head>
+<body class="fl-window">
+  <div class="fl-titlebar">
+    <span class="fl-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h14v3H5zM5 17h14v3H5zM8 7h8v10H8z"/></svg></span>
+    <span class="fl-window-title">Settings</span>
+    <div class="fl-window-controls">
+      <button class="fl-window-button" id="fl-close-window" aria-label="Close window">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="fl-settings">
+    <nav class="fl-settings-sidebar" aria-label="Settings categories">
+      <div class="fl-sidebar-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h14v3H5zM5 17h14v3H5zM8 7h8v10H8z"/></svg>
+        <span>Settings</span>
+      </div>
+      <label class="fl-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="fl-settings-search" type="search" placeholder="Search settings" aria-label="Search settings" />
+      </label>
+      <div id="fl-nav"></div>
+      <div class="fl-sidebar-footer">
+        <button class="fl-nav-row" id="fl-about-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg><span>About Flourish</span></button>
+      </div>
+    </nav>
+    <main class="fl-settings-content" id="fl-settings-content" tabindex="-1">
+      <div class="fl-settings-pane" id="fl-pane"></div>
+    </main>
+  </div>
+  <script src="chrome://browser/content/flourish/common.js"></script>
+  <script src="chrome://browser/content/flourish/settings.js"></script>
+</body>
+</html>

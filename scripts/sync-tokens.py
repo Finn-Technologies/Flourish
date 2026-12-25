@@ -135,12 +135,12 @@ def render_main(tokens: dict, include_fonts: bool) -> str:
     parts.append(block(":root", light + static))
     parts.append(
         "@media (prefers-color-scheme: dark) {\n"
-        "  :root:not([data-flourish-theme=\"light\"]) {\n"
+        "  :root:not([data-flourish-theme=\"light\"]):not([data-fl-theme=\"light\"]) {\n"
         + "\n".join(f"    --fl-{n[5:]}: {v};" for n, v, _ in dark)
         + "\n  }\n}"
     )
-    parts.append(block(':root[data-flourish-theme="dark"]', dark, indent="  "))
-    parts.append(block(':root[data-flourish-theme="light"]', light, indent="  "))
+    parts.append(block(':root[data-flourish-theme="dark"],\n:root[data-fl-theme="dark"]', dark, indent="  "))
+    parts.append(block(':root[data-flourish-theme="light"],\n:root[data-fl-theme="light"]', light, indent="  "))
     parts.append(
         "@media (prefers-reduced-transparency: reduce) {\n" + reduced_transparency(tokens) + "\n}"
     )

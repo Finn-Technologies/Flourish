@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" windowtype="flourish-store">
+<head>
+  <meta charset="utf-8" />
+  <title>Extension Store</title>
+  <link rel="stylesheet" href="chrome://browser/content/flourish/tokens.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/dialog.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/menu.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/window.css" />
+</head>
+<body class="fl-window">
+  <div class="fl-titlebar">
+    <span class="fl-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h16l-1 10H5L4 9Zm4 0V7a4 4 0 0 1 8 0v2"/></svg></span>
+    <span class="fl-window-title">Extension Store</span>
+    <div class="fl-window-controls">
+      <button class="fl-window-button" id="fl-close-window" aria-label="Close window">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="fl-window-body">
+    <header class="fl-page-header" style="display:flex;align-items:center;gap:12px">
+      <h1 class="fl-page-title" style="flex:1">Extensions</h1>
+      <label class="fl-search" style="flex:1;max-width:480px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="fl-store-search" type="search" placeholder="Search extensions" aria-label="Search extensions" />
+      </label>
+      <button class="fl-button fl-secondary" id="fl-store-installed" type="button">Installed</button>
+    </header>
+    <div class="fl-pills" id="fl-store-pills" role="group" aria-label="Categories">
+      <button class="fl-pill" data-cat="" aria-pressed="true">All</button>
+      <button class="fl-pill" data-cat="privacy-security" aria-pressed="false">Privacy</button>
+      <button class="fl-pill" data-cat="appearance" aria-pressed="false">Appearance</button>
+      <button class="fl-pill" data-cat="tabs" aria-pressed="false">Tabs</button>
+      <button class="fl-pill" data-cat="search" aria-pressed="false">Search</button>
+      <button class="fl-pill" data-cat="download-management" aria-pressed="false">Downloads</button>
+      <button class="fl-pill" data-cat="developer-tools" aria-pressed="false">Developer tools</button>
+      <button class="fl-pill" data-cat="other" aria-pressed="false">Other</button>
+    </div>
+    <div id="fl-store-error"></div>
+    <div id="fl-store-body"></div>
+  </div>
+  <script src="chrome://browser/content/flourish/common.js"></script>
+  <script src="chrome://browser/content/flourish/store.js"></script>
+</body>
+</html>

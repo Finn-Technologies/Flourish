@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" windowtype="flourish-extensions">
+<head>
+  <meta charset="utf-8" />
+  <title>Extensions</title>
+  <link rel="stylesheet" href="chrome://browser/content/flourish/tokens.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/dialog.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/menu.css" />
+  <link rel="stylesheet" href="chrome://browser/content/flourish/window.css" />
+</head>
+<body class="fl-window">
+  <div class="fl-titlebar">
+    <span class="fl-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4h3a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v3h1a2 2 0 0 1 0 4h-1v3a2 2 0 0 1-2 2h-3v-1a2 2 0 0 0-4 0v1H6a2 2 0 0 1-2-2v-3h1a2 2 0 0 0 0-4H4V9a2 2 0 0 1 2-2h3V6a2 2 0 0 0 0-2Z"/></svg></span>
+    <span class="fl-window-title">Extensions</span>
+    <div class="fl-window-controls">
+      <button class="fl-window-button" id="fl-close-window" aria-label="Close window">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="fl-window-body" style="display:flex;flex-direction:column">
+    <header class="fl-page-header" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+      <div>
+        <h1 class="fl-page-title">Extensions</h1>
+        <p class="fl-page-sub">Additions you have installed.</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <label class="fl-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>
+          <input id="fl-ext-search" type="search" placeholder="Search extensions" aria-label="Search extensions" />
+        </label>
+        <button class="fl-button fl-secondary" id="fl-ext-install-file" type="button">Install from file...</button>
+      </div>
+    </header>
+    <div id="fl-ext-error"></div>
+    <div class="fl-extensions-layout">
+      <div class="fl-extensions-list" id="fl-ext-list" role="list"></div>
+      <div class="fl-ext-detail" id="fl-ext-detail"></div>
+    </div>
+  </div>
+  <script src="chrome://browser/content/flourish/common.js"></script>
+  <script src="chrome://browser/content/flourish/extensions.js"></script>
+</body>
+</html>

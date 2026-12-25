@@ -2,31 +2,57 @@
 // Copyright (c) 2026 The FinnOS contributors
 
 // Quiet Glass window startup: loads FlourishState once per window, mirrors state
-// to root data attributes, and re-applies on state changes.
+// to root data attributes, applies layout and hidden chrome, and re-applies on
+// state changes.
 
 import { FlourishState } from "chrome://browser/content/flourish/FlourishState.sys.mjs";
+import { FlourishLayout, listen as listenLayout } from "chrome://browser/content/flourish/FlourishLayout.sys.mjs";
+import { FlourishChrome } from "chrome://browser/content/flourish/FlourishChrome.sys.mjs";
+import { FlourishNewTab } from "chrome://browser/content/flourish/FlourishNewTab.sys.mjs";
 
-function resolveTransparency(value) {
-  if (value === "on" || value === "off") {
-    return value;
-  }
-  try {
-    if (window.matchMedia("(prefers-reduced-transparency: reduce)").matches) {
-      return "off";
+export const HIDDEN_CHROME = [
+  { selector: "#fxa-toolbar-menu-button", reason: "Account and Sync button", classification: "Hide" },
+  { selector: "#appMenu-popup", reason: "stock Firefox application menu", classification: "Hide" },
+  { selector: "#unified-extensions-button", reason: "stock extensions button", classification: "Hide" },
+  { selector: "#sidebar-button", reason: "stock sidebar launcher", classification: "Hide" },
+  { selector: "#sidebar-panel-header", reason: "stock sidebar panel switcher", classification: "Hide" },
+  { selector: "#smartwindow-ask-button", reason: "AI smart-window button", classification: "Hide" },
+  { selector: "#ai-window-box", reason: "AI window pane", classification: "Hide" },
+  { selector: "#ai-window-splitter", reason: "AI window splitter", classification: "Hide" },
+  { selector: "#userContext-icons", reason: "stock container indicator", classification: "Hide" },
+];
+
+export function applyHiddenChrome(root) {
+  const hidden = [];
+  for (const row of HIDDEN_CHROME) {
+    for (const node of root.querySelectorAll(row.selector)) {
+      node.setAttribute("data-fl-hidden", row.classification.toLowerCase());
+      node.hidden = true;
+      hidden.push(row.selector);
     }
-  } catch (_) {}
-  return "on";
+  }
+  return hidden;
 }
 
 export function applyStateToWindow(win, state) {
   const root = win.document.documentElement;
-  root.setAttribute("data-flourish-layout", state.layout);
+  FlourishLayout.apply(win, state.layout);
   if (state.theme === "light" || state.theme === "dark") {
     root.setAttribute("data-fl-theme", state.theme);
   } else {
     root.removeAttribute("data-fl-theme");
   }
-  root.setAttribute("data-fl-transparency", resolveTransparency(state.reduceTransparency));
+  let transparency = state.reduceTransparency;
+  if (transparency === "auto") {
+    transparency = "on";
+    try {
+      if (win.matchMedia("(prefers-reduced-transparency: reduce)").matches) {
+        transparency = "off";
+      }
+    } catch (_) {}
+  }
+  root.setAttribute("data-fl-transparency", transparency);
+  applyHiddenChrome(root);
   root.setAttribute("data-fl-ready", "true");
 }
 
@@ -49,11 +75,19 @@ export const FlourishWindowStartup = {
       state = FlourishState.get();
     }
     applyStateToWindow(window, state);
+    FlourishNewTab.applyNewTab(state);
+    FlourishChrome.initWindowChrome(window);
     const unsubscribe = FlourishState.subscribe("change", event => {
       applyStateToWindow(window, event.state);
+      FlourishNewTab.applyNewTab(event.state);
+    });
+    const unlisten = listenLayout(window, layout => {
+      FlourishLayout.apply(window, layout);
+      document.documentElement.setAttribute("data-flourish-layout", layout);
     });
     const cleanup = () => {
       unsubscribe();
+      unlisten();
       window.removeEventListener("unload", cleanup);
     };
     this._cleanup = cleanup;

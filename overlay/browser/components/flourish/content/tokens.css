@@ -261,6 +261,8 @@
   --fl-focus-ring-gap: 2px;
   /* Fixed size token. */
   --fl-font-size-base: 14px;
+  /* Compact layout tab strip height. */
+  --fl-tabstrip-height-compact: 32px;
   /* Radius token. */
   --fl-radius-xs: 4px;
   /* Radius token. */
@@ -316,7 +318,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-flourish-theme="light"]) {
+  :root:not([data-flourish-theme="light"]):not([data-fl-theme="light"]) {
     --fl-ground: #0B0D12;
     --fl-chrome: #11151E;
     --fl-tile: #171B24;
@@ -362,7 +364,8 @@
   }
 }
 
-:root[data-flourish-theme="dark"] {
+:root[data-flourish-theme="dark"],
+:root[data-fl-theme="dark"] {
   /* Window bone, gaps around the page, outermost background. */
   --fl-ground: #0B0D12;
   /* Tab strip, toolbar, sidebar, utility window title bar, solid floating-panel replacement. */
@@ -449,7 +452,8 @@
   --fl-space-rose-tint: #C0426A14;
 }
 
-:root[data-flourish-theme="light"] {
+:root[data-flourish-theme="light"],
+:root[data-fl-theme="light"] {
   /* Window bone, gaps around the page, outermost background. */
   --fl-ground: #FBFBFD;
   /* Tab strip, toolbar, sidebar, utility window title bar, solid floating-panel replacement. */
