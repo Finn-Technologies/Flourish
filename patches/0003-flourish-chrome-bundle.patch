@@ -1,17 +1,28 @@
-# Purpose: load the Quiet Glass chrome bundle (tokens stylesheet and Flourish component) in the browser window.
+# Purpose: load the Quiet Glass chrome bundle (tokens and chrome stylesheets, Flourish component, window startup module) in the browser window.
 # License: MPL-2.0 (carrier files already carry the MPL-2.0 header; this patch modifies Mozilla Firefox 162.0.2 files)
 # Upstream Firefox version tested against: 162.0.2
 
 --- a/browser/base/content/browser.xhtml
 +++ b/browser/base/content/browser.xhtml
-@@ -29,6 +29,7 @@
+@@ -29,6 +29,10 @@
        override rules using selectors with the same specificity. This applies to
        both "content" and "skin" packages, which bug 1385444 will unify later. -->
    <link rel="stylesheet" href="chrome://global/skin/global.css" />
 +  <link rel="stylesheet" href="chrome://browser/content/flourish/tokens.css" />
++  <link rel="stylesheet" href="chrome://browser/content/flourish/chrome.css" />
++  <link rel="stylesheet" href="chrome://browser/content/flourish/menu.css" />
++  <link rel="stylesheet" href="chrome://browser/content/flourish/dialog.css" />
  
    <link
      rel="stylesheet"
+@@ -116,6 +120,7 @@
+ 
+   <script src="chrome://browser/content/global-scripts.js"></script>
+   <script src="chrome://browser/content/browser-main.js"></script>
++  <script type="module" src="chrome://browser/content/flourish/FlourishWindowStartup.mjs"></script>
+ </head>
+ <html:body xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
+ # All sets except for popupsets (commands, keys, and stringbundles)
 --- a/browser/components/moz.build
 +++ b/browser/components/moz.build
 @@ -23,6 +23,7 @@
