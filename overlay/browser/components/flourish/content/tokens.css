@@ -1,0 +1,560 @@
+/*
+ * Flourish Quiet Glass Design Tokens (MPL-2.0)
+ * GENERATED FILE: do not edit by hand.
+ * Source: design/tokens.json (DESIGN.md sections 2 to 5)
+ * Regenerate: python3 scripts/sync-tokens.py
+ */
+
+
+
+@font-face {
+  font-family: "Fixel Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("chrome://browser/content/flourish/fonts/FixelDisplay-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fixel Display";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("chrome://browser/content/flourish/fonts/FixelDisplay-Medium.woff2") format("woff2");
+}
+
+
+:root {
+  /* Window bone, gaps around the page, outermost background. */
+  --fl-ground: #FBFBFD;
+  /* Tab strip, toolbar, sidebar, utility window title bar, solid floating-panel replacement. */
+  --fl-chrome: #FBFBFD;
+  /* Raised controls at rest: tab selected, card, field on a tile, menu row, toast, dialog. */
+  --fl-tile: #FFFFFF;
+  /* Address field at rest, search fields, text inputs, segmented-control trough, toggle track off. */
+  --fl-input: #F4F6FA;
+  /* Page field for internal Flourish pages and the main pane behind grouped cards. */
+  --fl-canvas: #F2F4F8;
+  /* Primary text, active icon, selected label. */
+  --fl-ink: #0F141A;
+  /* Secondary text, captions, placeholder, inactive icons. */
+  --fl-mute: #646D7A;
+  /* Supporting body text where mute is too light, metadata on canvas. */
+  --fl-dim: #4B5260;
+  /* Control and container borders, dividers with meaning, focus base. */
+  --fl-hairline: #00000014;
+  /* Group dividers, quiet card outline, list separators. */
+  --fl-hairline-soft: #0000000D;
+  /* Filled accent surface: primary button, toggle on, progress fill, selected check. */
+  --fl-accent: #0066DB;
+  /* Accent text, link, focus ring, selected icon, accent outline. */
+  --fl-accent-ink: #0066DB;
+  /* Text and icons on --fl-accent. */
+  --fl-on-accent: #FFFFFF;
+  /* Hover tint on a selectable control, 10% accent. */
+  --fl-accent-wash-hover: #0066DB1A;
+  /* Selected tint on a control, 16% accent. */
+  --fl-accent-wash-selected: #0066DB29;
+  /* Selected navigation row or neutral selected list item. */
+  --fl-nav-selected: #0F141A12;
+  /* Neutral hover wash, 5.5% of ink or white. */
+  --fl-hover: #0F141A0E;
+  /* Neutral press wash, 9% of ink or white. */
+  --fl-press: #0F141A17;
+  /* Danger text, icon, and 1px validation border only. */
+  --fl-danger: #DC2626;
+  /* Destructive filled button. */
+  --fl-danger-fill: #DC2626;
+  /* Success text and icon. */
+  --fl-success: #15803D;
+  /* Warning text and icon. */
+  --fl-warning: #B45309;
+  /* Icons or text on filled accent and danger surfaces, and the toggle thumb. */
+  --fl-white: #FFFFFF;
+  /* Modal dialog backdrop only. */
+  --fl-scrim: #00000066;
+  /* 65% chrome colour for menus, dropdowns, popovers, command palette. */
+  --fl-glass-panel: #FBFBFDA6;
+  /* 85% raised tile colour for notifications and small floating cards. */
+  --fl-glass-tile: #FFFFFFD9;
+  /* Backdrop blur for panel glass. */
+  --fl-blur-panel: 35px;
+  /* Backdrop blur for notification cards. */
+  --fl-blur-notification: 15px;
+  /* Layer 3 surfaces only; dark also gets a 1px --fl-hairline edge. */
+  --fl-shadow-floating: 0 8px 32px rgba(0, 0, 0, 0.12);
+  /* Modal dialogs only; pair with the scrim and a hairline in dark. */
+  --fl-shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.18);
+  /* Blue Space dot and 8% sidebar tint. */
+  --fl-space-blue: #0066DB;
+  /* Blue Space dot and 8% sidebar tint. */
+  --fl-space-blue-tint: #0066DB14;
+  /* Teal Space dot and 8% sidebar tint. */
+  --fl-space-teal: #0E8C87;
+  /* Teal Space dot and 8% sidebar tint. */
+  --fl-space-teal-tint: #0E8C8714;
+  /* Green Space dot and 8% sidebar tint. */
+  --fl-space-green: #2F8F4E;
+  /* Green Space dot and 8% sidebar tint. */
+  --fl-space-green-tint: #2F8F4E14;
+  /* Amber Space dot and 8% sidebar tint. */
+  --fl-space-amber: #B26A00;
+  /* Amber Space dot and 8% sidebar tint. */
+  --fl-space-amber-tint: #B26A0014;
+  /* Violet Space dot and 8% sidebar tint. */
+  --fl-space-violet: #6A4CD1;
+  /* Violet Space dot and 8% sidebar tint. */
+  --fl-space-violet-tint: #6A4CD114;
+  /* Rose Space dot and 8% sidebar tint. */
+  --fl-space-rose: #C0426A;
+  /* Rose Space dot and 8% sidebar tint. */
+  --fl-space-rose-tint: #C0426A14;
+  /* Single UI family: Fixel Display. */
+  --fl-font-family: "Fixel Display", "DejaVu Sans", sans-serif;
+  /* Fixel Display weight 400. */
+  --fl-font-weight-regular: 400;
+  /* Fixel Display weight 500. */
+  --fl-font-weight-medium: 500;
+  /* Tab label: horizontal and vertical tabs. */
+  --fl-type-tab-label-size: 12px;
+  /* Tab label: horizontal and vertical tabs. */
+  --fl-type-tab-label-line: 16px;
+  /* Tab label: horizontal and vertical tabs. */
+  --fl-type-tab-label-weight: 400;
+  /* Address field and command bar input. */
+  --fl-type-address-size: 14px;
+  /* Address field and command bar input. */
+  --fl-type-address-line: 20px;
+  /* Address field and command bar input. */
+  --fl-type-address-weight: 400;
+  /* Menu items, rows, text and search fields, toggle labels, card titles. */
+  --fl-type-body-size: 14px;
+  /* Menu items, rows, text and search fields, toggle labels, card titles. */
+  --fl-type-body-line: 20px;
+  /* Menu items, rows, text and search fields, toggle labels, card titles. */
+  --fl-type-body-weight: 400;
+  /* Buttons and segmented choices. */
+  --fl-type-control-label-size: 14px;
+  /* Buttons and segmented choices. */
+  --fl-type-control-label-line: 20px;
+  /* Buttons and segmented choices. */
+  --fl-type-control-label-weight: 500;
+  /* Window title, dialog title, store detail title, settings card heading. */
+  --fl-type-panel-title-size: 16px;
+  /* Window title, dialog title, store detail title, settings card heading. */
+  --fl-type-panel-title-line: 22px;
+  /* Window title, dialog title, store detail title, settings card heading. */
+  --fl-type-panel-title-weight: 400;
+  /* Onboarding title, top-level page title in settings, downloads, extensions, store. */
+  --fl-type-page-heading-size: 26px;
+  /* Onboarding title, top-level page title in settings, downloads, extensions, store. */
+  --fl-type-page-heading-line: 32px;
+  /* Onboarding title, top-level page title in settings, downloads, extensions, store. */
+  --fl-type-page-heading-weight: 400;
+  /* Group labels such as Today, Installed, Advanced. */
+  --fl-type-section-heading-size: 12px;
+  /* Group labels such as Today, Installed, Advanced. */
+  --fl-type-section-heading-line: 16px;
+  /* Group labels such as Today, Installed, Advanced. */
+  --fl-type-section-heading-weight: 400;
+  /* File size, install date, shortcut hint, helper text, error explanation. */
+  --fl-type-detail-size: 11px;
+  /* File size, install date, shortcut hint, helper text, error explanation. */
+  --fl-type-detail-line: 15px;
+  /* File size, install date, shortcut hint, helper text, error explanation. */
+  --fl-type-detail-weight: 400;
+  /* Badges and counts only. */
+  --fl-type-micro-size: 10px;
+  /* Badges and counts only. */
+  --fl-type-micro-line: 14px;
+  /* Badges and counts only. */
+  --fl-type-micro-weight: 400;
+  /* Ctrl, Shift, and shortcut keycaps. */
+  --fl-type-keycap-size: 11px;
+  /* Ctrl, Shift, and shortcut keycaps. */
+  --fl-type-keycap-line: 14px;
+  /* Ctrl, Shift, and shortcut keycaps. */
+  --fl-type-keycap-weight: 500;
+  /* One empty-state sentence and optional action. */
+  --fl-type-empty-state-size: 14px;
+  /* One empty-state sentence and optional action. */
+  --fl-type-empty-state-line: 20px;
+  /* One empty-state sentence and optional action. */
+  --fl-type-empty-state-weight: 400;
+  /* Reset. */
+  --fl-space-0: 0;
+  /* Spacing scale token. */
+  --fl-space-05: 2px;
+  /* Spacing scale token. */
+  --fl-space-1: 4px;
+  /* Spacing scale token. */
+  --fl-space-2: 8px;
+  /* Spacing scale token. */
+  --fl-space-3: 12px;
+  /* Spacing scale token. */
+  --fl-space-4: 16px;
+  /* Spacing scale token. */
+  --fl-space-5: 20px;
+  /* Spacing scale token. */
+  --fl-space-6: 24px;
+  /* Spacing scale token. */
+  --fl-space-8: 32px;
+  /* Spacing scale token. */
+  --fl-space-10: 40px;
+  /* Spacing scale token. */
+  --fl-space-12: 48px;
+  /* Spacing scale token. */
+  --fl-space-16: 64px;
+  /* Fixed size token. */
+  --fl-toolbar-height: 48px;
+  /* Fixed size token. */
+  --fl-tabstrip-height: 40px;
+  /* Fixed size token. */
+  --fl-tab-height: 32px;
+  /* Fixed size token. */
+  --fl-tab-height-compact: 28px;
+  /* Fixed size token. */
+  --fl-toolbar-height-compact: 44px;
+  /* Fixed size token. */
+  --fl-bookmarks-height: 32px;
+  /* Fixed size token. */
+  --fl-control-height: 32px;
+  /* Fixed size token. */
+  --fl-control-height-compact: 28px;
+  /* Fixed size token. */
+  --fl-icon-button-hit: 32px;
+  /* Fixed size token. */
+  --fl-row-height: 36px;
+  /* Fixed size token. */
+  --fl-menu-row-height: 32px;
+  /* Fixed size token. */
+  --fl-tab-close: 20px;
+  /* Fixed size token. */
+  --fl-tab-close-hit: 28px;
+  /* Fixed size token. */
+  --fl-site-icon: 16px;
+  /* Fixed size token. */
+  --fl-icon: 16px;
+  /* Fixed size token. */
+  --fl-icon-stroke: 1.5px;
+  /* Fixed size token. */
+  --fl-space-dot: 6px;
+  /* Fixed size token. */
+  --fl-toggle-track: 36px;
+  /* Fixed size token. */
+  --fl-toggle-track-height: 20px;
+  /* Fixed size token. */
+  --fl-toggle-thumb: 16px;
+  /* Fixed size token. */
+  --fl-progress-track: 4px;
+  /* Fixed size token. */
+  --fl-sidebar-width: 220px;
+  /* Fixed size token. */
+  --fl-sidebar-collapsed: 48px;
+  /* Fixed size token. */
+  --fl-settings-content-max: 680px;
+  /* Fixed size token. */
+  --fl-focus-ring-width: 2px;
+  /* Fixed size token. */
+  --fl-focus-ring-gap: 2px;
+  /* Fixed size token. */
+  --fl-font-size-base: 14px;
+  /* Radius token. */
+  --fl-radius-xs: 4px;
+  /* Radius token. */
+  --fl-radius-sm: 6px;
+  /* Radius token. */
+  --fl-radius-md: 8px;
+  /* Radius token. */
+  --fl-radius-lg: 12px;
+  /* Radius token. */
+  --fl-radius-notification: 18px;
+  /* Radius token. */
+  --fl-radius-pill: 999px;
+  /* Background and border on pointer enter. */
+  --fl-motion-hover-in: 110ms;
+  /* Background and border on pointer enter. */
+  --fl-motion-hover-in-ease: ease-out;
+  /* Background and border on pointer leave. */
+  --fl-motion-hover-out: 200ms;
+  /* Background and border on pointer leave. */
+  --fl-motion-hover-out-ease: ease-out;
+  /* Press wash in. */
+  --fl-motion-press-in: 80ms;
+  /* Press wash in. */
+  --fl-motion-press-in-ease: ease-out;
+  /* Press wash out. */
+  --fl-motion-press-out: 180ms;
+  /* Press wash out. */
+  --fl-motion-press-out-ease: ease-out;
+  /* Menus, dropdowns, popovers, dialogs, command palette, onboarding step change. */
+  --fl-motion-surface-open: 240ms;
+  /* Menus, dropdowns, popovers, dialogs, command palette, onboarding step change. */
+  --fl-motion-surface-open-ease: ease-out;
+  /* Closing the same surfaces. */
+  --fl-motion-surface-close: 160ms;
+  /* Closing the same surfaces. */
+  --fl-motion-surface-close-ease: ease-in-out;
+  /* Modal scrim fade in. */
+  --fl-motion-scrim-in: 200ms;
+  /* Modal scrim fade in. */
+  --fl-motion-scrim-in-ease: ease-out;
+  /* Modal scrim fade out. */
+  --fl-motion-scrim-out: 140ms;
+  /* Modal scrim fade out. */
+  --fl-motion-scrim-out-ease: ease-in-out;
+  /* Theme token swap only. Disabled under reduced motion. */
+  --fl-motion-theme: 360ms;
+  /* Theme token swap only. Disabled under reduced motion. */
+  --fl-motion-theme-ease: ease-in-out;
+  /* Determinate progress bar fill. */
+  --fl-motion-fill: 200ms;
+  /* Determinate progress bar fill. */
+  --fl-motion-fill-ease: ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-flourish-theme="light"]) {
+    --fl-ground: #0B0D12;
+    --fl-chrome: #11151E;
+    --fl-tile: #171B24;
+    --fl-input: #1C212D;
+    --fl-canvas: #0E1117;
+    --fl-ink: #F5F7FA;
+    --fl-mute: #949DAE;
+    --fl-dim: #B4BCCB;
+    --fl-hairline: #FFFFFF22;
+    --fl-hairline-soft: #FFFFFF12;
+    --fl-accent: #0066DB;
+    --fl-accent-ink: #5CAEFF;
+    --fl-on-accent: #FFFFFF;
+    --fl-accent-wash-hover: #0066DB1A;
+    --fl-accent-wash-selected: #0066DB29;
+    --fl-nav-selected: #FFFFFF24;
+    --fl-hover: #FFFFFF0E;
+    --fl-press: #FFFFFF17;
+    --fl-danger: #E03E42;
+    --fl-danger-fill: #DC2626;
+    --fl-success: #22C55E;
+    --fl-warning: #F59E0B;
+    --fl-white: #FFFFFF;
+    --fl-scrim: #00000099;
+    --fl-glass-panel: #11151EA6;
+    --fl-glass-tile: #171B24D9;
+    --fl-blur-panel: 35px;
+    --fl-blur-notification: 15px;
+    --fl-shadow-floating: 0 12px 40px rgba(0, 0, 0, 0.45);
+    --fl-shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.45);
+    --fl-space-blue: #0066DB;
+    --fl-space-blue-tint: #0066DB14;
+    --fl-space-teal: #0E8C87;
+    --fl-space-teal-tint: #0E8C8714;
+    --fl-space-green: #2F8F4E;
+    --fl-space-green-tint: #2F8F4E14;
+    --fl-space-amber: #B26A00;
+    --fl-space-amber-tint: #B26A0014;
+    --fl-space-violet: #6A4CD1;
+    --fl-space-violet-tint: #6A4CD114;
+    --fl-space-rose: #C0426A;
+    --fl-space-rose-tint: #C0426A14;
+  }
+}
+
+:root[data-flourish-theme="dark"] {
+  /* Window bone, gaps around the page, outermost background. */
+  --fl-ground: #0B0D12;
+  /* Tab strip, toolbar, sidebar, utility window title bar, solid floating-panel replacement. */
+  --fl-chrome: #11151E;
+  /* Raised controls at rest: tab selected, card, field on a tile, menu row, toast, dialog. */
+  --fl-tile: #171B24;
+  /* Address field at rest, search fields, text inputs, segmented-control trough, toggle track off. */
+  --fl-input: #1C212D;
+  /* Page field for internal Flourish pages and the main pane behind grouped cards. */
+  --fl-canvas: #0E1117;
+  /* Primary text, active icon, selected label. */
+  --fl-ink: #F5F7FA;
+  /* Secondary text, captions, placeholder, inactive icons. */
+  --fl-mute: #949DAE;
+  /* Supporting body text where mute is too light, metadata on canvas. */
+  --fl-dim: #B4BCCB;
+  /* Control and container borders, dividers with meaning, focus base. */
+  --fl-hairline: #FFFFFF22;
+  /* Group dividers, quiet card outline, list separators. */
+  --fl-hairline-soft: #FFFFFF12;
+  /* Filled accent surface: primary button, toggle on, progress fill, selected check. */
+  --fl-accent: #0066DB;
+  /* Accent text, link, focus ring, selected icon, accent outline. */
+  --fl-accent-ink: #5CAEFF;
+  /* Text and icons on --fl-accent. */
+  --fl-on-accent: #FFFFFF;
+  /* Hover tint on a selectable control, 10% accent. */
+  --fl-accent-wash-hover: #0066DB1A;
+  /* Selected tint on a control, 16% accent. */
+  --fl-accent-wash-selected: #0066DB29;
+  /* Selected navigation row or neutral selected list item. */
+  --fl-nav-selected: #FFFFFF24;
+  /* Neutral hover wash, 5.5% of ink or white. */
+  --fl-hover: #FFFFFF0E;
+  /* Neutral press wash, 9% of ink or white. */
+  --fl-press: #FFFFFF17;
+  /* Danger text, icon, and 1px validation border only. */
+  --fl-danger: #E03E42;
+  /* Destructive filled button. */
+  --fl-danger-fill: #DC2626;
+  /* Success text and icon. */
+  --fl-success: #22C55E;
+  /* Warning text and icon. */
+  --fl-warning: #F59E0B;
+  /* Icons or text on filled accent and danger surfaces, and the toggle thumb. */
+  --fl-white: #FFFFFF;
+  /* Modal dialog backdrop only. */
+  --fl-scrim: #00000099;
+  /* 65% chrome colour for menus, dropdowns, popovers, command palette. */
+  --fl-glass-panel: #11151EA6;
+  /* 85% raised tile colour for notifications and small floating cards. */
+  --fl-glass-tile: #171B24D9;
+  /* Backdrop blur for panel glass. */
+  --fl-blur-panel: 35px;
+  /* Backdrop blur for notification cards. */
+  --fl-blur-notification: 15px;
+  /* Layer 3 surfaces only; dark also gets a 1px --fl-hairline edge. */
+  --fl-shadow-floating: 0 12px 40px rgba(0, 0, 0, 0.45);
+  /* Modal dialogs only; pair with the scrim and a hairline in dark. */
+  --fl-shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.45);
+  /* Blue Space dot and 8% sidebar tint. */
+  --fl-space-blue: #0066DB;
+  /* Blue Space dot and 8% sidebar tint. */
+  --fl-space-blue-tint: #0066DB14;
+  /* Teal Space dot and 8% sidebar tint. */
+  --fl-space-teal: #0E8C87;
+  /* Teal Space dot and 8% sidebar tint. */
+  --fl-space-teal-tint: #0E8C8714;
+  /* Green Space dot and 8% sidebar tint. */
+  --fl-space-green: #2F8F4E;
+  /* Green Space dot and 8% sidebar tint. */
+  --fl-space-green-tint: #2F8F4E14;
+  /* Amber Space dot and 8% sidebar tint. */
+  --fl-space-amber: #B26A00;
+  /* Amber Space dot and 8% sidebar tint. */
+  --fl-space-amber-tint: #B26A0014;
+  /* Violet Space dot and 8% sidebar tint. */
+  --fl-space-violet: #6A4CD1;
+  /* Violet Space dot and 8% sidebar tint. */
+  --fl-space-violet-tint: #6A4CD114;
+  /* Rose Space dot and 8% sidebar tint. */
+  --fl-space-rose: #C0426A;
+  /* Rose Space dot and 8% sidebar tint. */
+  --fl-space-rose-tint: #C0426A14;
+}
+
+:root[data-flourish-theme="light"] {
+  /* Window bone, gaps around the page, outermost background. */
+  --fl-ground: #FBFBFD;
+  /* Tab strip, toolbar, sidebar, utility window title bar, solid floating-panel replacement. */
+  --fl-chrome: #FBFBFD;
+  /* Raised controls at rest: tab selected, card, field on a tile, menu row, toast, dialog. */
+  --fl-tile: #FFFFFF;
+  /* Address field at rest, search fields, text inputs, segmented-control trough, toggle track off. */
+  --fl-input: #F4F6FA;
+  /* Page field for internal Flourish pages and the main pane behind grouped cards. */
+  --fl-canvas: #F2F4F8;
+  /* Primary text, active icon, selected label. */
+  --fl-ink: #0F141A;
+  /* Secondary text, captions, placeholder, inactive icons. */
+  --fl-mute: #646D7A;
+  /* Supporting body text where mute is too light, metadata on canvas. */
+  --fl-dim: #4B5260;
+  /* Control and container borders, dividers with meaning, focus base. */
+  --fl-hairline: #00000014;
+  /* Group dividers, quiet card outline, list separators. */
+  --fl-hairline-soft: #0000000D;
+  /* Filled accent surface: primary button, toggle on, progress fill, selected check. */
+  --fl-accent: #0066DB;
+  /* Accent text, link, focus ring, selected icon, accent outline. */
+  --fl-accent-ink: #0066DB;
+  /* Text and icons on --fl-accent. */
+  --fl-on-accent: #FFFFFF;
+  /* Hover tint on a selectable control, 10% accent. */
+  --fl-accent-wash-hover: #0066DB1A;
+  /* Selected tint on a control, 16% accent. */
+  --fl-accent-wash-selected: #0066DB29;
+  /* Selected navigation row or neutral selected list item. */
+  --fl-nav-selected: #0F141A12;
+  /* Neutral hover wash, 5.5% of ink or white. */
+  --fl-hover: #0F141A0E;
+  /* Neutral press wash, 9% of ink or white. */
+  --fl-press: #0F141A17;
+  /* Danger text, icon, and 1px validation border only. */
+  --fl-danger: #DC2626;
+  /* Destructive filled button. */
+  --fl-danger-fill: #DC2626;
+  /* Success text and icon. */
+  --fl-success: #15803D;
+  /* Warning text and icon. */
+  --fl-warning: #B45309;
+  /* Icons or text on filled accent and danger surfaces, and the toggle thumb. */
+  --fl-white: #FFFFFF;
+  /* Modal dialog backdrop only. */
+  --fl-scrim: #00000066;
+  /* 65% chrome colour for menus, dropdowns, popovers, command palette. */
+  --fl-glass-panel: #FBFBFDA6;
+  /* 85% raised tile colour for notifications and small floating cards. */
+  --fl-glass-tile: #FFFFFFD9;
+  /* Backdrop blur for panel glass. */
+  --fl-blur-panel: 35px;
+  /* Backdrop blur for notification cards. */
+  --fl-blur-notification: 15px;
+  /* Layer 3 surfaces only; dark also gets a 1px --fl-hairline edge. */
+  --fl-shadow-floating: 0 8px 32px rgba(0, 0, 0, 0.12);
+  /* Modal dialogs only; pair with the scrim and a hairline in dark. */
+  --fl-shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.18);
+  /* Blue Space dot and 8% sidebar tint. */
+  --fl-space-blue: #0066DB;
+  /* Blue Space dot and 8% sidebar tint. */
+  --fl-space-blue-tint: #0066DB14;
+  /* Teal Space dot and 8% sidebar tint. */
+  --fl-space-teal: #0E8C87;
+  /* Teal Space dot and 8% sidebar tint. */
+  --fl-space-teal-tint: #0E8C8714;
+  /* Green Space dot and 8% sidebar tint. */
+  --fl-space-green: #2F8F4E;
+  /* Green Space dot and 8% sidebar tint. */
+  --fl-space-green-tint: #2F8F4E14;
+  /* Amber Space dot and 8% sidebar tint. */
+  --fl-space-amber: #B26A00;
+  /* Amber Space dot and 8% sidebar tint. */
+  --fl-space-amber-tint: #B26A0014;
+  /* Violet Space dot and 8% sidebar tint. */
+  --fl-space-violet: #6A4CD1;
+  /* Violet Space dot and 8% sidebar tint. */
+  --fl-space-violet-tint: #6A4CD114;
+  /* Rose Space dot and 8% sidebar tint. */
+  --fl-space-rose: #C0426A;
+  /* Rose Space dot and 8% sidebar tint. */
+  --fl-space-rose-tint: #C0426A14;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+:root {
+  /* Every glass surface becomes a solid tile when transparency is reduced. */
+  --fl-glass-panel: var(--fl-tile);
+  --fl-glass-tile: var(--fl-tile);
+  --fl-blur-panel: 0px;
+  --fl-blur-notification: 0px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+:root {
+  --fl-motion-hover-in: 0ms;
+  --fl-motion-hover-out: 0ms;
+  --fl-motion-press-in: 0ms;
+  --fl-motion-press-out: 0ms;
+  --fl-motion-surface-open: 0ms;
+  --fl-motion-surface-close: 0ms;
+  --fl-motion-scrim-in: 0ms;
+  --fl-motion-scrim-out: 0ms;
+  --fl-motion-theme: 0ms;
+  --fl-motion-fill: 0ms;
+}
+}

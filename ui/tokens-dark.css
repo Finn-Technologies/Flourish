@@ -1,0 +1,93 @@
+/*
+ * Flourish Quiet Glass Design Tokens (MPL-2.0)
+ * GENERATED FILE: do not edit by hand.
+ * Source: design/tokens.json (DESIGN.md sections 2 to 5)
+ * Regenerate: python3 scripts/sync-tokens.py
+ */
+
+:root[data-flourish-theme="dark"] {
+  /* Window bone, gaps around the page, outermost background. */
+  --fl-ground: #0B0D12;
+  /* Tab strip, toolbar, sidebar, utility window title bar, solid floating-panel replacement. */
+  --fl-chrome: #11151E;
+  /* Raised controls at rest: tab selected, card, field on a tile, menu row, toast, dialog. */
+  --fl-tile: #171B24;
+  /* Address field at rest, search fields, text inputs, segmented-control trough, toggle track off. */
+  --fl-input: #1C212D;
+  /* Page field for internal Flourish pages and the main pane behind grouped cards. */
+  --fl-canvas: #0E1117;
+  /* Primary text, active icon, selected label. */
+  --fl-ink: #F5F7FA;
+  /* Secondary text, captions, placeholder, inactive icons. */
+  --fl-mute: #949DAE;
+  /* Supporting body text where mute is too light, metadata on canvas. */
+  --fl-dim: #B4BCCB;
+  /* Control and container borders, dividers with meaning, focus base. */
+  --fl-hairline: #FFFFFF22;
+  /* Group dividers, quiet card outline, list separators. */
+  --fl-hairline-soft: #FFFFFF12;
+  /* Filled accent surface: primary button, toggle on, progress fill, selected check. */
+  --fl-accent: #0066DB;
+  /* Accent text, link, focus ring, selected icon, accent outline. */
+  --fl-accent-ink: #5CAEFF;
+  /* Text and icons on --fl-accent. */
+  --fl-on-accent: #FFFFFF;
+  /* Hover tint on a selectable control, 10% accent. */
+  --fl-accent-wash-hover: #0066DB1A;
+  /* Selected tint on a control, 16% accent. */
+  --fl-accent-wash-selected: #0066DB29;
+  /* Selected navigation row or neutral selected list item. */
+  --fl-nav-selected: #FFFFFF24;
+  /* Neutral hover wash, 5.5% of ink or white. */
+  --fl-hover: #FFFFFF0E;
+  /* Neutral press wash, 9% of ink or white. */
+  --fl-press: #FFFFFF17;
+  /* Danger text, icon, and 1px validation border only. */
+  --fl-danger: #E03E42;
+  /* Destructive filled button. */
+  --fl-danger-fill: #DC2626;
+  /* Success text and icon. */
+  --fl-success: #22C55E;
+  /* Warning text and icon. */
+  --fl-warning: #F59E0B;
+  /* Icons or text on filled accent and danger surfaces, and the toggle thumb. */
+  --fl-white: #FFFFFF;
+  /* Modal dialog backdrop only. */
+  --fl-scrim: #00000099;
+  /* 65% chrome colour for menus, dropdowns, popovers, command palette. */
+  --fl-glass-panel: #11151EA6;
+  /* 85% raised tile colour for notifications and small floating cards. */
+  --fl-glass-tile: #171B24D9;
+  /* Backdrop blur for panel glass. */
+  --fl-blur-panel: 35px;
+  /* Backdrop blur for notification cards. */
+  --fl-blur-notification: 15px;
+  /* Layer 3 surfaces only; dark also gets a 1px --fl-hairline edge. */
+  --fl-shadow-floating: 0 12px 40px rgba(0, 0, 0, 0.45);
+  /* Modal dialogs only; pair with the scrim and a hairline in dark. */
+  --fl-shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.45);
+  /* Blue Space dot and 8% sidebar tint. */
+  --fl-space-blue: #0066DB;
+  /* Blue Space dot and 8% sidebar tint. */
+  --fl-space-blue-tint: #0066DB14;
+  /* Teal Space dot and 8% sidebar tint. */
+  --fl-space-teal: #0E8C87;
+  /* Teal Space dot and 8% sidebar tint. */
+  --fl-space-teal-tint: #0E8C8714;
+  /* Green Space dot and 8% sidebar tint. */
+  --fl-space-green: #2F8F4E;
+  /* Green Space dot and 8% sidebar tint. */
+  --fl-space-green-tint: #2F8F4E14;
+  /* Amber Space dot and 8% sidebar tint. */
+  --fl-space-amber: #B26A00;
+  /* Amber Space dot and 8% sidebar tint. */
+  --fl-space-amber-tint: #B26A0014;
+  /* Violet Space dot and 8% sidebar tint. */
+  --fl-space-violet: #6A4CD1;
+  /* Violet Space dot and 8% sidebar tint. */
+  --fl-space-violet-tint: #6A4CD114;
+  /* Rose Space dot and 8% sidebar tint. */
+  --fl-space-rose: #C0426A;
+  /* Rose Space dot and 8% sidebar tint. */
+  --fl-space-rose-tint: #C0426A14;
+}

@@ -67,12 +67,15 @@ if command -v python3 >/dev/null 2>&1; then
   else
     fail "python3 syntax: test-bridge.py, test-branding.py, test-profile-sync.py, test-ui.py, test-native-host.py, test-site-search.py, test-platform-portal.py, test-platform-mpris.py, test-platform-drag.py, sync-site-search.py, sync-tokens.py"
   fi
-  if [[ -f "$ROOT/../../finn os/ui/_tokens.fui" ]]; then
-    if python3 -B "$ROOT/scripts/sync-tokens.py" --check >/dev/null; then
-      pass "ui/tokens.css in sync with finn os/ui/_tokens.fui"
-    else
-      fail "ui/tokens.css out of sync with finn os/ui/_tokens.fui"
-    fi
+  if python3 -B "$ROOT/scripts/sync-tokens.py" --check >/dev/null; then
+    pass "tokens.css in sync with design/tokens.json"
+  else
+    fail "tokens.css out of sync with design/tokens.json"
+  fi
+  if python3 -B "$ROOT/scripts/test-tokens.py" >/dev/null 2>&1; then
+    pass "test-tokens.py"
+  else
+    fail "test-tokens.py"
   fi
   if python3 -B "$ROOT/scripts/sync-site-search.py" --check >/dev/null; then
     pass "site-search data in sync with vendored site-search-dumps"
