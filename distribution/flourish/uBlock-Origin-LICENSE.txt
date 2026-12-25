@@ -1,0 +1,3 @@
+uBlock Origin is licensed under GPL-3.0-only.
+Source: https://github.com/gorhill/uBlock
+This is an unmodified signed build from addons.mozilla.org.

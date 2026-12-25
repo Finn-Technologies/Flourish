@@ -227,17 +227,36 @@ export function isApproved(browser) {
   return browser ? approvedBrowsers.has(browser) : false;
 }
 
-export function confirmAdvanced(win, { then = null } = {}) {
+export async function confirmAdvanced(win, { then = null } = {}) {
   if (gateOpen) {
-    return Promise.resolve(false);
+    return false;
   }
   gateOpen = true;
+  let title = "Open advanced preferences?";
+  let body = "Advanced preferences can stop Flourish from working correctly. Change them only if you know what a preference does.";
+  let cancelLabel = "Cancel";
+  let openLabel = "Open advanced preferences";
+  try {
+    const l10n = win.document.l10n;
+    if (l10n) {
+      const vals = await l10n.formatValues([
+        { id: "fl-dialog-advanced-title" },
+        { id: "fl-dialog-advanced-body" },
+        { id: "fl-dialog-cancel" },
+        { id: "fl-dialog-open-advanced" },
+      ]);
+      if (vals[0]) title = vals[0];
+      if (vals[1]) body = vals[1];
+      if (vals[2]) cancelLabel = vals[2];
+      if (vals[3]) openLabel = vals[3];
+    }
+  } catch (_) {}
   return FlourishUi.openDialog(win, {
-    title: "Open advanced preferences?",
-    body: "Advanced preferences can stop Flourish from working correctly. Change them only if you know what a preference does.",
+    title,
+    body,
     buttons: [
-      { id: "cancel", label: "Cancel" },
-      { id: "open", label: "Open advanced preferences", primary: true },
+      { id: "cancel", label: cancelLabel },
+      { id: "open", label: openLabel, primary: true },
     ],
   }).then(result => {
     gateOpen = false;

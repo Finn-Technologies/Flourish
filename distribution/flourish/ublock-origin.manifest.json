@@ -1,0 +1,10 @@
+{
+  "id": "uBlock0@raymondhill.net",
+  "name": "uBlock Origin",
+  "version": "1.78.2",
+  "license": "GPL-3.0-only",
+  "file": "ublock-origin-1.78.2.xpi",
+  "size": 4650809,
+  "sha256": "8e2ab7a53250b3543318fe5bf98c5017333296b5d24d6070add67142818d10fe",
+  "url": "https://addons.mozilla.org/firefox/downloads/file/5456990/ublock_origin-1.78.2.xpi"
+}

@@ -10,6 +10,9 @@ import { FlourishLayout, listen as listenLayout } from "chrome://browser/content
 import { FlourishChrome } from "chrome://browser/content/flourish/FlourishChrome.sys.mjs";
 import { FlourishNewTab } from "chrome://browser/content/flourish/FlourishNewTab.sys.mjs";
 import { FlourishAboutRouting } from "chrome://browser/content/flourish/FlourishAboutRouting.sys.mjs";
+import { FlourishSpaces } from "chrome://browser/content/flourish/FlourishSpaces.sys.mjs";
+import { FlourishTimer } from "chrome://browser/content/flourish/FlourishTimer.sys.mjs";
+import { FlourishSplitView } from "chrome://browser/content/flourish/FlourishSplitView.sys.mjs";
 
 export const HIDDEN_CHROME = [
   { selector: "#fxa-toolbar-menu-button", reason: "Account and Sync button", classification: "Hide" },
@@ -91,6 +94,13 @@ export const FlourishWindowStartup = {
     applyStateToWindow(window, state);
     FlourishNewTab.applyNewTab(state);
     FlourishChrome.initWindowChrome(window);
+    try {
+      FlourishSpaces.ensureIdentities().then(() => FlourishSpaces.hookWindow(window));
+      FlourishTimer.initWindow(window);
+      FlourishSplitView.initWindow(window);
+    } catch (err) {
+      Cu.reportError(`Flourish feature init: ${err}`);
+    }
     const unsubscribe = FlourishState.subscribe("change", event => {
       applyStateToWindow(window, event.state);
       FlourishNewTab.applyNewTab(event.state);

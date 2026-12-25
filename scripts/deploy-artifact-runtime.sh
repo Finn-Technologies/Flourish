@@ -42,6 +42,10 @@ rm -rf "$DEST"
 mv "$TMP" "$DEST"
 mkdir -p "$DEST/distribution"
 cp -f "$ROOT/bridge/policies.json" "$DEST/distribution/policies.json"
+if [[ -d "$ROOT/distribution/flourish" ]]; then
+  mkdir -p "$DEST/distribution/flourish"
+  cp -f "$ROOT/distribution/flourish/"* "$DEST/distribution/flourish/" 2>/dev/null || true
+fi
 printf '%s\n' "$VERSION" > "$DEST_DIR/.version"
 printf '%s\n' "$EXPECTED_SHA" > "$DEST_DIR/.sha256"
 printf '%s\n' "$VERSION" > "$DEST_DIR/.runtime-kind"

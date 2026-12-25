@@ -68,3 +68,8 @@ browser.jar:
   content/browser/flourish/aboutconfig.css (content/aboutconfig.css)
   content/browser/flourish/FlourishRedirectChild.sys.mjs (FlourishRedirectChild.sys.mjs)
   content/browser/flourish/FlourishRedirectParent.sys.mjs (FlourishRedirectParent.sys.mjs)
+  content/browser/flourish/FlourishSpaces.sys.mjs (FlourishSpaces.sys.mjs)
+  content/browser/flourish/FlourishTimer.sys.mjs (FlourishTimer.sys.mjs)
+  content/browser/flourish/FlourishSplitView.sys.mjs (FlourishSplitView.sys.mjs)
+  content/browser/flourish/FlourishDrm.sys.mjs (FlourishDrm.sys.mjs)
+  content/browser/flourish/FlourishSync.sys.mjs (FlourishSync.sys.mjs)

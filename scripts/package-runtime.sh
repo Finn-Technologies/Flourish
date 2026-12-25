@@ -18,6 +18,10 @@ mkdir -p "$TREE"
 
 # Copy the runtime with symlinks dereferenced into a real file tree.
 cp -RL "$SRC/." "$TREE/"
+if [[ -d "$ROOT/distribution/flourish" ]]; then
+  mkdir -p "$TREE/distribution/flourish"
+  cp -f "$ROOT/distribution/flourish/"* "$TREE/distribution/flourish/" 2>/dev/null || true
+fi
 
 if [[ -x "$ROOT/target/release/flourish-launcher" ]]; then
   install -m 0755 "$ROOT/target/release/flourish-launcher" "$TREE/flourish-launcher"

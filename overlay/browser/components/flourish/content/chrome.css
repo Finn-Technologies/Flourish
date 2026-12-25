@@ -715,3 +715,18 @@ sidebar-main .vertical-tabs-container,
 }
 .fl-advanced-warning[hidden] { display: none !important; }
 .fl-advanced-warning .fl-window-button { width: 28px; height: 28px; min-width: 28px; }
+
+tab[data-fl-timer] .tab-label::after {
+  content: attr(data-fl-timer);
+  margin-inline-start: 6px;
+  padding: 1px 6px;
+  border-radius: var(--fl-radius-pill);
+  background: var(--fl-accent-wash-selected);
+  color: var(--fl-accent-ink);
+  font-size: 11px;
+  line-height: 15px;
+}
+#fl-split-button[aria-pressed="true"] {
+  background-color: var(--fl-accent-wash-selected) !important;
+  color: var(--fl-accent-ink) !important;
+}

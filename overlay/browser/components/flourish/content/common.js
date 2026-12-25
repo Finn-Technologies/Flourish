@@ -10,7 +10,7 @@
     titlebar.addEventListener("dblclick", ev => {
       if (ev.target.closest("button")) return;
       try {
-        window.maximize ? window.maximize() : null;
+        if (window.maximize) window.maximize();
       } catch (_) {}
     });
   }

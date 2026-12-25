@@ -17,6 +17,12 @@
   const { FlourishAboutRouting } = ChromeUtils.importESModule(
     "chrome://browser/content/flourish/FlourishAboutRouting.sys.mjs"
   );
+  const { FlourishSync } = ChromeUtils.importESModule(
+    "chrome://browser/content/flourish/FlourishSync.sys.mjs"
+  );
+  const { FlourishDrm } = ChromeUtils.importESModule(
+    "chrome://browser/content/flourish/FlourishDrm.sys.mjs"
+  );
 
   const SVG = {
     general: 'settings',
@@ -468,8 +474,13 @@
               FlourishUi.showToast(window, { message: "Choose a sync folder first." });
               return;
             }
-            await save(d => { d.sync.lastSync = Date.now(); });
-            FlourishUi.showToast(window, { message: "Settings synced." });
+            try {
+              await FlourishSync.syncNow(state().sync.folder, { passphrase: state().sync.passphrase || "" });
+              await save(d => { d.sync.lastSync = Date.now(); });
+              FlourishUi.showToast(window, { message: "Settings synced." });
+            } catch (err) {
+              FlourishUi.showToast(window, { message: "Sync failed: " + (err && err.message ? err.message : "unknown error") });
+            }
             renderPane();
           })
         ),

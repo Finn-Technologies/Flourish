@@ -6,6 +6,8 @@
 
 import { FlourishState } from "chrome://browser/content/flourish/FlourishState.sys.mjs";
 import { FlourishUi } from "chrome://browser/content/flourish/FlourishUi.sys.mjs";
+import { FlourishSpaces } from "chrome://browser/content/flourish/FlourishSpaces.sys.mjs";
+import { FlourishTimer } from "chrome://browser/content/flourish/FlourishTimer.sys.mjs";
 
 const HTML_NS = "http://www.w3.org/1999/xhtml";
 const XUL_NS = "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
@@ -98,15 +100,15 @@ export function buildAppMenuItems(win) {
   const layout = state.layout;
   const open = (kind, params) => () => openWindow(win, kind, params);
   const items = [
-    { type: "item", id: "new-tab", label: "New tab", icon: ICONS.plus, shortcut: shortcuts.newTab || "Ctrl+T", onActivate: () => win.BrowserCommands ? win.BrowserCommands.openTab() : win.gBrowser.addTab("about:blank") },
-    { type: "item", id: "new-window", label: "New window", icon: ICONS.window, shortcut: shortcuts.newWindow || "Ctrl+N", onActivate: () => OpenBrowserWindow() },
-    { type: "item", id: "new-private-window", label: "New private window", icon: ICONS.window, shortcut: shortcuts.newPrivateWindow || "Ctrl+Shift+P", onActivate: () => OpenBrowserWindow({ private: true }) },
+     { type: "item", id: "new-tab", l10nId: "fl-menu-new-tab", label: "New tab", icon: ICONS.plus, shortcut: shortcuts.newTab || "Ctrl+T", onActivate: () => win.BrowserCommands ? win.BrowserCommands.openTab() : win.gBrowser.addTab("about:blank") },
+     { type: "item", id: "new-window", l10nId: "fl-menu-new-window", label: "New window", icon: ICONS.window, shortcut: shortcuts.newWindow || "Ctrl+N", onActivate: () => OpenBrowserWindow() },
+     { type: "item", id: "new-private-window", l10nId: "fl-menu-new-private-window", label: "New private window", icon: ICONS.window, shortcut: shortcuts.newPrivateWindow || "Ctrl+Shift+P", onActivate: () => OpenBrowserWindow({ private: true }) },
     { type: "separator" },
-    { type: "item", id: "bookmarks", label: "Bookmarks", icon: ICONS.bookmarks, onActivate: () => { try { win.PlacesCommandHook?.showPlacesOrganizer("BookmarksToolbar"); } catch (_) {} } },
-    { type: "item", id: "history", label: "History", icon: ICONS.history, onActivate: () => { try { win.gBrowser.addTab("about:history", { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() }); } catch (_) { try { win.gBrowser.addTab("about:history"); } catch (_) {} } } },
-    { type: "item", id: "downloads", label: "Downloads", icon: ICONS.download, shortcut: shortcuts.openDownloads || "Ctrl+J", onActivate: open("downloads") },
-    { type: "item", id: "extensions", label: "Extensions", icon: ICONS.extensions, onActivate: open("extensions") },
-    { type: "item", id: "store", label: "Extension Store", icon: ICONS.store, onActivate: open("store") },
+     { type: "item", id: "bookmarks", l10nId: "fl-menu-bookmarks", label: "Bookmarks", icon: ICONS.bookmarks, onActivate: () => { try { win.PlacesCommandHook?.showPlacesOrganizer("BookmarksToolbar"); } catch (_) {} } },
+     { type: "item", id: "history", l10nId: "fl-menu-history", label: "History", icon: ICONS.history, onActivate: () => { try { win.gBrowser.addTab("about:history", { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() }); } catch (_) { try { win.gBrowser.addTab("about:history"); } catch (_) {} } } },
+     { type: "item", id: "downloads", l10nId: "fl-menu-downloads", label: "Downloads", icon: ICONS.download, shortcut: shortcuts.openDownloads || "Ctrl+J", onActivate: open("downloads") },
+     { type: "item", id: "extensions", l10nId: "fl-menu-extensions", label: "Extensions", icon: ICONS.extensions, onActivate: open("extensions") },
+     { type: "item", id: "store", l10nId: "fl-menu-store", label: "Extension Store", icon: ICONS.store, onActivate: open("store") },
   ];
   if ((layout === "top" || layout === "compact") && Array.isArray(state.folders) && state.folders.length) {
     items.push({ type: "label", label: "Folders" });
@@ -127,8 +129,8 @@ export function buildAppMenuItems(win) {
   }
   items.push(
     { type: "separator" },
-    { type: "item", id: "settings", label: "Settings", icon: ICONS.settings, onActivate: open("settings") },
-    { type: "item", id: "about", label: "About Flourish", icon: ICONS.info, onActivate: () => FlourishUi.openDialog(win, {
+     { type: "item", id: "settings", l10nId: "fl-menu-settings", label: "Settings", icon: ICONS.settings, onActivate: open("settings") },
+     { type: "item", id: "about", l10nId: "fl-menu-about", label: "About Flourish", icon: ICONS.info, onActivate: () => FlourishUi.openDialog(win, {
       title: "Flourish Browser",
       body: "Experimental build. Uses the Gecko engine, version " + Services.appinfo.version + ".",
       buttons: [{ id: "close", label: "Close", primary: true }],
@@ -137,8 +139,21 @@ export function buildAppMenuItems(win) {
   return items;
 }
 
-export function openAppMenu(win, anchor) {
-  return FlourishUi.openMenu(win, anchor, buildAppMenuItems(win), { id: "fl-app-menu" });
+export async function openAppMenu(win, anchor) {
+  const items = buildAppMenuItems(win);
+  try {
+    const l10n = win.document.l10n;
+    if (l10n) {
+      const idItems = items.filter(i => i && i.l10nId);
+      if (idItems.length) {
+        const values = await l10n.formatValues(idItems.map(i => ({ id: i.l10nId })));
+        idItems.forEach((item, idx) => {
+          if (values[idx]) item.label = values[idx];
+        });
+      }
+    }
+  } catch (_) {}
+  return FlourishUi.openMenu(win, anchor, items, { id: "fl-app-menu" });
 }
 
 function createToolbarButton(doc, id, icon, label, onClick) {
@@ -188,36 +203,31 @@ export function injectToolbar(win) {
     container.appendChild(btn);
     return btn;
   };
+  makeButton("fl-split-button", "split", "Split view", () => {});
   makeButton("fl-downloads-button", "download", "Downloads", () => openWindow(win, "downloads"));
   makeButton("fl-extensions-button", "extensions", "Extensions", () => openWindow(win, "extensions"));
   if (FlourishState.get().layout !== "side") {
     makeButton("fl-spaces-button", "spaces", "Spaces", anchor => {
-      const state = FlourishState.get();
-      const spaces = state.spaces.length ? state.spaces : [{ id: "personal", name: "Personal", color: "none" }];
-      const items = [{ type: "header", label: "Spaces", dot: "blue" }];
-      spaces.forEach((s, i) => {
+      const spaces = FlourishSpaces.getSpaces();
+      const current = FlourishSpaces.getCurrentSpace(win);
+      const items = [{ type: "header", label: "Spaces", dot: current.color || "none" }];
+      spaces.forEach(s => {
         items.push({
           type: "item",
           id: `space-${s.id}`,
           label: s.name,
-          checked: (s.id || s.name) === (state.activeSpace || (spaces[0] && (spaces[0].id || spaces[0].name))),
+          checked: s.id === current.id,
           onActivate: () => {
-            try {
-              FlourishState.update(draft => {
-                draft.activeSpace = s.id || s.name;
-                for (const sp of draft.spaces || []) {
-                  sp.active = (sp.id || sp.name) === (s.id || s.name);
-                }
-              });
-              FlourishUi.showToast(win, { message: `Space: ${s.name}` });
-            } catch (_) {}
+            FlourishSpaces.setCurrentSpace(win, s.id);
+            updateSidebarSpaceLabel(win);
+            FlourishUi.showToast(win, { message: `Space: ${s.name}` });
           },
         });
       });
       FlourishUi.openMenu(win, anchor, items, { id: "fl-spaces-menu" });
     });
   }
-  makeButton("fl-menu-button", "menu", "Menu", anchor => openAppMenu(win, anchor));
+  makeButton("fl-menu-button", "menu", "Menu", anchor => { openAppMenu(win, anchor).catch(() => {}); });
 }
 
 export function injectSidebarExtras(win) {
@@ -232,8 +242,7 @@ export function injectSidebarExtras(win) {
   const header = doc.createElementNS(HTML_NS, "div");
   header.id = "fl-sidebar-header";
   header.className = "fl-sidebar-header";
-  const state = FlourishState.get();
-  const space = state.spaces && state.spaces.length ? state.spaces[0] : { name: "Personal", color: "none" };
+  const space = FlourishSpaces.getCurrentSpace(win);
   const spaceBtn = doc.createElementNS(HTML_NS, "button");
   spaceBtn.className = "fl-sidebar-row fl-space-switcher";
   const dot = doc.createElementNS(HTML_NS, "span");
@@ -256,7 +265,87 @@ export function injectSidebarExtras(win) {
   tabsLabel.textContent = "Tabs";
   tabsRow.append(tabsIcon, tabsLabel);
   header.appendChild(tabsRow);
+  let searchWrap = null;
+  tabsRow.addEventListener("click", () => {
+    if (searchWrap) {
+      searchWrap.remove();
+      searchWrap = null;
+      for (const tab of win.gBrowser.tabs) tab.style.removeProperty("display");
+      return;
+    }
+    searchWrap = doc.createElementNS(HTML_NS, "input");
+    searchWrap.className = "fl-input fl-tab-search";
+    searchWrap.placeholder = "Search tabs";
+    searchWrap.style.width = "100%";
+    searchWrap.addEventListener("input", () => {
+      const q = searchWrap.value.trim().toLowerCase();
+      for (const tab of win.gBrowser.tabs) {
+        const text = `${tab.label || ""} ${tab.linkedBrowser?.currentURI?.spec || ""}`.toLowerCase();
+        tab.style.display = !q || text.includes(q) ? "" : "none";
+      }
+    });
+    header.insertBefore(searchWrap, tabsRow.nextSibling);
+    searchWrap.focus();
+  });
   sidebarMain.insertBefore(header, sidebarMain.firstChild);
+}
+
+function updateSidebarSpaceLabel(win) {
+  const header = win.document.getElementById("fl-sidebar-header");
+  if (!header) return;
+  const space = FlourishSpaces.getCurrentSpace(win);
+  const label = header.querySelector(".fl-space-switcher .fl-sidebar-row-label");
+  const dot = header.querySelector(".fl-space-switcher .fl-space-dot");
+  if (label) label.textContent = space.name;
+  if (dot) dot.className = "fl-space-dot fl-space-" + (space.color || "none");
+}
+
+export function installTabContextMenu(win) {
+  if (win.__flourishTabMenuInstalled) return;
+  win.__flourishTabMenuInstalled = true;
+  win.document.addEventListener("contextmenu", ev => {
+    const tabEl = ev.target && ev.target.closest ? ev.target.closest("tab, .tabbrowser-tab") : null;
+    if (!tabEl) return;
+    const tab = [...win.gBrowser.tabs].find(t => t === tabEl || t.contains(tabEl));
+    if (!tab) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const gb = win.gBrowser;
+    const items = [
+      { type: "item", id: "new-right", label: "New tab to the right", onActivate: () => gb.addTab("about:blank", { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() }) },
+      { type: "item", id: "reload", label: "Reload", onActivate: () => { gb.selectedTab = tab; try { gb.reloadTab(tab); } catch (_) { tab.linkedBrowser.reload(); } } },
+      { type: "item", id: "duplicate", label: "Duplicate", onActivate: () => { try { gb.duplicateTab(tab); } catch (_) {} } },
+      { type: "item", id: "pin", label: tab.pinned ? "Unpin tab" : "Pin tab", onActivate: () => { gb.selectedTab = tab; try { gb.pinTab(tab); } catch (_) {} } },
+      { type: "item", id: "timer", label: "Auto-close timer...", icon: ICONS.timer, onActivate: () => FlourishTimer.promptTimer(win, tab) },
+      { type: "item", id: "folder", label: "Add tab to folder...", icon: ICONS.folder, onActivate: async () => {
+        const res = await FlourishUi.openDialog(win, { title: "Add tab to folder", body: "Name a folder for this tab.", input: { placeholder: "Folder name", value: "" }, enterConfirms: true, buttons: [{ id: "cancel", label: "Cancel" }, { id: "add", label: "Add", primary: true }] });
+        if (res.action !== "add" || !res.value || !res.value.trim()) return;
+        const name = res.value.trim().slice(0, 24);
+        const url = tab.linkedBrowser.currentURI.spec;
+        const title = tab.label || url;
+        await FlourishState.update(d => {
+          d.folders = Array.isArray(d.folders) ? d.folders : [];
+          let folder = d.folders.find(f => f.name === name);
+          if (!folder) {
+            if (d.folders.length >= 20) return;
+            folder = { id: "folder-" + Date.now(), name, members: [] };
+            d.folders.push(folder);
+          }
+          if (!folder.members.some(m => m.url === url) && folder.members.length < 12) {
+            folder.members.push({ url, title, memberIndex: folder.members.length });
+          }
+        });
+        try { SessionStore.setCustomTabValue(tab, "flourish-folder", name); } catch (_) {}
+        FlourishUi.showToast(win, { message: `Added to folder ${name}.` });
+      } },
+      { type: "item", id: "move-window", label: "Move to new window", onActivate: () => { gb.selectedTab = tab; try { gb.replaceTabWithWindow(tab); } catch (_) {} } },
+      { type: "separator" },
+      { type: "item", id: "close", label: "Close tab", onActivate: () => gb.removeTab(tab) },
+      { type: "item", id: "close-other", label: "Close other tabs", onActivate: () => { for (const t of [...gb.tabs]) if (t !== tab) gb.removeTab(t); } },
+      { type: "item", id: "close-right", label: "Close tabs to the right", onActivate: () => { let seen = false; for (const t of [...gb.tabs]) { if (t === tab) { seen = true; continue; } if (seen) gb.removeTab(t); } } },
+    ];
+    FlourishUi.openMenu(win, tabEl, items, { id: "fl-tab-menu" });
+  }, true);
 }
 
 export function initWindowChrome(win) {
@@ -269,6 +358,11 @@ export function initWindowChrome(win) {
     injectSidebarExtras(win);
   } catch (err) {
     Cu.reportError(`Flourish sidebar: ${err}`);
+  }
+  try {
+    installTabContextMenu(win);
+  } catch (err) {
+    Cu.reportError(`Flourish tab menu: ${err}`);
   }
 }
 
