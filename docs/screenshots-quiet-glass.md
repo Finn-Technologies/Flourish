@@ -1,6 +1,6 @@
 # Quiet Glass Screenshots
 
-Captured 2026-12-25 on branch feat/flourish-quiet-glass against Firefox 162.0.2 artifact build.
+Captured 2026-12-25 on feat/flourish-quiet-glass (Firefox 162.0.2 artifact build).
 
 - `screenshots/quiet-glass/12.10-newtab-light.png`
 - `screenshots/quiet-glass/12.12-app-menu.png`
@@ -26,3 +26,9 @@ Captured 2026-12-25 on branch feat/flourish-quiet-glass against Firefox 162.0.2 
 - `screenshots/quiet-glass/live-03.png`
 - `screenshots/quiet-glass/live-04-top.png`
 - `screenshots/quiet-glass/live-chrome.png`
+- `screenshots/quiet-glass/zen-01-light.png`
+- `screenshots/quiet-glass/zen-02-settings-appearance.png`
+- `screenshots/quiet-glass/zen-03-dark.png`
+- `screenshots/quiet-glass/zen-04-sidebar.png`
+- `screenshots/quiet-glass/zen-05-settings-search.png`
+- `screenshots/quiet-glass/zen-06-onboarding-layout.png`

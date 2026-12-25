@@ -117,6 +117,85 @@
       root.removeAttribute("data-fl-theme");
       root.removeAttribute("data-flourish-theme");
     }
+    applyLook();
+  }
+
+  function applyLook() {
+    const s = state();
+    const style = document.documentElement.style;
+    const accent = s.accentColor || "#6746E8";
+    const accent2 = s.accentColor2 || "#12B5C9";
+    const hexRgba = a => `rgba(${parseInt(accent.slice(1,3),16)}, ${parseInt(accent.slice(3,5),16)}, ${parseInt(accent.slice(5,7),16)}, ${a})`;
+    style.setProperty("--fl-accent", accent);
+    style.setProperty("--fl-accent-ink", accent);
+    style.setProperty("--fl-accent-2", accent2);
+    style.setProperty("--fl-accent-wash-hover", hexRgba(0.1));
+    style.setProperty("--fl-accent-wash-selected", hexRgba(0.16));
+    style.setProperty("--fl-blur-panel", `${s.glassBlur ?? 35}px`);
+    style.setProperty("--fl-chrome-bg", `color-mix(in srgb, ${accent} ${s.ambientTint ?? 12}%, var(--fl-chrome))`);
+    style.setProperty("--fl-chrome-alpha", String((s.chromeOpacity ?? 85) / 100));
+    style.setProperty("--fl-gradient-accent", s.gradientAccent === false ? "none" : `linear-gradient(120deg, ${accent}, ${accent2})`);
+  }
+
+  function hslToHex(h, sat, light) {
+    const a = sat * Math.min(light, 1 - light);
+    const f = n => {
+      const k = (n + h / 30) % 12;
+      const c = light - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return Math.round(c * 255).toString(16).padStart(2, "0");
+    };
+    return `#${f(0)}${f(8)}${f(4)}`;
+  }
+
+  function buildColorWheel(onPick, color) {
+    const wrap = h("div", { class: "fl-color-wheel-wrap" });
+    const canvas = h("canvas", { class: "fl-color-wheel", width: 132, height: 132, "aria-label": "Accent colour wheel", role: "img" });
+    const ctx = canvas.getContext("2d");
+    const img = ctx.createImageData(132, 132);
+    const R = 66;
+    for (let y = 0; y < 132; y++) {
+      for (let x = 0; x < 132; x++) {
+        const dx = x - R, dy = y - R, dist = Math.hypot(dx, dy);
+        const i = (y * 132 + x) * 4;
+        if (dist > R - 1) { img.data[i + 3] = 0; continue; }
+        let hue = (Math.atan2(dy, dx) * 180) / Math.PI;
+        if (hue < 0) hue += 360;
+        const sat = Math.min(1, dist / (R - 1));
+        const hex = hslToHex(hue, sat, 0.55);
+        img.data[i] = parseInt(hex.slice(1, 3), 16);
+        img.data[i + 1] = parseInt(hex.slice(3, 5), 16);
+        img.data[i + 2] = parseInt(hex.slice(5, 7), 16);
+        img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    canvas.addEventListener("click", ev => {
+      const rect = canvas.getBoundingClientRect();
+      const x = ev.clientX - rect.left - R, y = ev.clientY - rect.top - R;
+      const dist = Math.min(R - 1, Math.hypot(x, y));
+      let hue = (Math.atan2(y, x) * 180) / Math.PI;
+      if (hue < 0) hue += 360;
+      onPick(hslToHex(hue, Math.min(1, dist / (R - 1)), 0.55));
+    });
+    wrap.append(canvas);
+    const swatches = h("div", { class: "fl-color-swatches" });
+    const colorInput = h("input", { type: "color", value: color || "#6746E8", "aria-label": "Accent colour" });
+    colorInput.addEventListener("input", () => onPick(colorInput.value));
+    swatches.append(h("div", { class: "fl-color-field" }, [h("label", { text: "Accent colour" }), colorInput]));
+    swatches.append(h("div", { class: "fl-color-presets" }, [
+      "#6746E8", "#12B5C9", "#E85D9A", "#F97316", "#10B981", "#3B82F6", "#A855F7", "#EAB308"
+    ].map(c => h("button", { class: "fl-color-preset", type: "button", "aria-label": c, style: `background:${c}`, onclick: () => onPick(c) }))));
+    wrap.append(swatches);
+    return wrap;
+  }
+
+  function sliderRow(label, value, min, max, unit, onChange) {
+    const input = h("input", { type: "range", min, max, value, "aria-label": label });
+    const out = h("span", { class: "fl-slider-value", text: `${value}${unit}` });
+    input.addEventListener("input", () => { out.textContent = `${input.value}${unit}`; onChange(Number(input.value)); });
+    return h("div", { class: "fl-slider-row", "data-search": label.toLowerCase() }, [
+      h("div", { class: "fl-row-label", style: "width:160px", text: label }), input, out,
+    ]);
   }
 
   function toggleRow(label, helper, checked, onToggle, disabled = false) {
@@ -253,6 +332,10 @@
         )
       );
     } else if (currentPane === "appearance") {
+      const accent = s.accentColor || "#6746E8";
+      const accent2 = s.accentColor2 || "#12B5C9";
+      const updateAccent = async color => { await save(d => { d.accentColor = color; }); applyLook(); renderPane(); };
+      const updateAccent2 = async color => { await save(d => { d.accentColor2 = color; }); applyLook(); renderPane(); };
       root.append(
         h("div", { class: "fl-section-label", text: "Theme" }),
         card(
@@ -260,14 +343,31 @@
             { value: "system", label: "System" },
             { value: "light", label: "Light" },
             { value: "dark", label: "Dark" },
-          ], s.theme, async v => {
-            await save(d => { d.theme = v; });
-            applyTheme(document.documentElement, v);
-          }),
+          ], s.theme, async v => { await save(d => { d.theme = v; }); applyTheme(document.documentElement, v); }),
           toggleRow("Always show the bookmarks bar", null, Services.prefs.getCharPref("browser.toolbars.bookmarks.visibility", "never") === "always", v => {
             Services.prefs.setCharPref("browser.toolbars.bookmarks.visibility", v ? "always" : "never");
-          }),
-          toggleRow("Reduce transparency", "Use solid surfaces instead of translucent panels.", s.reduceTransparency === "on" || s.reduceTransparency === "auto", v => save(d => { d.reduceTransparency = v ? "on" : "off"; }))
+          })
+        ),
+        h("div", { class: "fl-section-label", text: "Colour" }),
+        card(
+          buildColorWheel(updateAccent, accent),
+          h("div", { class: "fl-row", "data-search": "gradient partner colour" }, [
+            h("div", { class: "fl-row-main" }, [
+              h("div", { class: "fl-row-label", text: "Gradient partner colour" }),
+              h("div", { class: "fl-row-helper", text: "Used with the accent for gradients, selections, and glass edges." }),
+            ]),
+            h("div", { class: "fl-trailing" }, [
+              (() => { const inp = h("input", { type: "color", value: accent2, "aria-label": "Secondary accent colour", style: "width:44px;height:28px;border:1px solid var(--fl-hairline);border-radius:6px;background:var(--fl-input);padding:2px" }); inp.addEventListener("input", () => updateAccent2(inp.value)); return inp; })(),
+            ]),
+          ]),
+          toggleRow("Gradient accent", "Blend the two accent colours on primary buttons, tabs, and selections.", s.gradientAccent !== false, async v => { await save(d => { d.gradientAccent = v; }); applyLook(); })
+        ),
+        h("div", { class: "fl-section-label", text: "Glass and surface" }),
+        card(
+          toggleRow("Reduce transparency", "Use solid surfaces instead of translucent panels.", s.reduceTransparency === "on" || s.reduceTransparency === "auto", v => save(d => { d.reduceTransparency = v ? "on" : "off"; applyLook(); })),
+          sliderRow("Glass blur", s.glassBlur ?? 35, 0, 60, "px", v => { save(d => { d.glassBlur = v; }); applyLook(); }),
+          sliderRow("Chrome transparency", s.chromeOpacity ?? 85, 40, 100, "%", v => { save(d => { d.chromeOpacity = v; }); applyLook(); }),
+          sliderRow("Ambient tint", s.ambientTint ?? 12, 0, 60, "%", v => { save(d => { d.ambientTint = v; }); applyLook(); })
         )
       );
     } else if (currentPane === "tabs") {
@@ -620,7 +720,8 @@
     for (const row of root.querySelectorAll(".fl-row[data-search]")) {
       const label = row.querySelector(".fl-row-label")?.textContent || "";
       if (!label) continue;
-      searchIndex.push({ pane: currentPane, label, text: label.toLowerCase(), element: row });
+      const haystack = (row.getAttribute("data-search") || label).toLowerCase();
+      searchIndex.push({ pane: currentPane, label, text: haystack, element: row });
     }
   }
 
@@ -650,7 +751,7 @@
       root.append(h("div", { class: "fl-section-label", text: PANES.find(p => p.id === paneId).label }));
       const cardEl = card();
       for (const row of rows) {
-        cardEl.append(h("button", { class: "fl-row fl-clickable", type: "button", style: "width:100%;border:0;background:transparent;text-align:start", onclick: async () => {
+        cardEl.append(h("button", { class: "fl-search-result", type: "button", onclick: async () => {
           document.getElementById("fl-settings-search").value = "";
           currentPane = paneId;
           await renderNav();
@@ -725,7 +826,6 @@
       await renderPane();
       currentPane = saved;
     }
-    searchIndex.length = 0;
     if (!wantedPane || !PANES.some(p => p.id === wantedPane)) currentPane = "general";
     await renderNav();
     await renderPane();

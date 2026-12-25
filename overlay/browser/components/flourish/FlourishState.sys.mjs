@@ -22,6 +22,12 @@ export const DEFAULTS = Object.freeze({
   layout: "top",
   theme: "system",
   reduceTransparency: "auto",
+  accentColor: "#6746E8",
+  accentColor2: "#12B5C9",
+  gradientAccent: true,
+  chromeOpacity: 85,
+  glassBlur: 35,
+  ambientTint: 12,
   newtab: { clean: true },
   homepage: { mode: "newtab", url: "" },
   suggestions: false,
@@ -74,6 +80,16 @@ function asString(value, fallback, maxLength = 2048) {
 
 function asEnum(value, allowed, fallback) {
   return allowed.includes(value) ? value : fallback;
+}
+
+function asHexColor(value, fallback) {
+  return /^#[0-9a-fA-F]{6}$/.test(String(value || "")) ? String(value) : fallback;
+}
+
+function clampNum(value, min, max, fallback) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
 }
 
 function asHttpsUrl(value) {
@@ -196,6 +212,12 @@ export function validateState(raw, previous = null) {
       TRANSPARENCY,
       DEFAULTS.reduceTransparency
     ),
+    accentColor: asHexColor(merged.accentColor, DEFAULTS.accentColor),
+    accentColor2: asHexColor(merged.accentColor2, DEFAULTS.accentColor2),
+    gradientAccent: asBool(merged.gradientAccent, DEFAULTS.gradientAccent),
+    chromeOpacity: Math.round(clampNum(merged.chromeOpacity, 40, 100, DEFAULTS.chromeOpacity)),
+    glassBlur: Math.round(clampNum(merged.glassBlur, 0, 60, DEFAULTS.glassBlur)),
+    ambientTint: Math.round(clampNum(merged.ambientTint, 0, 60, DEFAULTS.ambientTint)),
     newtab: {
       clean: asBool(merged.newtab?.clean, DEFAULTS.newtab.clean),
     },

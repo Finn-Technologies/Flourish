@@ -29,15 +29,15 @@
   /* Group dividers, quiet card outline, list separators. */
   --fl-hairline-soft: #FFFFFF12;
   /* Filled accent surface: primary button, toggle on, progress fill, selected check. */
-  --fl-accent: #0066DB;
+  --fl-accent: #6746E8;
   /* Accent text, link, focus ring, selected icon, accent outline. */
-  --fl-accent-ink: #5CAEFF;
+  --fl-accent-ink: #B3A7FF;
   /* Text and icons on --fl-accent. */
   --fl-on-accent: #FFFFFF;
   /* Hover tint on a selectable control, 10% accent. */
-  --fl-accent-wash-hover: #0066DB1A;
+  --fl-accent-wash-hover: #6746E81A;
   /* Selected tint on a control, 16% accent. */
-  --fl-accent-wash-selected: #0066DB29;
+  --fl-accent-wash-selected: #6746E829;
   /* Selected navigation row or neutral selected list item. */
   --fl-nav-selected: #FFFFFF24;
   /* Neutral hover wash, 5.5% of ink or white. */
@@ -56,6 +56,10 @@
   --fl-white: #FFFFFF;
   /* Modal dialog backdrop only. */
   --fl-scrim: #00000099;
+  /* Secondary accent for gradients and ambient highlights. */
+  --fl-accent-2: #35D6E8;
+  /* Text-safe secondary accent. */
+  --fl-accent-2-ink: #7BE6F5;
   /* 65% chrome colour for menus, dropdowns, popovers, command palette. */
   --fl-glass-panel: #11151EA6;
   /* 85% raised tile colour for notifications and small floating cards. */

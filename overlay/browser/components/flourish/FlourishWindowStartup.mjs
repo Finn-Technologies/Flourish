@@ -13,6 +13,7 @@ import { FlourishAboutRouting } from "chrome://browser/content/flourish/Flourish
 import { FlourishSpaces } from "chrome://browser/content/flourish/FlourishSpaces.sys.mjs";
 import { FlourishTimer } from "chrome://browser/content/flourish/FlourishTimer.sys.mjs";
 import { FlourishSplitView } from "chrome://browser/content/flourish/FlourishSplitView.sys.mjs";
+import { FlourishBundled } from "chrome://browser/content/flourish/FlourishBundled.sys.mjs";
 
 export const HIDDEN_CHROME = [
   { selector: "#fxa-toolbar-menu-button", reason: "Account and Sync button", classification: "Hide" },
@@ -38,8 +39,28 @@ export function applyHiddenChrome(root) {
   return hidden;
 }
 
+function applyLook(root, state) {
+  try {
+    const style = root.style;
+    const accent = state.accentColor || "#6746E8";
+    const accent2 = state.accentColor2 || "#12B5C9";
+    style.setProperty("--fl-accent", accent);
+    style.setProperty("--fl-accent-ink", accent);
+    style.setProperty("--fl-accent-2", accent2);
+    const h = accent.replace("#", "");
+    const rgba = (a) => `rgba(${parseInt(h.slice(0,2),16)}, ${parseInt(h.slice(2,4),16)}, ${parseInt(h.slice(4,6),16)}, ${a})`;
+    style.setProperty("--fl-accent-wash-hover", rgba(0.1));
+    style.setProperty("--fl-accent-wash-selected", rgba(0.16));
+    style.setProperty("--fl-blur-panel", `${state.glassBlur ?? 35}px`);
+    style.setProperty("--fl-chrome-bg", `color-mix(in srgb, ${accent} ${state.ambientTint ?? 12}%, var(--fl-chrome))`);
+    style.setProperty("--fl-chrome-alpha", String((state.chromeOpacity ?? 85) / 100));
+    style.setProperty("--fl-gradient-accent", state.gradientAccent === false ? "none" : `linear-gradient(120deg, ${accent}, ${accent2})`);
+  } catch (_) {}
+}
+
 export function applyStateToWindow(win, state) {
   const root = win.document.documentElement;
+  applyLook(root, state);
   FlourishLayout.apply(win, state.layout);
   if (state.theme === "light" || state.theme === "dark") {
     root.setAttribute("data-fl-theme", state.theme);
@@ -94,10 +115,14 @@ export const FlourishWindowStartup = {
     applyStateToWindow(window, state);
     FlourishNewTab.applyNewTab(state);
     FlourishChrome.initWindowChrome(window);
+    window.setTimeout(() => {
+      try { FlourishChrome.initWindowChrome(window); } catch (_) {}
+    }, 350);
     try {
       FlourishSpaces.ensureIdentities().then(() => FlourishSpaces.hookWindow(window));
       FlourishTimer.initWindow(window);
       FlourishSplitView.initWindow(window);
+      FlourishBundled.initBundled(window).catch(err => Cu.reportError(`FlourishBundled: ${err}`));
     } catch (err) {
       Cu.reportError(`Flourish feature init: ${err}`);
     }

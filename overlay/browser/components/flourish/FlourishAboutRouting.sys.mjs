@@ -20,9 +20,17 @@ const ROUTE_TABLE = {
   addons: { window: "extensions" },
   downloads: { window: "downloads" },
   welcome: { window: "onboarding" },
+  settings: { window: "settings", panes: {} },
+  store: { window: "store" },
+  import: { window: "import" },
+  about: { window: "about" },
+  vault: { window: "vault" },
+  passwords: { window: "vault" },
+  newtab: { window: "newtab" },
 };
 
 const HIDDEN_ABOUTS = new Set(["firefoxview", "logins", "privatebrowsing"]);
+const PANE_IDS = ["general", "appearance", "tabs", "spaces", "downloads", "privacy", "passwords", "extensions", "shortcuts", "sync", "advanced"];
 const REDIRECT_URL = "chrome://browser/content/flourish/redirect.xhtml";
 const HIDDEN_URL = "chrome://browser/content/flourish/hidden.xhtml";
 const NEWTAB_URL = "chrome://browser/content/flourish/newtab/flourish-newtab.xhtml";
@@ -37,6 +45,16 @@ export function mapRoute(uriString) {
   try {
     url = new URL(uriString);
   } catch (_) {
+    return null;
+  }
+  if (url.protocol === "flourish:") {
+    const name = (url.hostname || url.pathname.replace(/^\/+/, "")).split("/")[0];
+    if (ROUTE_TABLE[name]) {
+      const fragment = decodeURIComponent((url.hash || "").replace(/^#/, ""));
+      let pane = null;
+      if (name === "settings") pane = ROUTE_TABLE.preferences.panes[fragment] || (fragment && PANE_IDS.includes(fragment) ? fragment : "general");
+      return { kind: "window", window: ROUTE_TABLE[name].window, pane, guid: null, about: name };
+    }
     return null;
   }
   if (url.protocol !== "about:") {
@@ -121,7 +139,39 @@ export function init() {
   ok.push(registerAbout("flourish-hidden", HIDDEN_URL));
   registerAboutConfigActor();
   registerRedirectActor();
+  registerFlourishProtocol();
   return ok.every(Boolean);
+}
+
+class FlourishProtocolHandler {
+  constructor() {
+    this.scheme = "flourish";
+    this.defaultPort = -1;
+    this.protocolFlags = Ci.nsIProtocolHandler.URI_IS_UI_RESOURCE | Ci.nsIProtocolHandler.URI_LOADABLE_BY_ANYONE | Ci.nsIProtocolHandler.URI_NOVARY;
+  }
+  newChannel(uri, loadInfo) {
+    const target = Services.io.newURI(`${REDIRECT_URL}?flourish=${encodeURIComponent(uri.spec)}`);
+    const channel = loadInfo ? Services.io.newChannelFromURIWithLoadInfo(target, loadInfo) : Services.io.newChannelFromURI(target, null, Services.scriptSecurityManager.getSystemPrincipal(), null, Ci.nsILoadInfo.SEC_ALLOW_CROSS_ORIGIN_SEC_CONTEXT_IS_NULL, Ci.nsIContentPolicy.TYPE_OTHER);
+    channel.originalURI = uri;
+    return channel;
+  }
+  allowPort() { return false; }
+  QueryInterface = ChromeUtils.generateQI(["nsIProtocolHandler"]);
+}
+
+function registerFlourishProtocol() {
+  try {
+    const handler = new FlourishProtocolHandler();
+    const factory = {
+      createInstance(aIID) { return handler.QueryInterface(aIID); },
+      QueryInterface: ChromeUtils.generateQI(["nsIFactory"]),
+    };
+    Components.manager.QueryInterface(Ci.nsIComponentRegistrar).registerFactory(
+      Components.ID(Services.uuid.generateUUID()), "Flourish protocol", "@mozilla.org/network/protocol;1?name=flourish", factory
+    );
+  } catch (err) {
+    Cu.reportError("FlourishAboutRouting: protocol registration failed: " + err);
+  }
 }
 
 function registerRedirectActor() {
@@ -155,6 +205,10 @@ export function openWindowByName(win, kind, { pane = null, guid = null } = {}) {
     extensions: "chrome://browser/content/flourish/extensions.xhtml",
     downloads: "chrome://browser/content/flourish/downloads.xhtml",
     onboarding: "chrome://browser/content/flourish/onboarding.xhtml",
+    store: "chrome://browser/content/flourish/store.xhtml",
+    import: "chrome://browser/content/flourish/import.xhtml",
+    about: "chrome://browser/content/flourish/about.xhtml",
+    vault: "chrome://browser/content/flourish/vault.xhtml",
   };
   const url = names[kind];
   if (!url) return null;
@@ -184,6 +238,12 @@ export function intercept(uriString, { window: win, browser = null, navigate = n
     return false;
   }
   if (route.kind === "window") {
+    if (route.window === "newtab") {
+      if (navigate) { navigate("about:flourish-newtab"); return true; }
+      const b = browser || (win && win.gBrowser && win.gBrowser.selectedBrowser);
+      if (b) b.loadURI(Services.io.newURI("about:flourish-newtab"), { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
+      return true;
+    }
     openWindowByName(win, route.window, { pane: route.pane, guid: route.guid });
     const targetBrowser = browser || (win && win.gBrowser && win.gBrowser.selectedBrowser);
     if (targetBrowser) {

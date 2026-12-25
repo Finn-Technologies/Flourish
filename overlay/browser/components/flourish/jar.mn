@@ -73,3 +73,6 @@ browser.jar:
   content/browser/flourish/FlourishSplitView.sys.mjs (FlourishSplitView.sys.mjs)
   content/browser/flourish/FlourishDrm.sys.mjs (FlourishDrm.sys.mjs)
   content/browser/flourish/FlourishSync.sys.mjs (FlourishSync.sys.mjs)
+  content/browser/flourish/look.js (content/look.js)
+  content/browser/flourish/FlourishBundled.sys.mjs (FlourishBundled.sys.mjs)
+  content/browser/flourish/icons/ublock.svg (content/icons/ublock.svg)

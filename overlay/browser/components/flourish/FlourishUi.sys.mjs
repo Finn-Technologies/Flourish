@@ -33,6 +33,18 @@ export function resolveTransparency(win, value) {
 }
 
 export function applyThemeAttrs(root, state) {
+  try {
+    const style = root.style;
+    const accent = state.accentColor || "#6746E8";
+    const accent2 = state.accentColor2 || "#12B5C9";
+    style.setProperty("--fl-accent", accent);
+    style.setProperty("--fl-accent-ink", accent);
+    style.setProperty("--fl-accent-2", accent2);
+    style.setProperty("--fl-blur-panel", `${state.glassBlur ?? 35}px`);
+    style.setProperty("--fl-chrome-bg", `color-mix(in srgb, ${accent} ${state.ambientTint ?? 12}%, var(--fl-chrome))`);
+    style.setProperty("--fl-chrome-alpha", String((state.chromeOpacity ?? 85) / 100));
+    style.setProperty("--fl-gradient-accent", state.gradientAccent === false ? "none" : `linear-gradient(120deg, ${accent}, ${accent2})`);
+  } catch (_) {}
   root.setAttribute("data-flourish-layout", state.layout);
   if (state.theme === "light" || state.theme === "dark") {
     root.setAttribute("data-fl-theme", state.theme);

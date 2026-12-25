@@ -730,3 +730,157 @@ tab[data-fl-timer] .tab-label::after {
   background-color: var(--fl-accent-wash-selected) !important;
   color: var(--fl-accent-ink) !important;
 }
+
+/* ── Zen-inspired Quiet Glass pass ───────────────────────────────────────── */
+:root {
+  --fl-chrome-bg: color-mix(in srgb, var(--fl-accent) 12%, var(--fl-chrome));
+  --fl-gradient-accent: linear-gradient(120deg, var(--fl-accent), var(--fl-accent-2, var(--fl-accent)));
+}
+
+/* No robot/remote-control icon next to the site icon */
+#remote-control-box,
+#remote-control-icon {
+  display: none !important;
+}
+
+/* One continuous chrome block: no extra gap between tab strip and toolbar */
+#navigator-toolbox {
+  background: var(--fl-chrome-bg) !important;
+  backdrop-filter: blur(var(--fl-blur-panel)) saturate(1.35);
+  border-bottom: 1px solid var(--fl-hairline);
+}
+#navigator-toolbox #titlebar,
+#navigator-toolbox #TabsToolbar {
+  height: var(--fl-tabstrip-height) !important;
+  min-height: var(--fl-tabstrip-height) !important;
+  max-height: var(--fl-tabstrip-height) !important;
+  box-sizing: border-box !important;
+}
+#navigator-toolbox #TabsToolbar {
+  padding: 4px 8px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--fl-hairline-soft) !important;
+}
+#navigator-toolbox #nav-bar {
+  margin-top: 0 !important;
+  border-top: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+:root[data-flourish-layout="compact"] #navigator-toolbox #titlebar,
+:root[data-flourish-layout="compact"] #navigator-toolbox #TabsToolbar {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+}
+:root[data-flourish-layout="compact"] #navigator-toolbox #TabsToolbar {
+  padding: 2px 8px !important;
+  border-bottom: 0 !important;
+}
+:root[data-flourish-layout="compact"] #navigator-toolbox #nav-bar {
+  height: var(--fl-toolbar-height-compact) !important;
+  min-height: var(--fl-toolbar-height-compact) !important;
+}
+
+/* Selected tab / address pill get a subtle accent gradient edge */
+.tabbrowser-tab[selected] > .tab-stack > .tab-background {
+  background: linear-gradient(var(--fl-tile), var(--fl-tile)) padding-box,
+              var(--fl-gradient-accent) border-box !important;
+  border: 1px solid transparent !important;
+}
+#urlbar:hover > .urlbar-background,
+#urlbar .urlbar-background:hover {
+  background-color: var(--fl-tile) !important;
+  border-color: var(--fl-hairline) !important;
+}
+#urlbar[focused="true"] .urlbar-background,
+#urlbar[open="true"] .urlbar-background {
+  box-shadow: 0 0 0 2px var(--fl-ground), 0 0 0 4px var(--fl-accent-ink), 0 10px 30px color-mix(in srgb, var(--fl-accent) 26%, transparent) !important;
+}
+#nav-bar toolbarbutton.toolbarbutton-1:hover {
+  background: color-mix(in srgb, var(--fl-accent) 12%, transparent) !important;
+  color: var(--fl-ink);
+}
+#nav-bar toolbarbutton.toolbarbutton-1[open],
+.fl-toolbar-button[aria-pressed="true"] {
+  background: var(--fl-gradient-accent) !important;
+  color: var(--fl-on-accent) !important;
+}
+
+/* Zen-like sidebar: rounded soft panel, no accent bar line, quiet selected pill */
+#sidebar-main .tabbrowser-tab::after,
+#sidebar-main .tab-selected-line,
+#vertical-tabs .tab-selected-line,
+#vertical-tabs .tabbrowser-tab[selected]::after {
+  display: none !important;
+}
+#sidebar-main .tabbrowser-tab[selected] .tab-background,
+#vertical-tabs .tabbrowser-tab[selected] .tab-background {
+  background: color-mix(in srgb, var(--fl-accent) 16%, var(--fl-tile)) !important;
+  border: 1px solid color-mix(in srgb, var(--fl-accent) 30%, transparent) !important;
+}
+#sidebar-main .tabbrowser-tab .tab-background,
+#vertical-tabs .tabbrowser-tab .tab-background {
+  border-radius: var(--fl-radius-md) !important;
+  margin-inline: 2px !important;
+}
+#sidebar-main,
+sidebar-main,
+#vertical-tabs {
+  background: transparent !important;
+}
+#sidebar-main {
+  background: color-mix(in srgb, var(--fl-chrome) 82%, transparent) !important;
+  backdrop-filter: blur(var(--fl-blur-panel)) saturate(1.35);
+  border-inline-end: 1px solid var(--fl-hairline);
+  border-radius: 0 var(--fl-radius-lg) var(--fl-radius-lg) 0;
+}
+.fl-sidebar-header {
+  background: var(--fl-gradient-accent);
+  border-radius: var(--fl-radius-md);
+  padding: 4px !important;
+  margin-bottom: 6px;
+}
+.fl-sidebar-header .fl-sidebar-row {
+  color: var(--fl-on-accent) !important;
+  height: 32px;
+}
+.fl-sidebar-header .fl-sidebar-row:hover {
+  background: color-mix(in srgb, var(--fl-white) 16%, transparent) !important;
+}
+.fl-sidebar-header .fl-sidebar-icon svg { color: var(--fl-on-accent) !important; }
+.fl-space-dot.fl-space-none { border-color: color-mix(in srgb, var(--fl-white) 70%, transparent); }
+
+/* Glass mode: make chrome surfaces translucent when transparency is enabled */
+:root[data-fl-transparency="on"] #navigator-toolbox,
+:root[data-fl-transparency="on"] #nav-bar,
+:root[data-fl-transparency="on"] #sidebar-main {
+  background: color-mix(in srgb, var(--fl-chrome-bg) calc(var(--fl-chrome-alpha, 0.85) * 100%), transparent) !important;
+  backdrop-filter: blur(calc(var(--fl-blur-panel) * 1.15)) saturate(1.5);
+}
+:root[data-fl-transparency="off"] #navigator-toolbox,
+:root[data-fl-transparency="off"] #sidebar-main {
+  backdrop-filter: none !important;
+}
+
+/* Advanced warning strip uses accent gradient hairline */
+.fl-advanced-warning {
+  background: color-mix(in srgb, var(--fl-accent) 8%, var(--fl-tile)) !important;
+}
+
+#fl-ublock-button {
+  color: var(--fl-accent-ink) !important;
+  background: color-mix(in srgb, var(--fl-accent) 10%, transparent) !important;
+  border-radius: var(--fl-radius-sm) !important;
+}
+#fl-ublock-button:hover {
+  background: var(--fl-gradient-accent) !important;
+  color: var(--fl-on-accent) !important;
+}
+
+/* Hide the stock vertical-tabs drag-to-pin promo card (Firefox branding) */
+#drag-to-pin-promo-card,
+sidebar-pins-promo,
+#vertical-tabs-promo {
+  display: none !important;
+}
