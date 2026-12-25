@@ -9,3 +9,5 @@ upstream/firefox-source/
 *.log
 __pycache__/
 *.pyc
+
+dist/
