@@ -211,6 +211,33 @@ def render_legacy(tokens: dict) -> str:
   --finn-motion-press-in: var(--fl-motion-press-in);
   --finn-motion-press-out: var(--fl-motion-press-out);
   --finn-motion-theme: var(--fl-motion-theme);
+  --finn-radius-tab: var(--fl-radius-md);
+  --finn-radius-tool: var(--fl-radius-sm);
+  --finn-radius-close: var(--fl-radius-xs);
+  --finn-radius-field: var(--fl-radius-pill);
+  --finn-radius-window-top: var(--fl-radius-lg);
+  --finn-tile-on: var(--fl-accent-wash-selected);
+  --finn-track: var(--fl-hairline);
+  --finn-knob: var(--fl-white);
+  --finn-on: var(--fl-accent);
+  --finn-fill: var(--fl-white);
+  --finn-glass: var(--fl-glass-panel);
+  --finn-notif-glass: var(--fl-glass-tile);
+  --finn-lock-pill: var(--fl-glass-tile);
+  --finn-oobe-selected: var(--fl-tile);
+  --finn-hero-tint: var(--fl-canvas);
+  --finn-sound-badge: var(--fl-danger);
+  --finn-window-glaze: var(--fl-glass-panel);
+  --finn-window-ink: var(--fl-ink);
+  --finn-window-caption: var(--fl-mute);
+  --finn-window-hint: var(--fl-mute);
+  --finn-window-divider: var(--fl-hairline);
+  --finn-window-selection: var(--fl-nav-selected);
+  --finn-network-badge: var(--fl-accent);
+  --finn-general-badge: var(--fl-mute);
+  --finn-appearance-badge: var(--fl-ink);
+  --finn-danger-hover: var(--fl-danger-fill);
+  --finn-eye-tint: var(--fl-accent-wash-selected);
 }
 """
     return base + aliases

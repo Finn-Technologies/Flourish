@@ -95,3 +95,29 @@ user_pref("termsofuse.bypassNotification", true);
 
 // Explicit marker pref verified by automated checks.
 user_pref("finnos.bridge.version", "0.9.2");
+
+// Quiet Glass Layer C default parity (task 12.2); bridge behavior unchanged until cutover.
+user_pref("browser.shell.checkDefaultBrowser", false);
+user_pref("browser.translations.automaticallyPopup", false);
+user_pref("privacy.userContext.enabled", true);
+user_pref("privacy.userContext.ui.enabled", false);
+user_pref("browser.search.suggest.enabled", false);
+user_pref("browser.urlbar.suggest.searches", false);
+user_pref("browser.urlbar.trending.featureGate", false);
+user_pref("browser.urlbar.suggest.trending", false);
+user_pref("browser.urlbar.suggest.weather", false);
+user_pref("signon.rememberSignons", false);
+user_pref("signon.autofillForms", false);
+user_pref("signon.generation.enabled", false);
+user_pref("extensions.formautofill.addresses.enabled", false);
+user_pref("extensions.formautofill.creditCards.enabled", false);
+user_pref("extensions.formautofill.heuristics.enabled", false);
+user_pref("browser.formfill.enable", false);
+user_pref("extensions.update.autoUpdateDefault", false);
+user_pref("extensions.update.enabled", false);
+user_pref("xpinstall.signatures.required", true);
+user_pref("media.eme.enabled", true);
+user_pref("media.gmp-widevinecdm.visible", true);
+user_pref("media.gmp-widevinecdm.enabled", true);
+user_pref("media.gmp-manager.updateEnabled", true);
+user_pref("media.gmp-provider.enabled", true);
