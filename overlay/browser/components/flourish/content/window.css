@@ -136,8 +136,8 @@ body.fl-window {
 .fl-button { cursor: default; }
 button { font-family: var(--fl-font-family); }
 button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid var(--fl-accent-ink);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--fl-ground), 0 0 0 4px var(--fl-accent-ink);
 }
 
 /* Toggle switch (DESIGN 7.8) */
@@ -151,7 +151,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   border: 1px solid var(--fl-hairline);
   background: var(--fl-input);
   cursor: default;
-  transition: background-color var(--fl-motion-hover-in) var(--fl-motion-hover-in-ease);
+  /* Toggle state change is instant (DESIGN §5): no transition. */
 }
 .fl-toggle::after {
   content: "";
@@ -164,7 +164,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   background: var(--fl-white);
   border: 1px solid var(--fl-hairline-soft);
   box-sizing: border-box;
-  transition: transform var(--fl-motion-hover-in) var(--fl-motion-hover-in-ease);
+  /* Thumb movement is instant with the state change (DESIGN §5). */
 }
 .fl-toggle[aria-checked="true"] {
   background: var(--fl-accent);
@@ -174,6 +174,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   transform: translateX(16px);
 }
 .fl-toggle:hover { box-shadow: inset 0 0 0 999px var(--fl-hover); }
+.fl-toggle[disabled], .fl-toggle[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+.fl-search:focus-within {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--fl-ground), 0 0 0 4px var(--fl-accent-ink);
+}
 
 /* Filter pills */
 .fl-pills { display: flex; flex-wrap: wrap; gap: 8px; }

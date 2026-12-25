@@ -20,3 +20,23 @@ FinnOS Browser (**Flourish**) builds on the following open-source projects and r
 ## Typography & Icons
 - **Fixel Display** — MacPaw & AlfaBravo (`SIL Open Font License 1.1`), synchronized from `finn os/ui/_tokens.fui`.
 - **Hugeicons Free (Stroke Rounded Grid)** — Hugeicons (`MIT`, `@hugeicons/core-free-icons`, see `ui/icons/LICENSE-hugeicons.md`). All browser-chrome icons in `ui/icons/` are normalized to `24×24`, `1.5px` stroke, round caps/joins. No Hugeicons Pro assets are used.
+
+## Flourish 2.0 chrome (MIT)
+- `overlay/`, `native/keyring/`, `native/control/`, `scripts/`, `src/` launcher changes, Copyright (c) 2026 The FinnOS contributors.
+
+## MPL-2.0 code
+- Patches in `patches/` modify Mozilla Firefox 162.0.2 files and remain under MPL-2.0.
+- `overlay/MPL_FILES` lists any file adapted from MPL-2.0 sources (empty unless listed).
+- Zen Browser (`github.com/zen-browser/desktop`, MPL-2.0) is a visual and architectural reference unless a specific adapted file is listed in `MPL_FILES`.
+
+## Bundled add-on (separate program)
+- **uBlock Origin** (GPL-3.0-only, separate program) — version 1.78.2, © Raymond Hill and contributors, `github.com/gorhill/uBlock`, unmodified signed XPI from `addons.mozilla.org` when shipped under `distribution/flourish/` with licence text and source link; not part of Flourish's MIT-licensed code.
+
+## libsecret (LGPL-2.1-or-later)
+- Accessed as a system library from `flourish-keyring`; source at `gitlab.gnome.org/GNOME/libsecret`; no libsecret source is vendored.
+
+## Rust dependencies
+- See `licenses/rust-dependencies-keyring.txt` and `licenses/rust-dependencies-control.txt` when the native helpers are built.
+
+## Search, Dia, Arc, Helium, Ardia
+- Design references for layout, onboarding language, and restraint only; no source code copied.

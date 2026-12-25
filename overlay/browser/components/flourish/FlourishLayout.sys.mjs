@@ -35,10 +35,12 @@ export function apply(win, value) {
     Services.prefs.setBoolPref("sidebar.verticalTabs", layout === "side");
   } catch (_) {}
   try {
-    if (layout === "side" && win.SidebarController) {
-      win.SidebarController.show("viewTabsSidebar");
-    } else if (layout !== "side" && win.SidebarController) {
-      win.SidebarController.hide();
+    if (win.SidebarController && win.SidebarController._state) {
+      if (layout === "side") {
+        win.SidebarController.show("viewTabsSidebar");
+      } else {
+        win.SidebarController.hide();
+      }
     }
   } catch (_) {}
   return layout;
@@ -68,13 +70,11 @@ export function setCollapsed(bool, win) {
     root.removeAttribute("data-fl-sidebar-collapsed");
   }
   try {
-    const sidebarMain = win.document.getElementById("sidebar-main");
-    if (sidebarMain) {
-      if (bool && sidebarMain.collapse) {
-        sidebarMain.collapse();
-      } else if (!bool && sidebarMain.expand) {
-        sidebarMain.expand();
-      }
+    const sidebarMain =
+      win.document.getElementById("sidebar-main") ||
+      win.document.querySelector("sidebar-main");
+    if (sidebarMain && "expanded" in sidebarMain) {
+      sidebarMain.expanded = !bool;
     }
   } catch (_) {}
 }

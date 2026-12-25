@@ -72,6 +72,11 @@ if command -v python3 >/dev/null 2>&1; then
   else
     fail "tokens.css out of sync with design/tokens.json"
   fi
+  if python3 -B "$ROOT/scripts/test-overlay.py" --clean "${FLOURISH_CLEAN:-/tmp/opencode/ffsrc}" >/dev/null 2>&1; then
+    pass "test-overlay.py"
+  else
+    fail "test-overlay.py"
+  fi
   if python3 -B "$ROOT/scripts/test-tokens.py" >/dev/null 2>&1; then
     pass "test-tokens.py"
   else

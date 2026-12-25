@@ -60,7 +60,7 @@
 }
 .fl-dialog {
   box-sizing: border-box;
-  width: var(--fl-dialog-width, 420px);
+  width: var(--fl-dialog-width);
   max-width: calc(100vw - 32px);
   max-height: 80vh;
   overflow: auto;

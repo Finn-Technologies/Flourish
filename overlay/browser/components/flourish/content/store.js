@@ -44,7 +44,7 @@
       if (v !== "" && v !== null && v !== undefined) url.searchParams.set(k, v);
     }
     assertHost(url.href);
-    const resp = await fetch(url.href, { credentials: "omit", referrerPolicy: "no-referrer" });
+    const resp = await fetch(url.href, { credentials: "omit", referrerPolicy: "no-referrer", redirect: "error", signal: AbortSignal.timeout(15000) });
     if (!resp.ok) throw new Error(`Store request failed (${resp.status})`);
     return resp.json();
   }
@@ -101,6 +101,14 @@
         assertHost(file.url);
         const inst = await AddonManager.getInstallForURL(file.url, { hash: file.hash, name: item.name, icons: { 48: item.icon }, version: detail.current_version.version });
         await inst.install();
+        try {
+          const { FlourishState } = ChromeUtils.importESModule("chrome://browser/content/flourish/FlourishState.sys.mjs");
+          await FlourishState.update(draft => {
+            draft.extensionSlugs = draft.extensionSlugs && !Array.isArray(draft.extensionSlugs) ? draft.extensionSlugs : {};
+            const id = inst.addon && inst.addon.id;
+            if (id && item.slug) draft.extensionSlugs[id] = item.slug;
+          });
+        } catch (_) {}
         await loadInstalled();
         btn.textContent = "Installed";
         btn.classList.remove("fl-primary");
@@ -112,8 +120,10 @@
         setError("Installation failed.");
       }
     });
-    const icon = item.icon
-      ? h("div", { class: "fl-store-icon" }, [h("img", { src: assertHost(item.icon), alt: "" })])
+    let iconUrl = "";
+    try { iconUrl = item.icon ? assertHost(item.icon) : ""; } catch (_) { iconUrl = ""; }
+    const icon = iconUrl
+      ? h("div", { class: "fl-store-icon" }, [h("img", { src: iconUrl, alt: "" })])
       : h("div", { class: "fl-store-icon", text: item.name.slice(0, 1).toUpperCase() });
     const title = h("button", { class: "fl-store-name", type: "button", text: item.name });
     title.addEventListener("click", () => openDetail(item));
@@ -140,7 +150,7 @@
       grid = h("div", { class: "fl-store-grid" });
       bodyEl.append(grid);
     }
-    for (const item of results.slice(append ? results.length - 24 : 0)) {
+    for (const item of results.slice(append ? Math.max(0, results.length - 24) : 0)) {
       grid.append(makeCard(item));
     }
     // Load more button

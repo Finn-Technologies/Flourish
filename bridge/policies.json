@@ -38,5 +38,66 @@
       "FirefoxLabs": false
     },
     "SkipTermsOfUse": true
+  },
+  "OfferToSaveLogins": false,
+  "PasswordManagerEnabled": false,
+  "ExtensionUpdate": false,
+  "Preferences": {
+    "extensions.update.autoUpdateDefault": {
+      "Value": false,
+      "Status": "locked"
+    },
+    "extensions.update.enabled": {
+      "Value": false,
+      "Status": "locked"
+    },
+    "xpinstall.signatures.required": {
+      "Value": true,
+      "Status": "locked"
+    },
+    "signon.rememberSignons": {
+      "Value": false,
+      "Status": "locked"
+    },
+    "signon.autofillForms": {
+      "Value": false,
+      "Status": "locked"
+    },
+    "browser.shell.checkDefaultBrowser": {
+      "Value": false,
+      "Status": "locked"
+    },
+    "browser.formfill.enable": {
+      "Value": false,
+      "Status": "locked"
+    },
+    "extensions.formautofill.addresses.enabled": {
+      "Value": false,
+      "Status": "locked"
+    },
+    "extensions.formautofill.creditCards.enabled": {
+      "Value": false,
+      "Status": "locked"
+    },
+    "mail.collect_email_address_onboarding": {
+      "Value": false,
+      "Status": "locked"
+    },
+    "media.gmp-widevinecdm.visible": {
+      "Value": true,
+      "Status": "locked"
+    },
+    "media.gmp-widevinecdm.enabled": {
+      "Value": true,
+      "Status": "locked"
+    },
+    "media.gmp-manager.updateEnabled": {
+      "Value": true,
+      "Status": "locked"
+    },
+    "media.gmp-provider.enabled": {
+      "Value": true,
+      "Status": "locked"
+    }
   }
 }

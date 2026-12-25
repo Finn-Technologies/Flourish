@@ -35,7 +35,8 @@ export const DEFAULTS = Object.freeze({
   drmEnabled: true,
   passwords: { enabled: true, clearClipboard: true },
   searchEngineName: "",
-  extensionSlugs: [],
+  extensionSlugs: {},
+  activeSpace: "",
   shortcuts: {},
   sync: { connected: false, folder: "", lastSync: 0 },
   onboardingCompletedAt: 0,
@@ -159,6 +160,29 @@ function cleanShortcuts(raw) {
 }
 
 /** Validate and normalise a raw state object, preserving unknown top-level keys. */
+
+function cleanExtensionSlugs(value) {
+  const out = {};
+  if (Array.isArray(value)) {
+    // Migration: legacy array of ids/slugs becomes id -> id entries.
+    for (const s of value) {
+      if (typeof s === "string" && s) out[s] = s;
+    }
+    return out;
+  }
+  if (value && typeof value === "object") {
+    let n = 0;
+    for (const [k, v] of Object.entries(value)) {
+      if (n >= 50) break;
+      if (typeof k === "string" && k && typeof v === "string" && v) {
+        out[k.slice(0, 128)] = v.slice(0, 128);
+        n++;
+      }
+    }
+  }
+  return out;
+}
+
 export function validateState(raw, previous = null) {
   const input = raw && typeof raw === "object" ? raw : {};
   const base = previous && typeof previous === "object" ? previous : {};
@@ -211,9 +235,8 @@ export function validateState(raw, previous = null) {
       clearClipboard: asBool(merged.passwords?.clearClipboard, true),
     },
     searchEngineName: asString(merged.searchEngineName, "", 64),
-    extensionSlugs: Array.isArray(merged.extensionSlugs)
-      ? merged.extensionSlugs.filter(s => typeof s === "string").slice(0, 50)
-      : [],
+    extensionSlugs: cleanExtensionSlugs(merged.extensionSlugs),
+    activeSpace: asString(merged.activeSpace, "", 64),
     shortcuts: cleanShortcuts(merged.shortcuts),
     sync: {
       connected: asBool(merged.sync?.connected, false),
@@ -451,8 +474,8 @@ export function update(mutator) {
         changed.push(key);
       }
     }
+    await writeAtomic(next);
     current = next;
-    await writeAtomic(current);
     notify(changed);
     return clone(current);
   });

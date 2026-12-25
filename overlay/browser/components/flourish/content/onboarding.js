@@ -157,7 +157,7 @@
       selectedEngine = select.value;
       try {
         const eng = Services.search.getEngineByName(selectedEngine);
-        if (eng) await Services.search.setDefault(eng, Ci.nsISearchService.CHANGE_DEFAULT_ENGINE.USER_INTERACTION);
+        if (eng) await Services.search.setDefault(eng, Services.search.CHANGE_REASON.USER);
         await FlourishState.update(d => { d.searchEngineName = selectedEngine; });
       } catch (_) {}
     });

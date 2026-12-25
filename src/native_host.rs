@@ -83,7 +83,7 @@ pub fn handle_message(raw: &str) -> String {
             env!("CARGO_PKG_VERSION")
         ),
         "get_layout" => {
-            let layout = load_layout_pref().unwrap_or(LayoutMode::Classic);
+            let layout = load_layout_pref().unwrap_or(LayoutMode::Top);
             format!("{{\"ok\":true,\"layout\":\"{}\"}}", layout.as_str())
         }
         "set_layout" => {

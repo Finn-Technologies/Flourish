@@ -104,7 +104,7 @@
   background: transparent !important;
   border: 0 !important;
   color: var(--fl-dim);
-  transition: background-color var(--fl-motion-hover-in) var(--fl-motion-hover-in-ease);
+  /* Toolbar hover is instant (DESIGN §5/§7.3): no transition. */
 }
 
 #nav-bar toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon {
@@ -129,8 +129,8 @@
   pointer-events: none;
 }
 #nav-bar toolbarbutton.toolbarbutton-1:focus-visible {
-  outline: 2px solid var(--fl-accent-ink);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--fl-ground), 0 0 0 4px var(--fl-accent-ink);
 }
 
 #nav-bar toolbarbutton.toolbarbutton-1[open] ,
@@ -265,7 +265,7 @@
 .tabbrowser-tab {
   height: var(--fl-tab-height);
   min-height: var(--fl-tab-height);
-  margin: 0 2px 0 0 !important;
+  margin: 0 4px 0 0 !important;
   padding: 0 !important;
   color: var(--fl-dim);
   font-family: var(--fl-font-family);
@@ -284,7 +284,7 @@
   background: transparent !important;
   box-shadow: none !important;
   margin-block: 0 !important;
-  transition: background-color var(--fl-motion-hover-in) var(--fl-motion-hover-in-ease);
+  /* Tab hover/selection are instant (DESIGN §5): no transition. */
 }
 
 .tabbrowser-tab:hover > .tab-stack > .tab-background {
@@ -329,7 +329,7 @@
   border-radius: var(--fl-radius-xs);
   color: var(--fl-mute);
   opacity: 0;
-  transition: opacity var(--fl-motion-hover-in) var(--fl-motion-hover-in-ease);
+  /* Close-button appearance is instant (DESIGN §5). */
 }
 .tabbrowser-tab[selected] .tab-close-button,
 .tabbrowser-tab:hover .tab-close-button,
@@ -516,8 +516,8 @@ button:focus-visible,
 toolbarbutton:focus-visible,
 menulist:focus-visible,
 checkbox:focus-visible {
-  outline: 2px solid var(--fl-accent-ink) !important;
-  outline-offset: 2px;
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--fl-ground), 0 0 0 4px var(--fl-accent-ink) !important;
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -696,3 +696,22 @@ sidebar-main .vertical-tabs-container,
   color: var(--fl-ink) !important;
   background-color: transparent !important;
 }
+
+/* Advanced preferences warning strip (about:config gate) */
+.fl-advanced-warning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--fl-tile);
+  border-bottom: 1px solid var(--fl-hairline);
+  color: var(--fl-ink);
+  font-family: var(--fl-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  box-sizing: border-box;
+}
+.fl-advanced-warning[hidden] { display: none !important; }
+.fl-advanced-warning .fl-window-button { width: 28px; height: 28px; min-width: 28px; }

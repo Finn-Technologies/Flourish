@@ -112,7 +112,7 @@ export function openMenu(win, anchor, items, { id = "fl-menu", x = null, y = nul
     if (item.disabled) {
       row.classList.add("fl-disabled");
     }
-    if (item.icon) {
+    if (item.icon && typeof item.icon === "string" && /^<svg[\s>]/i.test(item.icon) && !/\son\w+\s*=/i.test(item.icon)) {
       const icon = el(doc, "span", "fl-menu-icon");
       icon.innerHTML = item.icon;
       row.appendChild(icon);
@@ -141,9 +141,7 @@ export function openMenu(win, anchor, items, { id = "fl-menu", x = null, y = nul
       if (typeof item.onActivate === "function") {
         item.onActivate(item, row, anchor, win);
       }
-      if (item.checked === undefined) {
-        closeActiveMenu(true);
-      }
+      closeActiveMenu(true);
     });
     row.addEventListener("mouseenter", () => {
       if (!row.classList.contains("fl-disabled")) {
@@ -273,7 +271,7 @@ export function openMenu(win, anchor, items, { id = "fl-menu", x = null, y = nul
   return panel;
 }
 
-export function openDialog(win, { title, body, buttons, width = "420px", input = null }) {
+export function openDialog(win, { title, body, buttons, width = "420px", input = null, enterConfirms = null }) {
   return new Promise(resolve => {
     const doc = win.document;
     const previousFocus = doc.activeElement;
@@ -350,8 +348,10 @@ export function openDialog(win, { title, body, buttons, width = "420px", input =
         return;
       }
       if (ev.key === "Enter" && !(doc.activeElement && doc.activeElement.tagName === "TEXTAREA")) {
-        const primary =
-          buttonEls.find(b => b.classList.contains("fl-primary")) || buttonEls[buttonEls.length - 1];
+        // Never let Enter confirm a destructive dialog implicitly: only an
+        // explicit primary button may be triggered. Destructive dialogs
+        // have no primary (see confirmDialog), so Enter does nothing there.
+        const primary = buttonEls.find(b => b.classList.contains("fl-primary"));
         if (primary) {
           ev.preventDefault();
           primary.click();

@@ -33,3 +33,116 @@
      "aboutlogins",
      "aboutwelcome",
      "aiwindow",
+--- a/browser/app/profile/firefox.js
++++ b/browser/app/profile/firefox.js
+@@ -3994,3 +3994,4 @@
+ #ifdef XP_MACOSX
+   pref("browser.macAppMenu.setAsDefaultShown", false);
+ #endif
++
+// Flourish (Quiet Glass) default preferences — see docs/pref-audit.md in the
+// Flourish tree. Ordered blocks: telemetry/studies, promo/tour, AI, Activity
+// Stream, URL bar, chrome layout, accounts/privacy, sign-on, extensions, DRM,
+// startup/newtab, Layer C mirror defaults.
+
+// Telemetry/studies block
+pref("toolkit.telemetry.enabled", false);
+pref("toolkit.telemetry.unified", false);
+pref("toolkit.telemetry.archive.enabled", false);
+pref("toolkit.telemetry.bhrPing.enabled", false);
+pref("toolkit.telemetry.newProfilePing.enabled", false);
+pref("toolkit.telemetry.updatePing.enabled", false);
+pref("datareporting.healthreport.uploadEnabled", false);
+pref("app.normandy.enabled", false);
+pref("app.shield.optoutstudies.enabled", false);
+pref("browser.discovery.enabled", false);
+
+// Promo/tour block
+pref("browser.aboutwelcome.enabled", false);
+pref("browser.uitour.enabled", false);
+pref("browser.startup.homepage_override.mstone", "ignore");
+pref("browser.vpn_promo.enabled", false);
+pref("browser.preferences.moreFromMozilla", false);
+pref("browser.preferences.experimental.hidden", true);
+pref("termsofuse.bypassNotification", true);
+
+// AI block (Peek replaces link preview; no stock AI surfaces)
+pref("browser.ml.enable", false);
+pref("browser.ml.chat.enabled", false);
+pref("browser.ml.linkPreview.enabled", false);
+pref("browser.ai.control.default", "blocked");
+pref("browser.ai.control.linkPreviewKeyPoints", "blocked");
+
+// ActivityStream block (clean new tab is owned by Flourish)
+pref("browser.newtabpage.activity-stream.showSponsored", false);
+pref("browser.newtabpage.activity-stream.showSponsoredTopSites", false);
+pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
+pref("browser.newtabpage.activity-stream.feeds.section.highlights", false);
+pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
+pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
+
+// URL-bar block
+pref("browser.urlbar.quicksuggest.enabled", false);
+pref("browser.urlbar.suggest.quicksuggest.sponsored", false);
+pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false);
+pref("browser.urlbar.trending.featureGate", false);
+pref("browser.urlbar.suggest.trending", false);
+pref("browser.urlbar.suggest.weather", false);
+pref("browser.urlbar.suggest.searches", false);
+pref("browser.search.suggest.enabled", false);
+
+// Chrome layout block
+pref("sidebar.revamp", true);
+pref("sidebar.verticalTabs", false);
+pref("sidebar.visibility", "always-show");
+pref("browser.tabs.inTitlebar", 1);
+pref("browser.toolbars.bookmarks.visibility", "never");
+pref("browser.bookmarks.addedImportButton", false);
+pref("browser.tabs.splitView.enabled", true);
+pref("browser.tabs.firefox-view", false);
+
+// Accounts/privacy block
+pref("identity.fxaccounts.enabled", false);
+pref("identity.fxaccounts.toolbar.enabled", false);
+pref("privacy.userContext.enabled", true);
+pref("privacy.userContext.ui.enabled", false);
+pref("browser.translations.automaticallyPopup", false);
+pref("browser.shell.checkDefaultBrowser", false);
+
+// Sign-on block (Flourish has no password manager; see 12.23)
+pref("signon.rememberSignons", false);
+pref("signon.autofillForms", false);
+pref("signon.generation.enabled", false);
+pref("extensions.formautofill.creditCards.enabled", false);
+pref("extensions.formautofill.addresses.enabled", false);
+pref("extensions.formautofill.heuristics.enabled", false);
+pref("browser.formfill.enable", false);
+
+// Extensions block
+pref("extensions.update.autoUpdateDefault", false);
+pref("extensions.update.enabled", false);
+pref("xpinstall.signatures.required", true);
+
+// DRM block (stock bugsnag-free Widevine enablement; see 12.19/12.26)
+pref("media.eme.enabled", true);
+pref("media.gmp-widevinecdm.visible", true);
+pref("media.gmp-widevinecdm.enabled", true);
+pref("media.gmp-manager.updateEnabled", true);
+pref("media.gmp-provider.enabled", true);
+
+// Startup/newtab block
+pref("browser.startup.page", 1);
+pref("browser.startup.homepage", "about:flourish-newtab");
+pref("browser.newtabpage.enabled", false);
+pref("flourish.newtab.clean", true);
+
+// Layer C mirror defaults
+#ifdef MOZ_WIDEVINE_EME
+pref("flourish.drm.supported", true);
+#else
+pref("flourish.drm.supported", false);
+#endif
+pref("flourish.spaces.enabled", true);
+pref("flourish.splitView.rememberSizes", true);
+pref("flourish.splitView.openLinksInActivePane", false);
+pref("flourish.control.enabled", false);

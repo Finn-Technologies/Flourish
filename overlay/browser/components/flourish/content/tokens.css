@@ -263,6 +263,8 @@
   --fl-font-size-base: 14px;
   /* Compact layout tab strip height. */
   --fl-tabstrip-height-compact: 32px;
+  /* Width of the Flourish confirm/info dialog (DESIGN 7.7). */
+  --fl-dialog-width: 420px;
   /* Radius token. */
   --fl-radius-xs: 4px;
   /* Radius token. */

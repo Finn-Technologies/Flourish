@@ -14,6 +14,9 @@
   const { openWindow } = ChromeUtils.importESModule(
     "chrome://browser/content/flourish/FlourishChrome.sys.mjs"
   );
+  const { FlourishAboutRouting } = ChromeUtils.importESModule(
+    "chrome://browser/content/flourish/FlourishAboutRouting.sys.mjs"
+  );
 
   const SVG = {
     general: 'settings',
@@ -35,10 +38,10 @@
       if (v === null || v === undefined || v === false) continue;
       if (k === "class") el.className = v;
       else if (k === "onclick") el.addEventListener("click", v);
+      else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
       else if (k === "onchange") el.addEventListener("change", v);
       else if (k === "oninput") el.addEventListener("input", v);
       else if (k === "text") el.textContent = v;
-      else if (k === "html") el.innerHTML = v;
       else el.setAttribute(k, v === true ? "" : String(v));
     }
     for (const child of [].concat(children)) {
@@ -231,7 +234,7 @@
             save(d => { d.searchEngineName = v; });
             try {
               const eng = Services.search.getEngineByName(v);
-              if (eng) await Services.search.setDefault(eng, Ci.nsISearchService.CHANGE_DEFAULT_ENGINE.USER_INTERACTION);
+              if (eng) await Services.search.setDefault(eng, Services.search.CHANGE_REASON.USER);
             } catch (_) {}
           }),
           toggleRow("Show search suggestions in the address field", null, s.suggestions, v => save(d => { d.suggestions = v; }))
@@ -258,7 +261,7 @@
           toggleRow("Always show the bookmarks bar", null, Services.prefs.getCharPref("browser.toolbars.bookmarks.visibility", "never") === "always", v => {
             Services.prefs.setCharPref("browser.toolbars.bookmarks.visibility", v ? "always" : "never");
           }),
-          toggleRow("Reduce transparency", "Use solid surfaces instead of translucent panels.", s.reduceTransparency !== "off", v => save(d => { d.reduceTransparency = v ? "auto" : "off"; }))
+          toggleRow("Reduce transparency", "Use solid surfaces instead of translucent panels.", s.reduceTransparency === "on" || s.reduceTransparency === "auto", v => save(d => { d.reduceTransparency = v ? "on" : "off"; }))
         )
       );
     } else if (currentPane === "tabs") {
@@ -312,7 +315,7 @@
         list,
         h("div", { style: "margin-top:12px;display:flex;gap:8px" }, [
           h("button", { class: "fl-button fl-secondary", type: "button", text: "New Space", onclick: async () => {
-            const res = await FlourishUi.openDialog(window, { title: "New Space", body: "Name this Space.", input: { placeholder: "Work", value: "" }, buttons: [{ id: "cancel", label: "Cancel" }, { id: "create", label: "Create Space", primary: true }] });
+            const res = await FlourishUi.openDialog(window, { title: "New Space", body: "Name this Space.", input: { placeholder: "Work", value: "" }, enterConfirms: true, buttons: [{ id: "cancel", label: "Cancel" }, { id: "create", label: "Create Space", primary: true }] });
             if (res.action === "create" && res.value && res.value.trim()) {
               await save(d => {
                 if (d.spaces.length >= 8) return;
@@ -363,11 +366,11 @@
               { value: "strict", label: "Strict" },
               { value: "custom", label: "Custom" },
             ], Services.prefs.getCharPref("browser.contentblocking.category", "standard"), v => Services.prefs.setCharPref("browser.contentblocking.category", v)),
-            toggleRow("Delete cookies and site data when Flourish closes", null, Services.prefs.getBoolPref("privacy.clearOnShutdown.cookies", false), v => Services.prefs.setBoolPref("privacy.clearOnShutdown.cookies", v))
+            toggleRow("Delete cookies and site data when Flourish closes", null, Services.prefs.getBoolPref("privacy.clearOnShutdown_v2.cookiesAndStorage", false), v => Services.prefs.setBoolPref("privacy.clearOnShutdown_v2.cookiesAndStorage", v))
           ),
           h("div", { class: "fl-section-label", text: "DRM" }),
           card(
-            toggleRow("Play DRM content", "Uses Google Widevine, downloaded by Flourish the first time a site needs it.", Services.prefs.getBoolPref("media.eme.enabled", true), v => save(d => { d.drmEnabled = v; })),
+            toggleRow("Play DRM content", "Uses Google Widevine, downloaded by Flourish the first time a site needs it.", Services.prefs.getBoolPref("media.eme.enabled", true), v => { Services.prefs.setBoolPref("media.eme.enabled", v); save(d => { d.drmEnabled = v; }); }),
             toggleRow("Clear browsing data...", null, false, () => {})
           ),
           h("div", { class: "fl-section-label", text: "Browsing data" }),
@@ -477,16 +480,8 @@
         h("div", { class: "fl-section-label", text: "Advanced" }),
         card(
           buttonRow("Advanced preferences...", "Opens the full preferences editor. Changes can break Flourish.", "Advanced preferences...", async () => {
-            const res = await FlourishUi.openDialog(window, {
-              title: "Open advanced preferences?",
-              body: "Advanced preferences can stop Flourish from working correctly. Change them only if you know what a preference does.",
-              buttons: [{ id: "cancel", label: "Cancel" }, { id: "open", label: "Open advanced preferences", primary: true }],
-            });
-            if (res.action === "open") {
-              Services.prefs.setBoolPref("browser.aboutConfig.showWarning", false);
-              const win = Services.wm.getMostRecentWindow("navigator:browser");
-              if (win && win.gBrowser) win.gBrowser.addTab("about:config", { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
-            }
+            const win = Services.wm.getMostRecentWindow("navigator:browser");
+            if (win) await FlourishAboutRouting.openAboutConfig(win);
           }),
           buttonRow("Show welcome again", "Opens the welcome window again. Nothing is reset until you finish or skip it.", "Show welcome again", () => openWindow(window, "onboarding")),
           buttonRow("Export settings...", "Writes flourish-settings.json with your settings. No sites, folders, pins, passwords, keys, or history.", "Export settings...", async () => {
@@ -538,11 +533,11 @@
       h("button", { class: "fl-button fl-primary", type: "button", text: "Clear", onclick: async () => {
         try {
           const { Sanitizer } = ChromeUtils.importESModule("resource:///modules/Sanitizer.sys.mjs");
-          let flags = 0;
-          if (checks.history) flags |= Sanitizer.HISTORY;
-          if (checks.cookies) flags |= Sanitizer.COOKIES;
-          if (checks.cache) flags |= Sanitizer.CACHE;
-          await Sanitizer.sanitize(flags, {});
+          const items = [];
+          if (checks.history) items.push("history");
+          if (checks.cookies) items.push("cookies");
+          if (checks.cache) items.push("cache");
+          await Sanitizer.sanitize(items, {});
         } catch (_) {}
         FlourishUi.showToast(window, { message: "Browsing data cleared." });
         renderPane();
@@ -606,6 +601,11 @@
   const searchIndex = [];
 
   function indexPane(root) {
+    // Rebuilt on every pane render; drop rows of headless/other stale panes
+    // is handled by renderPane owning the index — clear duplicates for this pane.
+    for (let i = searchIndex.length - 1; i >= 0; i--) {
+      if (searchIndex[i].pane === currentPane) searchIndex.splice(i, 1);
+    }
     for (const row of root.querySelectorAll(".fl-row[data-search]")) {
       const label = row.querySelector(".fl-row-label")?.textContent || "";
       if (!label) continue;
@@ -693,6 +693,9 @@
 
   async function init() {
     await FlourishState.init();
+    const params = new URLSearchParams(window.location.search);
+    const wantedPane = params.get("pane");
+    if (wantedPane && PANES.some(p => p.id === wantedPane)) currentPane = wantedPane;
     applyTheme(document.documentElement, state().theme);
     document.getElementById("fl-about-button").addEventListener("click", () => openWindow(window, "about"));
     const search = document.getElementById("fl-settings-search");
@@ -712,7 +715,7 @@
       currentPane = saved;
     }
     searchIndex.length = 0;
-    currentPane = "general";
+    if (!wantedPane || !PANES.some(p => p.id === wantedPane)) currentPane = "general";
     await renderNav();
     await renderPane();
   }

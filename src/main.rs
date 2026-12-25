@@ -16,22 +16,25 @@ use std::process::{Command, ExitCode};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum LayoutMode {
-    Classic,
-    Sidebar,
+    Top,
+    Side,
+    Compact,
 }
 
 impl LayoutMode {
     fn as_str(self) -> &'static str {
         match self {
-            LayoutMode::Classic => "classic",
-            LayoutMode::Sidebar => "sidebar",
+            LayoutMode::Top => "classic",
+            LayoutMode::Side => "sidebar",
+            LayoutMode::Compact => "compact",
         }
     }
 
     fn parse(s: &str) -> Option<Self> {
         match s {
-            "classic" => Some(LayoutMode::Classic),
-            "sidebar" => Some(LayoutMode::Sidebar),
+            "classic" | "top" => Some(LayoutMode::Top),
+            "sidebar" | "side" => Some(LayoutMode::Side),
+            "compact" => Some(LayoutMode::Compact),
             _ => None,
         }
     }
@@ -39,7 +42,7 @@ impl LayoutMode {
 
 fn project_root() -> PathBuf {
     if let Ok(exe) = env::current_exe() {
-        if let Some(root) = exe.ancestors().nth(3) {
+        for root in exe.ancestors() {
             if root.join("bridge").is_dir() && root.join("ui").is_dir() {
                 return root.to_path_buf();
             }
@@ -195,8 +198,8 @@ fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io:
     let mut user_js = fs::read_to_string(root.join("bridge").join("user.js"))?;
     user_js.push_str(&format!(
         "\n// Managed by flourish-launcher (Rust)\nuser_pref(\"sidebar.verticalTabs\", {});\nuser_pref(\"sidebar.revamp\", {});\nuser_pref(\"finnos.layout.default\", \"{}\");\n",
-        matches!(layout, LayoutMode::Sidebar),
-        matches!(layout, LayoutMode::Sidebar),
+        matches!(layout, LayoutMode::Side | LayoutMode::Compact),
+        matches!(layout, LayoutMode::Side | LayoutMode::Compact),
         layout.as_str()
     ));
     if newtab_path.is_file() {
@@ -345,10 +348,10 @@ fn print_help() {
         "Flourish (FinnOS Browser) — Rust launcher over Firefox/Gecko\n\
          \n\
          Usage:\n\
-           flourish [--layout classic|sidebar] [--profile <dir>] [--dry-run] [URL ...]\n\
+           flourish [--layout top|side|compact] [--profile <dir>] [--dry-run] [URL ...]\n\
            flourish [--private-window|--new-window|--new-tab|--kiosk] [-- GECKO ARGS...]\n\
            flourish --get-layout\n\
-           flourish --set-layout <classic|sidebar>\n\
+           flourish --set-layout <top|side|compact>\n\
            flourish --validate-url <url>\n\
            flourish --list-pins\n\
            flourish --pin <1-4> <label> <url>\n\
@@ -399,7 +402,7 @@ fn main() -> ExitCode {
             }
         };
     }
-    let mut layout = load_layout_pref().unwrap_or(LayoutMode::Classic);
+    let mut layout = load_layout_pref().unwrap_or(LayoutMode::Top);
     let mut dry_run = false;
     let mut profile_override: Option<PathBuf> = None;
     let mut urls: Vec<String> = Vec::new();
@@ -438,14 +441,14 @@ fn main() -> ExitCode {
             }
             "--layout" => {
                 let Some(val) = args.get(i + 1).and_then(|s| LayoutMode::parse(s)) else {
-                    eprintln!("error: --layout requires 'classic' or 'sidebar'");
+                    eprintln!("error: --layout requires 'top', 'side' or 'compact' (or legacy 'classic'/'sidebar')");
                     return ExitCode::FAILURE;
                 };
                 layout = val;
                 i += 2;
             }
             "--get-layout" => {
-                let current = load_layout_pref().unwrap_or(LayoutMode::Classic);
+                let current = load_layout_pref().unwrap_or(LayoutMode::Top);
                 let source = if load_layout_pref().is_some() {
                     "saved"
                 } else {
@@ -456,7 +459,7 @@ fn main() -> ExitCode {
             }
             "--set-layout" => {
                 let Some(val) = args.get(i + 1).and_then(|s| LayoutMode::parse(s)) else {
-                    eprintln!("error: --set-layout requires 'classic' or 'sidebar'");
+                    eprintln!("error: --set-layout requires 'top', 'side' or 'compact' (or legacy 'classic'/'sidebar')");
                     return ExitCode::FAILURE;
                 };
                 return match save_layout_pref(val) {
@@ -739,8 +742,8 @@ mod tests {
 
     #[test]
     fn parses_layout_modes() {
-        assert_eq!(LayoutMode::parse("classic"), Some(LayoutMode::Classic));
-        assert_eq!(LayoutMode::parse("sidebar"), Some(LayoutMode::Sidebar));
+        assert_eq!(LayoutMode::parse("classic"), Some(LayoutMode::Top));
+        assert_eq!(LayoutMode::parse("sidebar"), Some(LayoutMode::Side));
         assert_eq!(LayoutMode::parse("other"), None);
     }
 
@@ -753,10 +756,10 @@ mod tests {
         env::set_var("HOME", &tmp);
 
         assert_eq!(load_layout_pref(), None);
-        save_layout_pref(LayoutMode::Sidebar).unwrap();
-        assert_eq!(load_layout_pref(), Some(LayoutMode::Sidebar));
-        save_layout_pref(LayoutMode::Classic).unwrap();
-        assert_eq!(load_layout_pref(), Some(LayoutMode::Classic));
+        save_layout_pref(LayoutMode::Side).unwrap();
+        assert_eq!(load_layout_pref(), Some(LayoutMode::Side));
+        save_layout_pref(LayoutMode::Top).unwrap();
+        assert_eq!(load_layout_pref(), Some(LayoutMode::Top));
 
         match prev_home {
             Some(v) => env::set_var("HOME", v),

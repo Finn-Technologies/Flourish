@@ -11,6 +11,9 @@
   const tilesEl = document.getElementById("fl-newtab-tiles");
   const isPrivate = (() => {
     try {
+      const { PrivateBrowsingUtils } = ChromeUtils.importESModule(
+        "resource://gre/modules/PrivateBrowsingUtils.sys.mjs"
+      );
       return PrivateBrowsingUtils.isWindowPrivate(window);
     } catch (_) {
       return false;
@@ -23,7 +26,6 @@
       if (v === null || v === undefined || v === false) continue;
       if (k === "class") el.className = v;
       else if (k === "text") el.textContent = v;
-      else if (k === "html") el.innerHTML = v;
       else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
       else el.setAttribute(k, v === true ? "" : String(v));
     }
@@ -69,7 +71,7 @@
         const res = await FlourishUi.openDialog(window, {
           title: "Add a site",
           body: "Pin a site to your start page.",
-          input: { placeholder: "https://example.org", value: "" },
+          input: { placeholder: "https://example.org", value: "" }, enterConfirms: true,
           buttons: [{ id: "cancel", label: "Cancel" }, { id: "add", label: "Add site", primary: true }],
         });
         if (res.action !== "add" || !res.value) return;
@@ -100,11 +102,16 @@
         const submission = engine.getSubmission(text, null, "searchbar");
         url = submission.uri.spec;
       } catch (_) {
-        url = "https://www.google.com/search?q=" + encodeURIComponent(text);
+        return;
       }
     } else if (!/^[a-z][a-z0-9+.-]*:/i.test(text)) {
       url = "https://" + text;
     }
+    // Only http(s) (and about:home) may be navigated to from the field;
+    // never javascript:/chrome:/data: or any other scheme.
+    let scheme = "";
+    try { scheme = new URL(url).protocol; } catch (_) { return; }
+    if (scheme !== "https:" && scheme !== "http:" && url !== "about:home") return;
     window.location.href = url;
   }
 

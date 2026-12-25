@@ -1,0 +1,34 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 The FinnOS contributors */
+/* Quiet Glass tokens for the stock about:config document. */
+:root {
+  --in-content-page-background: var(--fl-canvas);
+  --in-content-page-color: var(--fl-ink);
+  --in-content-text-color: var(--fl-ink);
+  --in-content-border-color: var(--fl-hairline);
+  --in-content-primary-button-background: var(--fl-accent);
+  --in-content-primary-button-text-color: var(--fl-on-accent);
+  --in-content-button-background: var(--fl-tile);
+  --in-content-button-text-color: var(--fl-ink);
+  --in-content-item-hover: var(--fl-hover);
+  --in-content-item-selected: var(--fl-nav-selected);
+  --in-content-focus-outline-color: var(--fl-accent-ink);
+  --in-content-table-background: var(--fl-tile);
+  --in-content-deemphasized-text: var(--fl-mute);
+  font-family: var(--fl-font-family);
+}
+body { background: var(--fl-canvas) !important; color: var(--fl-ink) !important; }
+input, button, select { font-family: var(--fl-font-family) !important; }
+input[type="text"], input[type="search"] {
+  background: var(--fl-input) !important;
+  color: var(--fl-ink) !important;
+  border: 1px solid var(--fl-hairline) !important;
+  border-radius: var(--fl-radius-sm) !important;
+}
+button {
+  background: var(--fl-tile) !important;
+  color: var(--fl-ink) !important;
+  border: 1px solid var(--fl-hairline) !important;
+  border-radius: var(--fl-radius-sm) !important;
+  min-height: 32px !important;
+}

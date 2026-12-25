@@ -19,7 +19,6 @@
       if (v === null || v === undefined || v === false) continue;
       if (k === "class") el.className = v;
       else if (k === "text") el.textContent = v;
-      else if (k === "html") el.innerHTML = v;
       else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
       else el.setAttribute(k, v === true ? "" : String(v));
     }
@@ -82,9 +81,19 @@
     }
   }
 
+  const PRIVATE_BROWSING_PERM = "internal:privateBrowsingAllowed";
+  let extensionPermissions = null;
+  function getExtensionPermissions() {
+    if (!extensionPermissions) {
+      extensionPermissions = ChromeUtils.importESModule("resource://gre/modules/ExtensionPermissions.sys.mjs").ExtensionPermissions;
+    }
+    return extensionPermissions;
+  }
+
   async function privateAllowed(addon) {
     try {
-      return await ExtensionPermissions.get(addon.id).then(p => p.permissions.includes("internal:privateBrowsingAllowed"));
+      const p = await getExtensionPermissions().get(addon.id);
+      return !!p && p.permissions.includes(PRIVATE_BROWSING_PERM);
     } catch (_) { return false; }
   }
 
@@ -116,11 +125,12 @@
     const privToggle = h("button", { class: "fl-toggle", role: "switch", "aria-checked": allowed ? "true" : "false", "aria-label": "Run in Private Windows" });
     privToggle.addEventListener("click", async () => {
       try {
-        const policy = addon.policy;
+        const EP = getExtensionPermissions();
+        const emitter = addon.policy && addon.policy.extension ? addon.policy.extension : null;
         if (allowed) {
-          await ExtensionPermissions.remove(addon.id, { permissions: ["internal:privateBrowsingAllowed"], origins: [] }, policy);
+          await EP.remove(addon.id, { permissions: [PRIVATE_BROWSING_PERM], origins: [] }, emitter);
         } else {
-          await ExtensionPermissions.add(addon.id, { permissions: ["internal:privateBrowsingAllowed"], origins: [] }, policy);
+          await EP.add(addon.id, { permissions: [PRIVATE_BROWSING_PERM], origins: [] }, emitter);
         }
         if (addon.isActive) await addon.reload();
       } catch (e) {
@@ -144,10 +154,15 @@
     const copyId = h("button", { class: "fl-button fl-ghost", type: "button", text: "Copy ID" });
     copyId.addEventListener("click", async () => {
       try {
-        const { Clipboard } = ChromeUtils.importESModule("resource://gre/modules/Clipboard.sys.mjs");
-        Clipboard.set(addon.id, "text/plain");
+        await navigator.clipboard.writeText(addon.id);
         FlourishUi.showToast(window, { message: "Extension ID copied." });
-      } catch (_) {}
+      } catch (_) {
+        try {
+          const helper = Cc["@mozilla.org/widget/clipboardhelper;1"].getService(Ci.nsIClipboardHelper);
+          helper.copyString(addon.id);
+          FlourishUi.showToast(window, { message: "Extension ID copied." });
+        } catch (_) {}
+      }
     });
     const actions = h("div", { class: "fl-ext-actions" }, [removeBtn, copyId]);
     detailEl.append(
@@ -190,7 +205,7 @@
     fp.open(async rv => {
       if (rv !== Ci.nsIFilePicker.returnOK || !fp.file) return;
       try {
-        const install = await AddonManager.getInstallForFile(fp.file, { name: "Extension" });
+        const install = await AddonManager.getInstallForFile(fp.file, "application/x-xpinstall", null, false);
         await install.install();
         errorEl.textContent = "";
         await reload();

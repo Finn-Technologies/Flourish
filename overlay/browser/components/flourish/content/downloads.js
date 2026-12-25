@@ -9,7 +9,25 @@
   let filter = "all";
   let search = "";
   let list = null;
+  let downloadView = null;
   const downloads = new Map();
+
+  function makeUniquePath(path) {
+    // Mirrors Downloads' uniqueRetryTarget: append " (retry)", " (retry 2)"...
+    // until Downloads.createDownload would not clash. We check existence
+    // against the current list + filesystem best-effort via the saver.
+    const extMatch = path.match(/(\.\w+)$/);
+    const ext = extMatch ? extMatch[1] : "";
+    const base = ext ? path.slice(0, -ext.length) : path;
+    const taken = new Set([...downloads.values()].map(d => d.target?.path).filter(Boolean));
+    let candidate = base + " (retry)" + ext;
+    let n = 2;
+    while (taken.has(candidate)) {
+      candidate = base + " (retry " + n + ")" + ext;
+      n++;
+    }
+    return candidate;
+  }
 
   function h(tag, attrs = {}, children = []) {
     const el = document.createElement(tag);
@@ -17,7 +35,6 @@
       if (v === null || v === undefined || v === false) continue;
       if (k === "class") el.className = v;
       else if (k === "text") el.textContent = v;
-      else if (k === "html") el.innerHTML = v;
       else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
       else el.setAttribute(k, v === true ? "" : String(v));
     }
@@ -83,8 +100,8 @@
     } else if (st === "failed") {
       actions.append(iconBtn("refresh", "Retry", async () => {
         try {
-          const retry = await Downloads.createDownload({ source: d.source.url, target: d.target.path, saver: d.saver });
-          retry.start();
+          const retry = await Downloads.createDownload({ source: d.source.url, target: makeUniquePath(d.target.path), saver: d.saver });
+          await retry.start();
           await list.add(retry);
         } catch (e) {
           FlourishUi.showToast(window, { message: "Download could not be retried." });
@@ -109,7 +126,7 @@
           destructive: true,
         });
         if (!ok) return;
-        try { await d.saver.removeData(true); } catch (_) {}
+        try { await d.saver.removeData(true); } catch (e) { FlourishUi.showToast(window, { message: "File could not be deleted; the record was kept." }); return; }
         await removeDownload(d);
       });
       actions.append(del);
@@ -189,11 +206,15 @@
     // Re-key all entries by stable key.
     downloads.clear();
     for (const d of all) downloads.set(key(d), d);
-    list.addView({
+    downloadView = {
       onDownloadAdded(d) { downloads.set(key(d), d); render(); },
       onDownloadChanged(d) { downloads.set(key(d), d); render(); },
       onDownloadRemoved(d) { downloads.delete(key(d)); render(); },
-    });
+    };
+    list.addView(downloadView);
+    window.addEventListener("unload", () => {
+      try { if (list && downloadView) list.removeView(downloadView); } catch (_) {}
+    }, { once: true });
     document.getElementById("fl-download-pills").addEventListener("click", ev => {
       const btn = ev.target.closest(".fl-pill");
       if (!btn) return;

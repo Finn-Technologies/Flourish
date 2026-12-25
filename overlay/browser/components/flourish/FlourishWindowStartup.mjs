@@ -9,6 +9,7 @@ import { FlourishState } from "chrome://browser/content/flourish/FlourishState.s
 import { FlourishLayout, listen as listenLayout } from "chrome://browser/content/flourish/FlourishLayout.sys.mjs";
 import { FlourishChrome } from "chrome://browser/content/flourish/FlourishChrome.sys.mjs";
 import { FlourishNewTab } from "chrome://browser/content/flourish/FlourishNewTab.sys.mjs";
+import { FlourishAboutRouting } from "chrome://browser/content/flourish/FlourishAboutRouting.sys.mjs";
 
 export const HIDDEN_CHROME = [
   { selector: "#fxa-toolbar-menu-button", reason: "Account and Sync button", classification: "Hide" },
@@ -68,6 +69,19 @@ export const FlourishWindowStartup = {
       }
     } catch (_) {}
     let state;
+    const installRouting = () => {
+      try {
+        FlourishAboutRouting.init();
+        FlourishAboutRouting.installNavigationHook(window);
+      } catch (err) {
+        Cu.reportError(`FlourishAboutRouting init failed: ${err}`);
+      }
+    };
+    if (window.gBrowser) {
+      installRouting();
+    } else {
+      window.addEventListener("load", installRouting, { once: true });
+    }
     try {
       state = await FlourishState.init();
     } catch (err) {

@@ -23,8 +23,19 @@ This repository separates licensing obligations by directory:
 
 4. Trademarks:
    - Mozilla and Firefox names, logos, and branding remain trademarks of the
-     Mozilla Foundation and are NOT licensed for redistribution as FinnOS branding.
-   - Before any public release, apply FinnOS/Flourish branding assets and generate
-     a full SBOM / third-party license inventory (Phase 6).
+     Mozilla Foundation. Flourish is not produced or endorsed by Mozilla.
+     Firefox/Mozilla names appear only in licence and attribution texts, the
+     compatibility User-Agent token, and stock diagnostic pages.
 
 5. No Floorp Shared Source License code is included in this repository.
+
+6. Flourish 2.0 chrome:
+   overlay/, native/helpers, launcher changes and generated assets are MIT unless
+   a file or an MPL_FILES/REPLACED_FILES entry says MPL-2.0. Files that replace
+   or modify Firefox files remain MPL-2.0.
+
+7. Bundled separately:
+   uBlock Origin, GPL-3.0-only, unmodified signed XPI under distribution/flourish/,
+   with licence and source text; it is a separate program and is not combined
+   with FinnOS code. Fonts under OFL 1.1 and Hugeicons under MIT are listed in
+   CREDITS and licenses/.

@@ -128,7 +128,7 @@ def main() -> int:
     # Raw-literal checks in overlay CSS outside tokens.css.
     color_re = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(")
     duration_re = re.compile(r"(?<![a-zA-Z0-9-])\d*\.?\d+m?s\b")
-    shadow_re = re.compile(r"box-shadow\s*:\s*(?!none)[^;]+")
+    shadow_re = re.compile(r"box-shadow\s*:\s*([^;]+);")
     radius_re = re.compile(r"border-radius\s*:\s*([^;]+);")
     for path in sorted(OVERLAY.rglob("*.css")):
         if path == TOKENS_CSS:
@@ -146,7 +146,7 @@ def main() -> int:
             # Filter out selectors/identifiers ending in ms (e.g. .items)
             dur_hits = [h for h in dur_hits if re.match(r"^\d", h)]
         check(not dur_hits, f"no raw duration literal in {rel}" + (f" ({dur_hits[:3]})" if dur_hits else ""))
-        shadow_hits = [m.group(0) for m in shadow_re.finditer(text) if "var(" not in m.group(0) and re.search(r"\d", m.group(0))]
+        shadow_hits = [m.group(0) for m in shadow_re.finditer(text) if not m.group(1).strip().startswith(("none", "0")) and "var(" not in m.group(1)]
         check(not shadow_hits, f"no raw shadow literal in {rel}")
         bad_radius = [m.group(1).strip() for m in radius_re.finditer(text) if re.search(r"\d+px", m.group(1)) and "var(" not in m.group(1)]
         check(not bad_radius, f"radius values use tokens in {rel}" + (f" ({bad_radius[:3]})" if bad_radius else ""))

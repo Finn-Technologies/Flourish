@@ -5,7 +5,7 @@
   "coexistsWith": "Elaris",
   "license": "MIT",
   "strategy": "minimal-standard-interfaces",
-  "sourcePatchesRequired": 0,
+  "sourcePatchesRequired": 3,
   "interfaces": {
     "uiStyling": "userChrome.css + FinnOS CSS custom properties (toolkit.legacyUserProfileCustomizations.stylesheets)",
     "configuration": "policies.json + user.js prefs (documented Mozilla interfaces)",

@@ -98,12 +98,12 @@ export function buildAppMenuItems(win) {
   const layout = state.layout;
   const open = (kind, params) => () => openWindow(win, kind, params);
   const items = [
-    { type: "item", id: "new-tab", label: "New tab", icon: ICONS.plus, shortcut: shortcuts.newTab || "Ctrl+T", onActivate: () => win.BrowserCommands ? win.BrowserCommands.tabNew() : win.gBrowser.addTab("about:blank") },
+    { type: "item", id: "new-tab", label: "New tab", icon: ICONS.plus, shortcut: shortcuts.newTab || "Ctrl+T", onActivate: () => win.BrowserCommands ? win.BrowserCommands.openTab() : win.gBrowser.addTab("about:blank") },
     { type: "item", id: "new-window", label: "New window", icon: ICONS.window, shortcut: shortcuts.newWindow || "Ctrl+N", onActivate: () => OpenBrowserWindow() },
     { type: "item", id: "new-private-window", label: "New private window", icon: ICONS.window, shortcut: shortcuts.newPrivateWindow || "Ctrl+Shift+P", onActivate: () => OpenBrowserWindow({ private: true }) },
     { type: "separator" },
-    { type: "item", id: "bookmarks", label: "Bookmarks", icon: ICONS.bookmarks, onActivate: () => win.PlacesCommand?.(win) },
-    { type: "item", id: "history", label: "History", icon: ICONS.history, onActivate: () => win.PlacesCommand?.(win) },
+    { type: "item", id: "bookmarks", label: "Bookmarks", icon: ICONS.bookmarks, onActivate: () => { try { win.PlacesCommandHook?.showPlacesOrganizer("BookmarksToolbar"); } catch (_) {} } },
+    { type: "item", id: "history", label: "History", icon: ICONS.history, onActivate: () => { try { win.gBrowser.addTab("about:history", { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() }); } catch (_) { try { win.gBrowser.addTab("about:history"); } catch (_) {} } } },
     { type: "item", id: "downloads", label: "Downloads", icon: ICONS.download, shortcut: shortcuts.openDownloads || "Ctrl+J", onActivate: open("downloads") },
     { type: "item", id: "extensions", label: "Extensions", icon: ICONS.extensions, onActivate: open("extensions") },
     { type: "item", id: "store", label: "Extension Store", icon: ICONS.store, onActivate: open("store") },
@@ -200,8 +200,18 @@ export function injectToolbar(win) {
           type: "item",
           id: `space-${s.id}`,
           label: s.name,
-          checked: i === 0,
-          onActivate: () => {},
+          checked: (s.id || s.name) === (state.activeSpace || (spaces[0] && (spaces[0].id || spaces[0].name))),
+          onActivate: () => {
+            try {
+              FlourishState.update(draft => {
+                draft.activeSpace = s.id || s.name;
+                for (const sp of draft.spaces || []) {
+                  sp.active = (sp.id || sp.name) === (s.id || s.name);
+                }
+              });
+              FlourishUi.showToast(win, { message: `Space: ${s.name}` });
+            } catch (_) {}
+          },
         });
       });
       FlourishUi.openMenu(win, anchor, items, { id: "fl-spaces-menu" });
@@ -226,14 +236,25 @@ export function injectSidebarExtras(win) {
   const space = state.spaces && state.spaces.length ? state.spaces[0] : { name: "Personal", color: "none" };
   const spaceBtn = doc.createElementNS(HTML_NS, "button");
   spaceBtn.className = "fl-sidebar-row fl-space-switcher";
-  spaceBtn.innerHTML = `<span class="fl-space-dot fl-space-${space.color || "none"}"></span><span class="fl-sidebar-row-label">${space.name}</span>`;
+  const dot = doc.createElementNS(HTML_NS, "span");
+  dot.className = `fl-space-dot fl-space-${space.color || "none"}`;
+  const spaceLabel = doc.createElementNS(HTML_NS, "span");
+  spaceLabel.className = "fl-sidebar-row-label";
+  spaceLabel.textContent = space.name || "Personal";
+  spaceBtn.append(dot, spaceLabel);
   spaceBtn.addEventListener("click", () => {
     FlourishUi.openMenu(win, spaceBtn, [{ type: "header", label: "Spaces" }, { type: "item", label: space.name, checked: true }], { id: "fl-spaces-menu" });
   });
   header.appendChild(spaceBtn);
   const tabsRow = doc.createElementNS(HTML_NS, "button");
   tabsRow.className = "fl-sidebar-row fl-tabs-search-row";
-  tabsRow.innerHTML = `<span class="fl-sidebar-icon">${ICONS.search}</span><span class="fl-sidebar-row-label">Tabs</span>`;
+  const tabsIcon = doc.createElementNS(HTML_NS, "span");
+  tabsIcon.className = "fl-sidebar-icon";
+  tabsIcon.innerHTML = ICONS.search;
+  const tabsLabel = doc.createElementNS(HTML_NS, "span");
+  tabsLabel.className = "fl-sidebar-row-label";
+  tabsLabel.textContent = "Tabs";
+  tabsRow.append(tabsIcon, tabsLabel);
   header.appendChild(tabsRow);
   sidebarMain.insertBefore(header, sidebarMain.firstChild);
 }
