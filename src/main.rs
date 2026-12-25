@@ -300,7 +300,10 @@ fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io:
     )?;
 
     // Keep the pinned runtime's distribution policies in sync with bridge/policies.json.
-    let rt_dir = root.join(".runtime").join(arch_dir()).join("firefox");
+    let rt_dir = runtime_bin(&root)
+        .parent()
+        .map(|p| p.to_path_buf())
+        .unwrap_or_else(|| root.join(".runtime").join(arch_dir()).join("firefox"));
     if rt_dir.is_dir() {
         let pol_src = root.join("bridge").join("policies.json");
         if pol_src.is_file() {
@@ -310,6 +313,31 @@ fn sync_profile(root: &Path, profile_dir: &Path, layout: LayoutMode) -> std::io:
         }
     }
     Ok(())
+}
+
+/// Resolve the Gecko runtime binary: the Quiet Glass artifact tree
+/// (`.runtime/<arch>/flourish/flourish`) first, then the legacy tree.
+fn runtime_bin(root: &std::path::Path) -> std::path::PathBuf {
+    let base = root.join(".runtime").join(arch_dir());
+    let flourish = base.join("flourish").join("flourish");
+    if flourish.is_file() {
+        return flourish;
+    }
+    let legacy = base.join("firefox").join("firefox");
+    if legacy.is_file() {
+        return legacy;
+    }
+    flourish
+}
+
+fn runtime_bin_from_dirs(flourish_exists: bool, legacy_exists: bool) -> &'static str {
+    if flourish_exists {
+        "flourish/flourish"
+    } else if legacy_exists {
+        "firefox/firefox"
+    } else {
+        "flourish/flourish"
+    }
 }
 
 fn print_help() {
@@ -605,11 +633,7 @@ fn main() -> ExitCode {
     }
 
     let profile_dir = profile_override.unwrap_or_else(|| root.join(".profile-dev"));
-    let runtime_bin = root
-        .join(".runtime")
-        .join(arch_dir())
-        .join("firefox")
-        .join("firefox");
+    let runtime_bin = runtime_bin(&root);
 
     if let Err(err) = sync_profile(&root, &profile_dir, layout) {
         eprintln!("error syncing profile {}: {err}", profile_dir.display());
@@ -702,6 +726,15 @@ mod tests {
             "finnos-integration@finn-os.org",
             "--parent-window=42"
         ])));
+    }
+
+
+    #[test]
+    fn resolves_runtime_lookup_order() {
+        assert_eq!(runtime_bin_from_dirs(true, true), "flourish/flourish");
+        assert_eq!(runtime_bin_from_dirs(true, false), "flourish/flourish");
+        assert_eq!(runtime_bin_from_dirs(false, true), "firefox/firefox");
+        assert_eq!(runtime_bin_from_dirs(false, false), "flourish/flourish");
     }
 
     #[test]

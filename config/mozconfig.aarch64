@@ -11,6 +11,7 @@ ac_add_options --disable-debug
 ac_add_options --disable-tests
 ac_add_options --disable-crashreporter
 ac_add_options --disable-updater
+ac_add_options --with-branding=browser/branding/unofficial
 ac_add_options --with-app-name=flourish
 ac_add_options --with-app-basename=Flourish
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-aarch64-linux

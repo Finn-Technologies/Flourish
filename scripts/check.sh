@@ -135,16 +135,18 @@ fi
 # 9. Optional local runtime check (does not fail if not fetched yet)
 HOST_ARCH="$(uname -m)"
 [[ "$HOST_ARCH" == "arm64" ]] && HOST_ARCH="aarch64"
-if [[ -x "$ROOT/.runtime/$HOST_ARCH/firefox/firefox" ]]; then
+RUNTIME_CHECK_BIN="$ROOT/.runtime/$HOST_ARCH/flourish/flourish"
+if [[ ! -x "$RUNTIME_CHECK_BIN" ]]; then RUNTIME_CHECK_BIN="$ROOT/.runtime/$HOST_ARCH/firefox/firefox"; fi
+if [[ -x "$RUNTIME_CHECK_BIN" ]]; then
   pass "fetched runtime executable ($HOST_ARCH)"
-  VER="$("$ROOT/.runtime/$HOST_ARCH/firefox/firefox" --version 2>/dev/null || true)"
+  VER="$("$RUNTIME_CHECK_BIN" --version 2>/dev/null || true)"
   LOCK_VER="$(jq -r '.upstream.version' "$ROOT/upstream/runtime.lock.json")"
   if [[ "$VER" == *"$LOCK_VER"* ]]; then
     pass "runtime version matches lockfile ($VER)"
   else
     fail "runtime version mismatch: got '$VER', expected '$LOCK_VER'"
   fi
-  DIST_POLICY="$ROOT/.runtime/$HOST_ARCH/firefox/distribution/policies.json"
+  DIST_POLICY="$(dirname "$RUNTIME_CHECK_BIN")/distribution/policies.json"
   if [[ -f "$DIST_POLICY" ]] && cmp -s "$ROOT/bridge/policies.json" "$DIST_POLICY"; then
     pass "runtime distribution/policies.json matches bridge/policies.json"
   else

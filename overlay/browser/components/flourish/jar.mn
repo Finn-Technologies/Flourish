@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The FinnOS contributors
+
+browser.jar:
+  content/browser/flourish/tokens.css (content/tokens.css)
+  content/browser/flourish/fonts/FixelDisplay-Regular.woff2 (content/fonts/FixelDisplay-Regular.woff2)
+  content/browser/flourish/fonts/FixelDisplay-Medium.woff2 (content/fonts/FixelDisplay-Medium.woff2)
+  content/browser/flourish/FlourishWindowStartup.mjs (FlourishWindowStartup.mjs)
+  content/browser/flourish/locales/en-US/flourish.ftl (locales/en-US/flourish.ftl)

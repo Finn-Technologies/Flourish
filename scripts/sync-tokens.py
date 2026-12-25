@@ -26,7 +26,9 @@ LIGHT_CSS = ROOT / "ui" / "tokens-light.css"
 DARK_CSS = ROOT / "ui" / "tokens-dark.css"
 
 HEADER = """/*
- * Flourish Quiet Glass Design Tokens (MPL-2.0)
+ * SPDX-License-Identifier: MIT
+ * Copyright (c) 2026 The FinnOS contributors
+ * Flourish Quiet Glass Design Tokens
  * GENERATED FILE: do not edit by hand.
  * Source: design/tokens.json (DESIGN.md sections 2 to 5)
  * Regenerate: python3 scripts/sync-tokens.py

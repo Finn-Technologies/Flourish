@@ -5,7 +5,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ARCH="$(uname -m)"
 [[ "$ARCH" == "arm64" ]] && ARCH="aarch64"
 
-RUNTIME_BIN="$ROOT/.runtime/$ARCH/firefox/firefox"
+RUNTIME_BIN="$ROOT/.runtime/$ARCH/flourish/flourish"
+if [[ ! -x "$RUNTIME_BIN" && -x "$ROOT/.runtime/$ARCH/firefox/firefox" ]]; then
+  RUNTIME_BIN="$ROOT/.runtime/$ARCH/firefox/firefox"
+fi
 PROFILE_DIR="$ROOT/.profile-dev"
 HEADLESS=0
 SMOKE_URL=""

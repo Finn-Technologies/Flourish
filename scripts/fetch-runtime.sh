@@ -36,7 +36,7 @@ fi
 # Mozilla's prebuilt binary (which does not carry the branding patches).
 HOST_ARCH="$(uname -m)"
 [[ "$HOST_ARCH" == "arm64" ]] && HOST_ARCH="aarch64"
-ARTIFACT_BIN="$ROOT/upstream/firefox-source/obj-artifact/dist/bin/firefox"
+ARTIFACT_BIN="$ROOT/upstream/firefox-source/obj-artifact/dist/bin/flourish"
 if [[ "$FROM_ARTIFACT" -eq 1 || ( -x "$ARTIFACT_BIN" && "$ARCH" == "$HOST_ARCH" ) ]]; then
   exec "$ROOT/scripts/deploy-artifact-runtime.sh" "$ARCH"
 fi

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The FinnOS contributors
+
+JAR_MANIFESTS += ["jar.mn"]

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Files under overlay/ that intentionally overwrite a stock Firefox file.
+# Format: <path relative to source root> <base blob sha> <reason>
+# Empty at 12.5. Branding replacements are listed in 12.18.
