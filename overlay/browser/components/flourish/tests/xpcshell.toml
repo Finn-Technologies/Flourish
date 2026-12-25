@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The FinnOS contributors
+
+[DEFAULT]
+support-files = []
+
+["test_flourishState.js"]
