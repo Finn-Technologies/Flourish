@@ -1,4 +1,4 @@
-/* Flourish (FinnOS Browser) — Calm Connection Error Pages (MIT)
+/* Flourish (FinnOS Browser) - Calm Connection Error Pages (MIT)
  * Restrained left-aligned Safari/Linear-style layout. Zero glow, zero card boxes. */
 
 * {
@@ -238,7 +238,7 @@ body[data-severity="danger"] {
   overflow-wrap: anywhere;
 }
 
-/* Preview switcher — hidden unless ?preview=1 */
+/* Preview switcher - hidden unless ?preview=1 */
 .er-switcher {
   display: flex;
   flex-wrap: wrap;

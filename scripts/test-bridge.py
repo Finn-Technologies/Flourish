@@ -630,6 +630,27 @@ def main() -> int:
             classic["layout"] == "classic" and classic["revamp"] is False and classic["vt"] is False,
             repr(classic),
         )
+
+        # Classic horizontal tabs: pinned tabs must stay compact at the start.
+        pinned = client.cmd(
+            "WebDriver:ExecuteScript",
+            {
+                "script": r"""
+                    const t = gBrowser.addTrustedTab("data:text/plain,finnos-pin-check");
+                    gBrowser.pinTab(t);
+                    const r = t.getBoundingClientRect();
+                    const info = { width: Math.round(r.width), height: Math.round(r.height), pinned: t.pinned };
+                    gBrowser.removeTab(t);
+                    return info;
+                """,
+                "args": [],
+            },
+        )["value"]
+        check(
+            "Classic pinned tab stays compact (width <= 40px)",
+            pinned["pinned"] is True and pinned["width"] <= 40 and pinned["height"] >= 30,
+            repr(pinned),
+        )
     finally:
         if client is not None:
             client.close()

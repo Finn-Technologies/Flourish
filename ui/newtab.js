@@ -1,4 +1,4 @@
-/* Flourish (FinnOS Browser) — Minimal New Tab + Flowing Contour Canvas (MIT)
+/* Flourish (FinnOS Browser) - Minimal New Tab + Flowing Contour Canvas (MIT)
  * Search engine comes strictly from Settings -> Search (flourish.settings.v2).
  * Zero telemetry, zero external requests, pauses on hidden tabs & reduced motion. */
 (() => {
@@ -14,7 +14,7 @@
     { label: "FinnOS", url: "https://finn-os.org/" },
   ];
 
-  // Must stay in sync with the engines shipped in the Firefox runtime.
+  // Must stay in sync with the engines shipped in the browser runtime.
   const ENGINES = {
     ddg: { name: "DuckDuckGo", tpl: (q) => `https://duckduckgo.com/?q=${encodeURIComponent(q)}` },
     google: { name: "Google", tpl: (q) => `https://www.google.com/search?q=${encodeURIComponent(q)}` },
@@ -117,8 +117,10 @@
 
   function renderFavorites() {
     const grid = document.getElementById("nt-grid");
+    const emptyEl = document.getElementById("nt-fav-empty");
     if (!grid) return;
     grid.textContent = "";
+    if (emptyEl) emptyEl.hidden = favorites.length > 0;
     favorites.slice(0, MAX_CUSTOM_PINS).forEach((item, idx) => {
       const validUrl = safeHttpUrl(item.url);
       if (!validUrl) return;
@@ -171,6 +173,7 @@
     if (!ctx) return;
 
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const settingsReduced = () => document.documentElement.dataset.motion === "reduced";
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -248,12 +251,26 @@
     }
 
     function tick() {
+      if (settingsReduced()) {
+        drawFrame();
+        rafId = 0;
+        return;
+      }
       pointerX += (targetX - pointerX) * 0.04;
       pointerY += (targetY - pointerY) * 0.04;
       t += 0.012;
       drawFrame();
       rafId = requestAnimationFrame(tick);
     }
+    window.addEventListener("flourish-theme-change", () => {
+      drawFrame();
+      if (settingsReduced()) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!reduce && !rafId && !document.hidden) {
+        rafId = requestAnimationFrame(tick);
+      }
+    });
 
     resize();
     drawFrame();
@@ -273,11 +290,11 @@
         if (document.hidden) {
           cancelAnimationFrame(rafId);
         } else {
-          rafId = requestAnimationFrame(tick);
+          if (!settingsReduced()) rafId = requestAnimationFrame(tick);
         }
       });
 
-      rafId = requestAnimationFrame(tick);
+      if (!settingsReduced()) rafId = requestAnimationFrame(tick);
     }
   }
 
@@ -301,8 +318,7 @@
 
   window.addEventListener("storage", (ev) => {
     if (ev.key === "flourish.settings.v2" || ev.key === "flourish.newtab.engine.v1") {
-      syncPlaceholder();
-      window.FlourishTheme?.applyTheme?.();
+      refreshTheme();
     }
   });
 
@@ -373,14 +389,20 @@
     });
   }
 
-  // Respect Settings -> Home toggles
-  try {
-    const cfg = window.FlourishTheme?.loadSettings?.() || {};
+  // Respect Settings -> Home toggles and re-apply them when another page changes Settings.
+  function applyVisibility(cfg) {
     const clockEl = document.getElementById("nt-clock");
     const favSection = document.getElementById("nt-favorites");
-    if (clockEl && cfg.showClock === false) clockEl.hidden = true;
-    if (favSection && cfg.showFavorites === false) favSection.hidden = true;
-  } catch (_) {}
+    if (clockEl) clockEl.hidden = cfg.showClock === false;
+    if (favSection) favSection.hidden = cfg.showFavorites === false;
+  }
+  function refreshTheme() {
+    const cfg = window.FlourishTheme?.loadSettings?.() || {};
+    applyVisibility(cfg);
+    syncPlaceholder();
+    window.FlourishTheme?.applyTheme?.(cfg);
+  }
+  refreshTheme();
 
   // The clock shows minutes, so wake exactly at the next minute boundary
   // instead of polling four times a minute. A hidden tab catches up on return.

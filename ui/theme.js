@@ -1,4 +1,4 @@
-/* Flourish (FinnOS Browser) — Shared Live Theme & Custom Color Engine (MIT)
+/* Flourish (FinnOS Browser) - Shared Live Theme & Custom Color Engine (MIT)
  * Applies saved Flourish Settings (custom accent, tint, scheme, radius,
  * density, and motion preference) across every internal Flourish page. */
 (() => {
@@ -12,7 +12,7 @@
     tint: "#0066DB",
     tintStrength: 0,           // 0..18 subtle ambient frame tint
     radius: 10,                // 4..18 px
-    frameGap: 8,               // 0..16 px (Zen framed sheet)
+    frameGap: 8,               // 0..16 px (framed content sheet)
     density: "comfortable",    // "compact" | "comfortable" | "spacious"
     fontScale: 100,            // 90..115 %
     smoothMotion: true,
@@ -138,7 +138,7 @@
     root.style.setProperty("--nt-accent-ink", accentText);
     root.style.setProperty("--dl-accent-ink", accentText);
 
-    // Optional subtle Zen-style surface tint (very restrained, never neon slop)
+    // Optional subtle surface tint (very restrained)
     const strength = Math.max(0, Math.min(18, Number(cfg.tintStrength) || 0)) / 100;
     if (strength > 0) {
       const basePaper = dark ? { r: 11, g: 13, b: 18 } : { r: 251, g: 251, b: 253 };
@@ -157,6 +157,7 @@
     root.style.setProperty("--fl-ui-radius", `${r}px`);
     root.style.setProperty("--fl-frame-gap", `${Math.max(0, Math.min(16, Number(cfg.frameGap) || 8))}px`);
     root.style.fontSize = `${Math.max(90, Math.min(115, Number(cfg.fontScale) || 100))}%`;
+    try { window.dispatchEvent(new CustomEvent("flourish-theme-change")); } catch (_) {}
   }
 
   window.FlourishTheme = { STORE_KEY, DEFAULTS, loadSettings, applyTheme };

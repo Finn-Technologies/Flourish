@@ -1,4 +1,4 @@
-/* Flourish (FinnOS Browser) — Full Settings Logic + Live Theme + user.js Export (MIT) */
+/* Flourish (FinnOS Browser) - Full Settings Logic + Live Theme + user.js Export (MIT) */
 (() => {
   "use strict";
 
@@ -27,7 +27,7 @@
     suggestBookmarks: true,
     suggestOpenTabs: true,
     trimUrls: true,
-    // Appearance & Zen
+    // Appearance & window
     layout: "classic",
     scheme: "system",
     accent: "#0066DB",
@@ -229,7 +229,9 @@
 
     // Accent swatches & pickers
     document.querySelectorAll(".st-swatch[data-color]").forEach((sw) => {
-      sw.classList.toggle("is-active", sw.dataset.color.toUpperCase() === (state.accent || "").toUpperCase());
+      const active = sw.dataset.color.toUpperCase() === (state.accent || "").toUpperCase();
+      sw.classList.toggle("is-active", active);
+      sw.setAttribute("aria-pressed", active ? "true" : "false");
     });
     const accentPicker = document.getElementById("st-accent-picker");
     if (accentPicker) accentPicker.value = state.accent;
@@ -247,8 +249,6 @@
       btn.classList.toggle("is-selected", on);
       btn.setAttribute("aria-checked", on ? "true" : "false");
     });
-    const cmdEl = document.getElementById("st-layout-cmd");
-    if (cmdEl) cmdEl.textContent = `flourish-launcher --set-layout ${state.layout}`;
   }
 
   document.querySelectorAll(".st-switch[data-key]").forEach((sw) => {
@@ -352,17 +352,7 @@
     });
   });
 
-  document.getElementById("st-copy-layout")?.addEventListener("click", async () => {
-    const text = `flourish-launcher --set-layout ${state.layout}`;
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast("Command copied");
-    } catch (_) {
-      showToast(text);
-    }
-  });
-
-  // Real Gecko user.js exporter
+  // Real user.js exporter
   function buildUserJs() {
     const dohMap = { default: 2, increased: 3, off: 5 };
     const autoplayMap = { "block-audio": 1, "block-all": 5, allow: 0 };
@@ -508,6 +498,55 @@
     sampleLink.addEventListener("mouseenter", () => previewCard.classList.add("is-open"));
   }
 
+  // Give selects, inputs, and ranges an accessible name from their visible row label.
+  function labelControls() {
+    document.querySelectorAll(".st-row").forEach((row) => {
+      const label = row.querySelector(".st-row-label");
+      if (!label) return;
+      const name = label.textContent.trim();
+      row.querySelectorAll("select, input.st-input, input[type='range'], input[type='color']").forEach((control) => {
+        if (!control.getAttribute("aria-label") && !control.labels?.length) {
+          control.setAttribute("aria-label", name);
+        }
+      });
+    });
+    document.querySelectorAll(".st-swatch").forEach((sw) => {
+      sw.setAttribute("aria-pressed", sw.classList.contains("is-active") ? "true" : "false");
+    });
+  }
+
+  // Arrow-key navigation inside the settings category list.
+  const navList = document.getElementById("st-nav-list");
+  navList?.addEventListener("keydown", (ev) => {
+    if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(ev.key)) return;
+    const visible = navItems.filter((b) => !b.hidden);
+    const idx = visible.indexOf(document.activeElement);
+    if (idx < 0) return;
+    ev.preventDefault();
+    let nextIdx = idx;
+    if (ev.key === "ArrowUp") nextIdx = (idx - 1 + visible.length) % visible.length;
+    if (ev.key === "ArrowDown") nextIdx = (idx + 1) % visible.length;
+    if (ev.key === "Home") nextIdx = 0;
+    if (ev.key === "End") nextIdx = visible.length - 1;
+    const next = visible[nextIdx];
+    next.focus();
+    activatePane(next.dataset.pane);
+    history.replaceState(null, "", `#${next.dataset.pane}`);
+  });
+
+  // Arrow-key navigation in the layout radio group.
+  document.querySelectorAll('.st-layout-picker [role="radio"]').forEach((btn, index, group) => {
+    btn.addEventListener("keydown", (ev) => {
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(ev.key)) return;
+      ev.preventDefault();
+      const step = ev.key === "ArrowRight" || ev.key === "ArrowDown" ? 1 : -1;
+      const next = group[(index + step + group.length) % group.length];
+      next.focus();
+      next.click();
+    });
+  });
+
   hydrateControls();
+  labelControls();
   if (window.FlourishTheme) window.FlourishTheme.applyTheme(state);
 })();

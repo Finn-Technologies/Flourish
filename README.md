@@ -6,8 +6,8 @@ Flourish runs the FinnOS browser UI on a reproducible **Mozilla Firefox / Gecko*
 
 ## What is implemented
 
-- **Own browser chrome:** Classic (horizontal) and Sidebar (vertical) layouts over one Gecko `gBrowser`, native Split View, native link preview (AI key points blocked), Flourish-styled toolbar, URL bar and menus.
-- **Own internal pages:** Calm New Tab with a flowing contour-line canvas and no search-engine picker, 10-state error pages, onboarding with real layout switching, downloads preview, and a full Flourish Settings UI (11 searchable panes, custom colors, Zen-style frame gap / radius / tint / density / font scale / compact mode, `flourish-user.js` export).
+- **Own browser chrome:** Classic (horizontal) and Sidebar (vertical) layouts over one Gecko `gBrowser`, compact pinned tabs and a calm horizontal tab strip, native Split View, native link preview (AI key points blocked), Flourish-styled toolbar, URL bar and menus.
+- **Own internal pages:** Calm New Tab with a flowing contour-line canvas and no search-engine picker, 10-state error pages, onboarding with real layout switching, downloads preview, and a full Flourish Settings UI (11 searchable panes, custom colors, frame gap / radius / tint / density / font scale / compact mode, `user.js` export). Internal surfaces that remain engine-native are restyled and de-branded with Flourish wording and marks.
 - **Live Settings bridge:** internal pages send messages through `ui/ipc.js` to the Layer B autoconfig bridge (`bridge/flourish.cfg`), which applies theme/layout prefs to chrome and sets the real default search engine (`DuckDuckGo`, `Google`, `Bing`, `Wikipedia`) via `SearchService`.
 - **Phase 5 system integration:** pure-Rust `flourish-launcher` with profile sync, `--system-check`, desktop entry + icon + Native Messaging installer, and a framed-stdio Native Messaging host.
 
@@ -39,7 +39,8 @@ For headless and automated bridge verification:
 ```sh
 ./scripts/run-dev.sh --smoke-test           # Headless screenshot into .cache/smoke.png
 ./scripts/run-dev.sh --dump-bridge-check    # Live Marionette chrome-context bridge verification
-python3 ./scripts/test-bridge.py            # 47 live Marionette checks
+python3 ./scripts/test-bridge.py            # 48 live Marionette bridge checks
+python3 ./scripts/test-ui.py                # 23 interactive own-page checks
 cargo test --offline                        # 14 launcher unit tests
 ./scripts/install-desktop.sh --dry-run      # Preview user-level desktop + native-host install
 ./scripts/build-artifact.sh --verify-lock   # Verifies pinned Firefox source archive metadata

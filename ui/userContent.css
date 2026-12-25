@@ -1,5 +1,5 @@
 /*
- * Flourish (FinnOS Browser) — De-branded Internal Content Surfaces (MIT)
+ * Flourish (FinnOS Browser) - De-branded Internal Content Surfaces (MIT)
  * Version: 0.9.2
  *
  * Scoped strictly to internal browser pages (about:newtab, about:home,
@@ -89,7 +89,7 @@
   }
 }
 
-/* Error pages — calm Flourish surface */
+/* Error pages - calm Flourish surface */
 @-moz-document url-prefix("about:neterror"), url-prefix("about:certerror") {
   body {
     background-color: var(--finn-paper) !important;
@@ -102,7 +102,7 @@
   }
 }
 
-/* Preferences — aggressive Flourish de-branding & token override
+/* Preferences - aggressive Flourish de-branding & token override
  * Strips Firefox purple accents, Account/Sync, default-browser fox banner,
  * AI controls, Labs, and More from Mozilla in Firefox 162.0.2. */
 @-moz-document url-prefix("about:preferences") {
@@ -264,5 +264,248 @@
       transition-duration: 0.01ms !important;
       transform: none !important;
     }
+  }
+}
+
+/* ---- Flourish de-branding for remaining internal surfaces ---------------- */
+/* These rules replace visible Firefox/Mozilla wording and mascots on pages
+ * that remain reachable from Advanced engine settings, Passwords, Extensions
+ * and Private Browsing. Selector-level styling stays outside upstream files. */
+
+@-moz-document url-prefix("about:addons") {
+  [data-l10n-id="addons-settings-button"] {
+    font-size: 0 !important;
+  }
+
+  [data-l10n-id="addons-settings-button"]::after {
+    content: "Settings";
+    font-size: 13px !important;
+  }
+
+  h1.header-name[data-l10n-id="discover-heading"] {
+    font-size: 0 !important;
+  }
+
+  h1.header-name[data-l10n-id="discover-heading"]::after {
+    content: "Make Flourish yours";
+    display: inline-block;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em;
+    color: var(--finn-ink) !important;
+  }
+
+  [data-l10n-id="discopane-intro3"] {
+    font-size: 0 !important;
+  }
+
+  [data-l10n-id="discopane-intro3"]::before {
+    content: "Extensions and themes let you add features to Flourish. They can improve privacy, productivity, media and how the browser works. These add-ons are developed by third parties.";
+    display: block;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    color: var(--finn-ink) !important;
+  }
+
+  discovery-pane h2.heading {
+    font-size: 0 !important;
+  }
+
+  discovery-pane h2.heading::after {
+    content: "Add tools to Flourish";
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: var(--finn-ink) !important;
+  }
+
+  .fox,
+  .fox-image,
+  .discopane-intro-image,
+  .addon-discovery-card img,
+  img[src*="fox"] {
+    display: none !important;
+  }
+}
+
+@-moz-document url-prefix("about:logins") {
+  login-intro,
+  .no-logins-content .illustration,
+  img[src*="cpm-fox"],
+  img[src*="fox"] {
+    display: none !important;
+  }
+
+  login-list::after {
+    content: "Saved passwords will appear here and stay on this device.";
+    display: block;
+    padding: 12px 16px;
+    color: var(--finn-mute);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+}
+
+@-moz-document url-prefix("about:protections") {
+  .banner-wrapper,
+  .vpn-banner,
+  .vpn-card,
+  #vpn-banner-link,
+  #get-vpn-link,
+  #mobile-app-links,
+  .mobile-app-icon,
+  img[src*="vpn.svg"] {
+    display: none !important;
+  }
+
+  #report-summary,
+  #etp-card-content,
+  #graph-week-summary,
+  #private-window-message,
+  [data-l10n-id="privacy-metrics-empty"],
+  [data-l10n-id="passwords-header-content"] {
+    font-size: 0 !important;
+  }
+
+  #report-summary::after {
+    content: "Flourish protects your privacy while you browse. This summary shows the protections active in this profile.";
+    display: block;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: var(--finn-ink) !important;
+  }
+
+  #etp-card-content::after {
+    content: "Flourish stops companies from following you around the web.";
+    display: block;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+
+  #graph-week-summary::after {
+    content: "Flourish blocked 0 trackers over the past week";
+    display: block;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--finn-ink) !important;
+  }
+
+  #private-window-message::after {
+    content: "Flourish continues to block trackers in private windows, but does not keep a record of what was blocked.";
+    display: block;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+
+  [data-l10n-id="privacy-metrics-empty"]::after {
+    content: "No trackers blocked this week. Flourish protects you from these threats as you browse.";
+    display: inline;
+    font-size: 13px !important;
+  }
+
+  [data-l10n-id="passwords-header-content"]::after {
+    content: "Flourish securely stores your passwords in your browser.";
+    display: inline;
+    font-size: 13px !important;
+  }
+
+  img[src*="logos/monitor.svg"],
+  img[src*="logos/lockwise.svg"],
+  img[src*="logos/tracking-protection"] {
+    content: url("brand/flourish-mark.svg") !important;
+    width: 28px !important;
+    height: 28px !important;
+    object-fit: contain !important;
+  }
+}
+
+@-moz-document url-prefix("about:privatebrowsing") {
+  html,
+  body {
+    background-color: var(--finn-paper) !important;
+    color: var(--finn-ink) !important;
+    font-family: var(--finn-font-family) !important;
+  }
+
+  .logo,
+  .wordmark,
+  .private-browsing-logo,
+  .logo-and-wordmark {
+    background-image: none !important;
+    display: none !important;
+  }
+
+  [data-l10n-id="about-private-browsing-nova-info-subheader2"] {
+    font-size: 0 !important;
+  }
+
+  [data-l10n-id="about-private-browsing-nova-info-subheader2"]::after {
+    content: "Flourish clears every search and sign-in when you close all private windows. Built-in protections block trackers here too.";
+    display: block;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: var(--finn-dim) !important;
+  }
+
+  [data-l10n-id="about-private-browsing-felt-privacy-v1-info-body"] {
+    font-size: 0 !important;
+  }
+
+  [data-l10n-id="about-private-browsing-felt-privacy-v1-info-body"]::after {
+    content: "Flourish deletes your cookies, history, and site data when you close all private windows.";
+    display: block;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  button,
+  .primary,
+  .private-browsing-button {
+    background-color: var(--finn-accent) !important;
+    border-color: var(--finn-accent) !important;
+    color: var(--fl-on-accent, #ffffff) !important;
+    border-radius: 8px !important;
+    font-family: var(--finn-font-family) !important;
+  }
+}
+
+@-moz-document url-prefix("about:") {
+  img[src*="firefox"],
+  img[src*="mozilla"],
+  img[src*="fox"],
+  img[src*="branding/content/about-logo"] {
+    display: none !important;
+  }
+}
+
+/* Hides shadow-hosted Firefox promo/account components without touching upstream files */
+@-moz-document url-prefix("about:addons") {
+  addons-promo,
+  #preferencesButton {
+    display: none !important;
+  }
+}
+
+@-moz-document url-prefix("about:logins") {
+  fxaccounts-button {
+    display: none !important;
+  }
+}
+
+@-moz-document url-prefix("about:preferences") {
+  moz-page-nav {
+    --page-nav-heading-logo-size: 0px !important;
+  }
+
+  #category-about-firefox,
+  #category-experimental,
+  #helpButton,
+  #paneAbout {
+    display: none !important;
+  }
+}
+
+@-moz-document url-prefix("about:addons") {
+  moz-page-nav {
+    --page-nav-heading-logo-size: 0px !important;
   }
 }

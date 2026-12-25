@@ -83,6 +83,29 @@ else
   pass "no Floorp Shared Source code in bridge/ui/patches"
 fi
 
+# 6b. UI copy hygiene: no em dash in own pages and no visible engine branding
+if grep -nE "—" "$ROOT"/ui/*.html "$ROOT"/ui/*.js >/dev/null 2>&1; then
+  fail "em dash found in ui HTML/JS"
+else
+  pass "no em dash in ui HTML/JS"
+fi
+if grep -nE "Firefox|Mozilla" "$ROOT"/ui/*.html "$ROOT"/ui/*.js >/dev/null 2>&1; then
+  fail "engine branding found in ui HTML/JS"
+else
+  pass "no Firefox/Mozilla branding in ui HTML/JS"
+fi
+# Required icon assets must be present for chrome masks and page masks.
+missing_icon=0
+for icon in arrow-left arrow-right download globe lock menu plus refresh search settings sidebar-toggle x; do
+  if [[ ! -f "$ROOT/ui/icons/$icon.svg" ]]; then
+    fail "missing icon: ui/icons/$icon.svg"
+    missing_icon=1
+  fi
+done
+if [[ "$missing_icon" -eq 0 ]]; then
+  pass "all chrome icon assets present"
+fi
+
 # 7. Check Wayland & Portal prefs present
 for pref in 'toolkit.legacyUserProfileCustomizations.stylesheets' 'widget.use-xdg-desktop-portal.file-picker' 'widget.use-xdg-desktop-portal.open-uri' 'sidebar.verticalTabs' 'browser.tabs.splitView.enabled' 'browser.ml.linkPreview.enabled' 'browser.ai.control.linkPreviewKeyPoints'; do
   if grep -q "$pref" "$ROOT/bridge/user.js"; then

@@ -2,7 +2,7 @@
 
 Status: **implemented and verified in the FinnOS VM (scope and boundaries noted below)**
 Date: 2026-12-25
-Branch: `feat/firefox-bridge-0.9.0`
+Branch: `feat/flourish-2.0-polish`
 UI/bridge version: `0.9.2` · launcher crate version: `0.6.0`
 
 ## 1. Integration Strategy
@@ -64,6 +64,9 @@ python3 ./scripts/test-bridge.py --profile-root /tmp   # isolated profile under 
 | `install-desktop.sh --dry-run / --install / --uninstall` in isolated HOME + `XDG_DATA_HOME` (`desktop-file-validate` available) | dry-run wrote 0 files; install wrote desktop entry, icon, native-host manifest; desktop entry validated; uninstall removed the 3 files (2 `update-desktop-database` cache files remain) |
 | Live GUI (Wayland, `/tmp/flourish-profile*`): onboarding layout switch, Settings panes/custom colors, split view open/menu/separate, link preview, engine switch `bing`/`google`/`ddg` via real `<select>`, same-profile restart persistence, fresh synced profile engine seeding, private window, font scale 115 % on URL bar and tab labels | verified via Marionette chrome/content probes and screenshots; no browser processes left running afterwards |
 | Fresh synced profile (`/tmp/flourish-profile4`, launch state Sidebar + right + Bing): bridge mirrors runtime state to `chrome/profile-state.js`; fresh Settings opens showing Sidebar/right/Bing, changing the engine to Google keeps Sidebar/right (`sidebar.verticalTabs`/`sidebar.revamp` true, sidebar 240 px) and only swaps the engine; restored to Bing for the final state | verified live; regression test “Fresh Settings page shows runtime layout and engine, not defaults” and “Changing engine in fresh Settings keeps sidebar layout” added to `scripts/test-bridge.py` |
+| `scripts/test-ui.py` (host, 23 checks) | All passed: new tab favorites/empty state, settings panes/search/keyboard/export, onboarding radio + arrow keys, 10 error states, downloads filters/compact view, 420px overflow check |
+| `scripts/test-bridge.py` (host, 48 checks) | All passed after UI polish, including compact pinned tabs in Classic layout |
+| UI copy and icon hygiene in `scripts/check.sh` | Passed: no em dashes in own HTML/JS, no engine branding strings in own HTML/JS, all chrome icon assets present |
 | Taste `motion-lint.mjs` on the five own pages (`newtab`, `settings`, `error`, `downloads`, `onboarding`) | 0 FAIL, 0 WARN on newtab/onboarding, 1 WARN each on settings/error/downloads (compound hover selectors whose base class already declares a transition); timer-driven copy feedback replaced by blur/pointer-leave reset and the clock now wakes at minute boundaries |
 
 ## 5. Honest Remaining Boundaries

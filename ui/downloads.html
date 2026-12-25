@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Downloads — Flourish</title>
+  <title>Downloads · Flourish</title>
   <link rel="icon" type="image/svg+xml" href="brand/flourish-mark.svg">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="downloads.css">
@@ -13,8 +13,11 @@
   <main class="dl-shell">
     <header class="dl-header">
       <div class="dl-title-wrap">
-        <h1 class="dl-title">Downloads</h1>
-        <p class="dl-sub">Files are never opened or run automatically.</p>
+        <div class="dl-title-row">
+          <h1 class="dl-title">Downloads</h1>
+          <span class="dl-preview-badge">Preview</span>
+        </div>
+        <p class="dl-sub">Sample entries only. Files are never opened or run automatically.</p>
       </div>
       <div class="dl-header-actions">
         <button type="button" class="dl-btn" id="dl-mode-toggle">Compact view</button>
@@ -45,10 +48,9 @@
         <h2 class="dl-group-title">Recent</h2>
         <div class="dl-list" id="dl-recent-list"></div>
       </div>
-      <div class="dl-empty" id="dl-empty" hidden>No downloads match your filter.</div>
+      <div class="dl-empty" id="dl-empty" hidden>No downloads match this search or filter.</div>
     </section>
 
-    <p class="dl-preview-note" role="note">Preview mode: showing sample entries. Live downloads are handled directly by the browser engine.</p>
   </main>
 
   <dialog class="dl-dialog" id="dl-delete-dialog">

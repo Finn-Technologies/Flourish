@@ -1,4 +1,4 @@
-/* Flourish (FinnOS Browser) — Unified Error Page Controller (MIT) */
+/* Flourish (FinnOS Browser) - Unified Error Page Controller (MIT) */
 (() => {
   "use strict";
 
@@ -70,7 +70,7 @@
       tips: [
         "Wait a moment and press Try again.",
         "Switch networks if the signal is unstable.",
-        "Avoid refreshing payment forms twice—check status first.",
+        "If you were paying for something, check the payment status before you submit the form again.",
       ],
     },
     tls: {
@@ -152,7 +152,7 @@
   const targetUrl = params.get("url") || "";
   const customCode = params.get("code") || spec.code;
 
-  document.title = `${spec.title} — Flourish`;
+  document.title = `${spec.title} · Flourish`;
   document.body.dataset.severity = spec.severity;
 
   const setText = (id, text) => {
@@ -170,7 +170,7 @@
   const img = document.getElementById("er-illustration");
   if (img) img.src = spec.illustration;
 
-  let hostText = "—";
+  let hostText = "Unknown";
   if (targetUrl) {
     const targetEl = document.getElementById("er-target");
     if (targetEl) {
