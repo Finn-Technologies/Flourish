@@ -11,3 +11,11 @@
 - Screenshots: `zen-01-light.png`, `zen-02-settings-appearance.png`, `zen-03-dark.png`, `zen-04-sidebar.png`, `zen-05-settings-search.png`, `zen-06-onboarding-layout.png`.
 
 Still open: test-build suites, command bar/shortcut map UI, Peek/page menus, 3–4 pane split geometry, keyring vault, full import adapters, cutover and release gates.
+
+## Refinement pass (second pass)
+- Horizontal tabs and toolbar rebuilt for density: tab strip 38px, tab 30px, tabs radius 6px with 2px accent underline and gradient border, toolbar 46px, address field 34px with radius 8px (no more over-round pill), star/action buttons vertically centred. Removed the gap between tab strip and toolbar.
+- Settings duplicate sidebar "Settings" heading removed; icons now use CSS mask tinting so the selected nav icon and label follow the violet accent.
+- Nav-bar custom buttons reduced to Downloads, Extensions, uBlock Origin and Menu (three dots); Spaces and Split view buttons removed. In side layout these controls move into a floating sidebar dock and are hidden from the nav-bar.
+- Colour wheel redesigned: 164px hue/saturation/value wheel with inner depth ring, live center swatch and preset palette.
+- Old screenshots removed (`screenshots/quiet-glass` keeps only current zen-* captures plus the 12.5 baseline artifact capture).
+- Live check updated: 13/13 `test-flourish-chrome.py` still passes; measured tabstrip 38 / toolbar 46 / urlbar 34.

@@ -149,19 +149,22 @@
 
   function buildColorWheel(onPick, color) {
     const wrap = h("div", { class: "fl-color-wheel-wrap" });
-    const canvas = h("canvas", { class: "fl-color-wheel", width: 132, height: 132, "aria-label": "Accent colour wheel", role: "img" });
+    const size = 164;
+    const canvas = h("canvas", { class: "fl-color-wheel", width: size, height: size, "aria-label": "Accent colour wheel", role: "img" });
     const ctx = canvas.getContext("2d");
-    const img = ctx.createImageData(132, 132);
-    const R = 66;
-    for (let y = 0; y < 132; y++) {
-      for (let x = 0; x < 132; x++) {
+    const img = ctx.createImageData(size, size);
+    const R = size / 2;
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
         const dx = x - R, dy = y - R, dist = Math.hypot(dx, dy);
-        const i = (y * 132 + x) * 4;
+        const i = (y * size + x) * 4;
         if (dist > R - 1) { img.data[i + 3] = 0; continue; }
         let hue = (Math.atan2(dy, dx) * 180) / Math.PI;
         if (hue < 0) hue += 360;
-        const sat = Math.min(1, dist / (R - 1));
-        const hex = hslToHex(hue, sat, 0.55);
+        const radial = Math.min(1, dist / (R - 1));
+        const sat = radial > 0.78 ? 1 : radial / 0.78;
+        const light = 0.55 + Math.max(0, radial - 0.78) * 0.45;
+        const hex = hslToHex(hue, sat, Math.min(0.95, light));
         img.data[i] = parseInt(hex.slice(1, 3), 16);
         img.data[i + 1] = parseInt(hex.slice(3, 5), 16);
         img.data[i + 2] = parseInt(hex.slice(5, 7), 16);
@@ -169,13 +172,28 @@
       }
     }
     ctx.putImageData(img, 0, 0);
+    // soft inner vignette ring for depth
+    const grad = ctx.createRadialGradient(R, R, R * 0.12, R, R, R);
+    grad.addColorStop(0, "rgba(0,0,0,0)");
+    grad.addColorStop(0.72, "rgba(0,0,0,0)");
+    grad.addColorStop(0.86, "rgba(255,255,255,0.16)");
+    grad.addColorStop(1, "rgba(0,0,0,0.20)");
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(R, R, R, 0, Math.PI * 2); ctx.fill();
+    // centre preview of the current accent
+    ctx.beginPath(); ctx.arc(R, R, 26, 0, Math.PI * 2);
+    ctx.fillStyle = color || "#6746E8"; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.stroke();
     canvas.addEventListener("click", ev => {
       const rect = canvas.getBoundingClientRect();
       const x = ev.clientX - rect.left - R, y = ev.clientY - rect.top - R;
       const dist = Math.min(R - 1, Math.hypot(x, y));
       let hue = (Math.atan2(y, x) * 180) / Math.PI;
       if (hue < 0) hue += 360;
-      onPick(hslToHex(hue, Math.min(1, dist / (R - 1)), 0.55));
+      const radial = Math.min(1, dist / (R - 1));
+      const sat = radial > 0.78 ? 1 : radial / 0.78;
+      const light = Math.min(0.72, 0.5 + Math.max(0, radial - 0.78) * 0.4);
+      onPick(hslToHex(hue, sat, light));
     });
     wrap.append(canvas);
     const swatches = h("div", { class: "fl-color-swatches" });
@@ -787,7 +805,7 @@
       g.append(h("div", { class: "fl-nav-group-label", text: group }));
       for (const pane of panes) {
         const btn = h("button", { class: "fl-nav-row", type: "button", "data-pane": pane.id }, [
-          h("img", { class: "fl-nav-icon", src: `chrome://browser/content/flourish/icons/${pane.icon}.svg`, alt: "" }),
+          (() => { const ic = document.createElement("span"); ic.className = "fl-nav-icon fl-mask-icon"; ic.style.setProperty("--fl-icon-url", `url("chrome://browser/content/flourish/icons/${pane.icon}.svg")`); return ic; })(),
           h("span", { text: pane.label }),
         ]);
         if (pane.id === currentPane) btn.setAttribute("aria-current", "page");

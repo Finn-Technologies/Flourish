@@ -203,30 +203,8 @@ export function injectToolbar(win) {
     container.appendChild(btn);
     return btn;
   };
-  makeButton("fl-split-button", "split", "Split view", () => {});
   makeButton("fl-downloads-button", "download", "Downloads", () => openWindow(win, "downloads"));
   makeButton("fl-extensions-button", "extensions", "Extensions", () => openWindow(win, "extensions"));
-  if (FlourishState.get().layout !== "side") {
-    makeButton("fl-spaces-button", "spaces", "Spaces", anchor => {
-      const spaces = FlourishSpaces.getSpaces();
-      const current = FlourishSpaces.getCurrentSpace(win);
-      const items = [{ type: "header", label: "Spaces", dot: current.color || "none" }];
-      spaces.forEach(s => {
-        items.push({
-          type: "item",
-          id: `space-${s.id}`,
-          label: s.name,
-          checked: s.id === current.id,
-          onActivate: () => {
-            FlourishSpaces.setCurrentSpace(win, s.id);
-            updateSidebarSpaceLabel(win);
-            FlourishUi.showToast(win, { message: `Space: ${s.name}` });
-          },
-        });
-      });
-      FlourishUi.openMenu(win, anchor, items, { id: "fl-spaces-menu" });
-    });
-  }
   makeButton("fl-menu-button", "menu", "Menu", anchor => { openAppMenu(win, anchor).catch(() => {}); });
 }
 
@@ -348,6 +326,48 @@ export function installTabContextMenu(win) {
   }, true);
 }
 
+export function injectSidebarDock(win) {
+  const doc = win.document;
+  const isSide = (win.document.documentElement.getAttribute("data-flourish-layout") || FlourishState.get().layout) === "side";
+  const old = doc.getElementById("fl-sidebar-dock");
+  if (!isSide) {
+    if (old) old.remove();
+    return;
+  }
+  if (old) return;
+  const dock = doc.createElementNS(HTML_NS, "div");
+  dock.id = "fl-sidebar-dock";
+  dock.className = "fl-sidebar-dock";
+  const make = (icon, label, fn) => {
+    const b = doc.createElementNS(HTML_NS, "button");
+    b.className = "fl-sidebar-dock-button";
+    b.title = label;
+    b.setAttribute("aria-label", label);
+    const img = doc.createElementNS(HTML_NS, "img");
+    img.src = `chrome://browser/content/flourish/icons/${icon}.svg`;
+    img.width = 16; img.height = 16; img.alt = "";
+    b.append(img);
+    b.addEventListener("click", fn);
+    return b;
+  };
+  const ublockAddon = doc.getElementById("fl-ublock-button");
+  dock.append(
+    make("download", "Downloads", () => openWindow(win, "downloads")),
+    make("extensions", "Extensions", () => openWindow(win, "extensions")),
+    make("ublock", "uBlock Origin", () => {
+      const ev = new Event("command");
+      const btn = doc.getElementById("fl-ublock-button");
+      if (btn) btn.dispatchEvent(ev);
+    }),
+    make("menu", "Menu", btn => openAppMenu(win, btn).catch(() => {}))
+  );
+  doc.documentElement.appendChild(dock);
+  for (const id of ["fl-downloads-button", "fl-extensions-button", "fl-ublock-button", "fl-menu-button"]) {
+    const b = doc.getElementById(id);
+    if (b) b.style.display = "none";
+  }
+}
+
 export function initWindowChrome(win) {
   try {
     injectToolbar(win);
@@ -364,6 +384,7 @@ export function initWindowChrome(win) {
   } catch (err) {
     Cu.reportError(`Flourish tab menu: ${err}`);
   }
+  try { injectSidebarDock(win); } catch (_) {}
 }
 
 export const FlourishChrome = {
