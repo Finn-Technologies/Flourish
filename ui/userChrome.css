@@ -3861,3 +3861,124 @@ menupopup #context_reopenInContainer {
 #confirmation-hint #confirmation-hint-description {
   color: var(--fl-dim) !important;
 }
+
+/* ---- Side panel (Bookmarks, History): Quiet Glass ------------------------ */
+/* The revamped sidebar tool panels (bookmarks, history) sit next to the
+   vertical tab rail. They use the same glass sheet, hairline edge and calm
+   type as the other Quiet Glass panels instead of Firefox' grey sidebar. */
+#sidebar-box {
+  background-color: var(--fl-panel-bg) !important;
+  color: var(--fl-ink) !important;
+  border: none !important;
+  border-inline-start: 1px solid var(--fl-hair-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(40px) saturate(1.12) !important;
+}
+
+#sidebar-panel-header {
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  --button-background-color-ghost: transparent !important;
+  --button-text-color-ghost: var(--fl-dim) !important;
+  --button-background-color-ghost-hover: var(--fl-tab-hover) !important;
+  --button-text-color-ghost-hover: var(--fl-ink) !important;
+  --button-background-color-ghost-active: var(--fl-press) !important;
+  --button-text-color-ghost-active: var(--fl-ink) !important;
+  --button-background-color-ghost-selected: var(--fl-press) !important;
+  --button-text-color-ghost-selected: var(--fl-ink) !important;
+}
+
+/* The bookmarks and history panels themselves are legacy Places trees. */
+@-moz-document url("chrome://browser/content/places/bookmarksSidebar.xhtml"), url("chrome://browser/content/places/historySidebar.xhtml") {
+  :root,
+  .sidebar-panel {
+    background-color: transparent !important;
+    color: var(--fl-ink) !important;
+    font-family: var(--finn-font-family) !important;
+  }
+
+  #sidebar-search-container {
+    margin: 0 !important;
+    padding: 0 10px 8px !important;
+  }
+
+  #sidebar-search-container > moz-input-search,
+  #search-box {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    font-family: var(--finn-font-family) !important;
+    --input-border: 1px solid transparent !important;
+    --input-border-color: transparent !important;
+    --input-border-radius: var(--fl-radius-ctl) !important;
+    --input-search-border-radius: var(--fl-radius-ctl) !important;
+    --input-background-color: color-mix(in srgb, var(--fl-ink) 7%, transparent) !important;
+    --input-text-color: var(--fl-ink) !important;
+    --input-min-height: 34px !important;
+    --icon-color: var(--fl-dim) !important;
+    --focus-outline: 2px solid var(--fl-accent) !important;
+  }
+
+  #viewButton {
+    appearance: none !important;
+    min-height: 34px !important;
+    margin: 0 0 0 4px !important;
+    padding: 0 8px !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--fl-radius-ctl) !important;
+    background: color-mix(in srgb, var(--fl-ink) 7%, transparent) !important;
+    color: var(--fl-dim) !important;
+    font-family: var(--finn-font-family) !important;
+  }
+
+  #viewButton:hover {
+    background: color-mix(in srgb, var(--fl-ink) 11%, transparent) !important;
+    color: var(--fl-ink) !important;
+  }
+
+  .sidebar-placesTree {
+    appearance: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background-color: transparent !important;
+    color: var(--fl-ink) !important;
+    font-family: var(--finn-font-family) !important;
+    font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  }
+
+  .sidebar-placesTreechildren::-moz-tree-row {
+    height: 30px !important;
+    background-color: transparent !important;
+  }
+
+  .sidebar-placesTreechildren::-moz-tree-row(hover) {
+    background-color: var(--fl-tab-hover) !important;
+  }
+
+  .sidebar-placesTreechildren::-moz-tree-row(selected) {
+    background-color: color-mix(in srgb, var(--fl-accent) 16%, transparent) !important;
+  }
+
+  .sidebar-placesTreechildren::-moz-tree-row(selected, focus) {
+    background-color: color-mix(in srgb, var(--fl-accent) 22%, transparent) !important;
+  }
+
+  .sidebar-placesTreechildren::-moz-tree-cell-text {
+    color: var(--fl-ink) !important;
+  }
+
+  .sidebar-placesTreechildren::-moz-tree-cell-text(hover),
+  .sidebar-placesTreechildren::-moz-tree-cell-text(selected) {
+    color: var(--fl-ink) !important;
+    text-decoration: none !important;
+  }
+
+  .sidebar-placesTreechildren::-moz-tree-image,
+  .sidebar-placesTreechildren::-moz-tree-twisty {
+    color: var(--fl-dim) !important;
+    fill: var(--fl-dim) !important;
+    -moz-context-properties: fill !important;
+  }
+}
