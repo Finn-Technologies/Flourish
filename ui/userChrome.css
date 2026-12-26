@@ -4129,3 +4129,190 @@ menupopup #context_reopenInContainer {
 #tab-group-editor #tabGroupEditor_deleteGroup {
   color: var(--fl-accent) !important;
 }
+
+/* ---- Revamped sidebar pages (Bookmarks, History): Quiet Glass ----------- */
+/* The HTML sidebar panels run in their own document, so the Quiet Glass tokens
+   are restated with page-local names that survive the shadow boundaries of
+   the cards and tab rows. */
+@-moz-document url("chrome://browser/content/sidebar/sidebar-bookmarks.html"), url("chrome://browser/content/sidebar/sidebar-history.html") {
+  :root {
+    --fl-sb-ink: #111318;
+    --fl-sb-dim: #505662;
+    --fl-sb-mute: rgba(15, 20, 26, 0.48);
+    --fl-sb-hover: rgba(15, 20, 26, 0.06);
+    --fl-sb-press: rgba(15, 20, 26, 0.1);
+    --fl-sb-hair: rgba(15, 22, 34, 0.07);
+    --fl-sb-accent: #0066db;
+    --fl-sb-field: rgba(15, 20, 26, 0.07);
+    --fl-sb-field-focus: #ffffff;
+    --fl-sb-ctl: 8px;
+    --fl-sb-sheet: 10px;
+    --fl-sb-font: "Fixel Display", "DejaVu Sans", sans-serif;
+
+    --sidebar-panel-list-item-height: 30px;
+    --border-radius-circle: 6px;
+    --border-radius-medium: 6px;
+    --border-radius-small: 6px;
+    --focus-outline: 2px solid var(--fl-sb-accent);
+    --focus-outline-inset: 0px;
+    --button-background-color-ghost: transparent;
+    --button-text-color-ghost: var(--fl-sb-dim);
+    --button-background-color-ghost-hover: var(--fl-sb-hover);
+    --button-text-color-ghost-hover: var(--fl-sb-ink);
+    --button-background-color-ghost-active: var(--fl-sb-press);
+    --button-text-color-ghost-active: var(--fl-sb-ink);
+    --button-background-color-primary: color-mix(in srgb, var(--fl-sb-accent) 16%, transparent);
+    --button-text-color-primary: var(--fl-sb-ink);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fl-sb-ink: #f3f5f8;
+      --fl-sb-dim: rgba(243, 245, 248, 0.74);
+      --fl-sb-mute: rgba(243, 245, 248, 0.48);
+      --fl-sb-hover: rgba(255, 255, 255, 0.06);
+      --fl-sb-press: rgba(255, 255, 255, 0.13);
+      --fl-sb-hair: rgba(255, 255, 255, 0.07);
+      --fl-sb-field: rgba(255, 255, 255, 0.08);
+      --fl-sb-field-focus: #2c313b;
+    }
+  }
+
+  :root,
+  body {
+    background: transparent !important;
+    color: var(--fl-sb-ink) !important;
+    font-family: var(--fl-sb-font) !important;
+  }
+
+  body {
+    font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  }
+
+  .sidebar-panel {
+    --sidebar-panel-padding-inline: 12px;
+    padding-block: 6px 14px !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--fl-sb-ink) !important;
+    font-family: var(--fl-sb-font) !important;
+  }
+
+  .sidebar-panel > * {
+    padding-inline: 12px !important;
+  }
+
+  .options-container {
+    gap: 4px !important;
+    margin-block-end: 8px !important;
+  }
+
+  .options-container moz-input-search {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    font-family: var(--fl-sb-font) !important;
+    font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+    --input-border: 1px solid transparent !important;
+    --input-border-color: transparent !important;
+    --input-border-radius: var(--fl-sb-ctl) !important;
+    --input-search-border-radius: var(--fl-sb-ctl) !important;
+    --input-background-color: var(--fl-sb-field) !important;
+    --input-text-color: var(--fl-sb-ink) !important;
+    --input-min-height: 34px !important;
+    --icon-color: var(--fl-sb-dim) !important;
+    --focus-outline: 2px solid var(--fl-sb-accent) !important;
+  }
+
+  .options-container moz-input-search:focus-within {
+    --input-border: 1px solid var(--fl-sb-accent) !important;
+    --input-background-color: var(--fl-sb-field-focus) !important;
+  }
+
+  .options-container moz-button.menu-button {
+    flex: 0 0 auto !important;
+    margin-inline-start: 2px !important;
+    --button-border-radius: var(--fl-sb-ctl) !important;
+    --button-min-height: 34px !important;
+    --button-background-color-ghost: transparent !important;
+    --button-text-color-ghost: var(--fl-sb-dim) !important;
+    --button-background-color-ghost-hover: var(--fl-sb-hover) !important;
+    --button-text-color-ghost-hover: var(--fl-sb-ink) !important;
+    --button-background-color-ghost-active: var(--fl-sb-press) !important;
+    --button-text-color-ghost-active: var(--fl-sb-ink) !important;
+  }
+
+  .sidebar-panel-scrollable-content {
+    padding-block: 2px 8px !important;
+    padding-inline: 14px !important;
+    scrollbar-width: thin !important;
+  }
+
+  /* Firefox' migration card ("Grab history from another browser") is an ad
+     for another browser, not part of Flourish. */
+  .import-history-promo {
+    display: none !important;
+  }
+
+  moz-card {
+    --card-background-color: transparent !important;
+    --card-border-radius: 0 !important;
+    --card-box-shadow: none !important;
+    --card-padding: 0 !important;
+    --card-gap: 0 !important;
+    --card-font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+    --card-heading-font-weight: 600 !important;
+    margin-block-start: 2px !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--fl-sb-ink) !important;
+    font-family: var(--fl-sb-font) !important;
+  }
+
+  moz-card::part(summary) {
+    min-height: 30px !important;
+    padding-block: 6px !important;
+    border-radius: 6px !important;
+  }
+
+  moz-card::part(summary):hover {
+    background-color: var(--fl-sb-hover) !important;
+  }
+
+  moz-card::part(heading) {
+    color: var(--fl-sb-dim) !important;
+    font-family: var(--fl-sb-font) !important;
+    letter-spacing: 0 !important;
+  }
+
+  moz-card::part(moz-card-heading-wrapper) {
+    padding-inline: 8px !important;
+  }
+
+  moz-card .notabs {
+    padding-inline: 8px !important;
+    color: var(--fl-sb-dim) !important;
+  }
+
+  /* Empty states lose Firefox' illustrations and sit on a quiet soft card. */
+  fxview-empty-state::part(container) {
+    margin-block-start: 4px !important;
+    padding: 24px 14px !important;
+    border: none !important;
+    border-radius: var(--fl-sb-sheet) !important;
+    background-color: var(--fl-sb-field) !important;
+    color: var(--fl-sb-ink) !important;
+    font-family: var(--fl-sb-font) !important;
+  }
+
+  fxview-empty-state::part(image-container) {
+    display: none !important;
+  }
+
+  fxview-empty-state::part(header) {
+    color: var(--fl-sb-ink) !important;
+    font-family: var(--fl-sb-font) !important;
+    font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+    font-weight: 600 !important;
+  }
+}
