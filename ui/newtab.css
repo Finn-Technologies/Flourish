@@ -31,6 +31,21 @@ body {
   overflow-x: hidden;
 }
 
+/* New Tab layout modes (Settings -> Home & New Tab). theme.js sets the
+   attributes on <html> before first paint, so neither mode flashes. */
+html[data-nt-mode="clean"] .nt-corner,
+html[data-nt-mode="clean"] .nt-shell {
+  display: none !important;
+}
+
+html[data-nt-mode="clean"] body {
+  padding: 0;
+}
+
+html[data-nt-search="off"] .nt-search-wrap {
+  display: none !important;
+}
+
 /* Subtle architectural contour-line canvas backdrop */
 .nt-canvas {
   position: fixed;
@@ -145,7 +160,7 @@ body {
 .nt-mark {
   width: 30px;
   height: 30px;
-  border-radius: 7px;
+  border-radius: 6px;
   display: block;
 }
 
@@ -186,7 +201,7 @@ body {
   padding: 0 8px 0 16px;
   background: color-mix(in srgb, var(--finn-raised) 92%, transparent);
   border: 1px solid var(--finn-hair);
-  border-radius: calc(var(--fl-ui-radius, 10px) + 2px);
+  border-radius: 10px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
   transition:
     border-color 150ms ease,
@@ -258,7 +273,7 @@ body {
   width: 36px;
   height: 36px;
   border: 0;
-  border-radius: calc(var(--fl-ui-radius, 10px) - 1px);
+  border-radius: 8px;
   background: var(--finn-accent);
   color: var(--fl-on-accent, #ffffff);
   display: inline-flex;
@@ -293,7 +308,7 @@ body {
 .nt-favorites {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .nt-grid {
@@ -303,13 +318,32 @@ body {
 }
 
 .nt-fav-empty {
+  display: flex;
+  align-items: center;
+  gap: 11px;
   margin: 0;
-  padding: 18px 14px;
-  border: 1px dashed var(--finn-hair);
-  border-radius: calc(var(--fl-ui-radius, 10px) + 1px);
+  padding: 16px 16px;
+  border: 1px solid var(--finn-hair-soft);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--finn-raised) 62%, transparent);
   color: var(--finn-mute);
   font-size: 13px;
-  text-align: center;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.nt-fav-empty[hidden] {
+  display: none;
+}
+
+.nt-fav-empty::before {
+  content: "";
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  background-color: color-mix(in srgb, var(--finn-dim) 82%, var(--finn-ink));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%3E%3Cpath%20d=%22M12%204.2L14.4%209.2L19.9%2010L16%2013.8L17%2019.3L12%2016.6L7%2019.3L8%2013.8L4.1%2010L9.6%209.2L12%204.2Z%22%20stroke=%22%23000000%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%3E%3Cpath%20d=%22M12%204.2L14.4%209.2L19.9%2010L16%2013.8L17%2019.3L12%2016.6L7%2019.3L8%2013.8L4.1%2010L9.6%209.2L12%204.2Z%22%20stroke=%22%23000000%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .nt-tile-wrap {
@@ -322,13 +356,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 92px;
+  min-height: 88px;
   padding: 14px 10px;
   text-decoration: none;
   color: var(--finn-ink);
-  background: color-mix(in srgb, var(--finn-raised) 84%, transparent);
+  background: color-mix(in srgb, var(--finn-raised) 70%, transparent);
   border: 1px solid var(--finn-hair-soft);
-  border-radius: calc(var(--fl-ui-radius, 10px) + 1px);
+  border-radius: 10px;
   transition:
     transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 140ms ease,
@@ -355,7 +389,7 @@ body {
 .nt-tile-badge {
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: var(--finn-tile-on);
   color: var(--nt-accent-ink, var(--finn-on));
   display: inline-flex;
@@ -418,28 +452,41 @@ body {
 
 .nt-fav-bar {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .nt-add-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--finn-mute);
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px 0 9px;
+  border: 1px solid var(--finn-hair-soft);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--finn-raised) 62%, transparent);
+  color: var(--finn-ink);
   font: inherit;
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 550;
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .nt-add-trigger:hover {
-  background: var(--finn-surface-hover);
+  background: var(--finn-raised);
+  border-color: var(--finn-hair);
   color: var(--finn-ink);
+}
+
+.nt-add-trigger[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--finn-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--finn-accent) 40%, transparent);
+}
+
+.nt-add-trigger .nt-plus-icon {
+  width: 14px;
+  height: 14px;
+  background-color: var(--finn-accent);
 }
 
 .nt-add-trigger:focus-visible {
@@ -553,5 +600,52 @@ body {
   .nt-kbd {
     transition-duration: 0ms !important;
     transform: none !important;
+  }
+}
+
+/* Private window start page: same shell as New Tab, with a quiet Private
+   badge and a short note instead of favorites. */
+.nt-private-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 4px;
+  padding: 4px 9px 4px 7px;
+  border: 1px solid var(--finn-hair);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--finn-raised) 84%, transparent);
+  color: var(--finn-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.nt-private-glyph {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  background-color: var(--finn-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%3E%3Cpath%20d=%22M20%2014.5A8.5%208.5%200%200%201%209.5%204%208.5%208.5%200%201%200%2020%2014.5Z%22%20stroke=%22%23000000%22%20stroke-width=%221.7%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2224%22%20height=%2224%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%3E%3Cpath%20d=%22M20%2014.5A8.5%208.5%200%200%201%209.5%204%208.5%208.5%200%201%200%2020%2014.5Z%22%20stroke=%22%23000000%22%20stroke-width=%221.7%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.nt-private-note {
+  margin: -12px 2px 0;
+  color: var(--finn-dim);
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.nt-private .nt-favorites {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .nt-private-note {
+    margin-top: -14px;
   }
 }

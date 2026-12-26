@@ -509,3 +509,262 @@
     --page-nav-heading-logo-size: 0px !important;
   }
 }
+
+/* ---- Quiet Glass for the Add-ons Manager (about:addons) ------------------ */
+/* Firefox builds this page from shadow-DOM components (moz-page-nav,
+   addon-card, panel-list, message-bar). Light/dark comes from light-dark()
+   so the page follows the same color-scheme switch as the browser chrome.
+   Corner scale 10 / 8 / 6, the live accent, calm two-column rail. */
+@-moz-document url-prefix("about:addons") {
+  :root {
+    color-scheme: light dark !important;
+
+    --flg-paper: light-dark(#fbfbfd, #0b0d12);
+    --flg-canvas: light-dark(#f2f4f8, #0e1117);
+    --flg-raised: light-dark(#ffffff, #171b24);
+    --flg-hover: light-dark(rgba(15, 20, 26, 0.055), rgba(255, 255, 255, 0.08));
+    --flg-pressed: light-dark(rgba(15, 20, 26, 0.095), rgba(255, 255, 255, 0.14));
+    --flg-ink: light-dark(#0f141a, #f5f7fa);
+    --flg-dim: light-dark(#4b5260, #b4bccb);
+    --flg-mute: light-dark(#646d7a, #949dae);
+    --flg-hair: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.14));
+    --flg-hair-soft: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.08));
+    --flg-accent: #0066db;
+    --flg-accent-ink: light-dark(#0066db, #7ab8ff);
+    --flg-on-accent: #ffffff;
+
+    /* Firefox content tokens redirected to the Quiet Glass palette. */
+    --in-content-page-background: var(--flg-paper) !important;
+    --in-content-page-color: var(--flg-ink) !important;
+    --in-content-box-background: var(--flg-raised) !important;
+    --in-content-box-border-color: var(--flg-hair-soft) !important;
+    --in-content-deemphasized-text: var(--flg-mute) !important;
+    --in-content-primary-button-background: var(--flg-accent) !important;
+    --in-content-primary-button-background-hover: #0058bd !important;
+    --in-content-primary-button-background-active: #004da6 !important;
+    --in-content-accent-color: var(--flg-accent) !important;
+    --in-content-link-color: var(--flg-accent) !important;
+    --color-accent-primary: var(--flg-accent) !important;
+    --brand-color-accent: var(--flg-accent) !important;
+    --focus-outline-color: var(--flg-accent) !important;
+    --background-color-canvas: var(--flg-paper) !important;
+    --background-color-box: var(--flg-raised) !important;
+    --text-color: var(--flg-ink) !important;
+    --text-color-deemphasized: var(--flg-mute) !important;
+    --border-color: var(--flg-hair) !important;
+    --border-color-deemphasized: var(--flg-hair-soft) !important;
+    --link-color: var(--flg-accent) !important;
+
+    --border-radius-sm: 6px !important;
+    --border-radius-md: 8px !important;
+    --border-radius-lg: 10px !important;
+    --card-border-radius: 10px !important;
+    --card-background-color: var(--flg-raised) !important;
+    --card-border: 1px solid var(--flg-hair-soft) !important;
+    --card-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    --panel-border-radius: 10px !important;
+    --in-content-item-border-radius: 8px !important;
+
+    --button-border-radius: 8px !important;
+    --button-min-height: 34px !important;
+    --button-border-color: var(--flg-hair-soft) !important;
+    --button-border-color-hover: var(--flg-hair) !important;
+    --button-background-color: var(--flg-raised) !important;
+    --button-background-color-hover: var(--flg-hover) !important;
+    --button-background-color-active: var(--flg-pressed) !important;
+    --button-text-color: var(--flg-ink) !important;
+    --button-text-color-hover: var(--flg-ink) !important;
+    --button-background-color-ghost: transparent !important;
+    --button-background-color-ghost-hover: var(--flg-hover) !important;
+    --button-background-color-ghost-active: var(--flg-pressed) !important;
+    --button-text-color-ghost: var(--flg-dim) !important;
+    --button-text-color-ghost-hover: var(--flg-ink) !important;
+  }
+
+  html,
+  body {
+    background: var(--flg-paper) !important;
+    color: var(--flg-ink) !important;
+  }
+
+  /* Full-height rail on the left, content sheet on the right, like Settings. */
+  #full {
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+    background: var(--flg-paper) !important;
+  }
+
+  moz-page-nav {
+    margin: 0 !important;
+    padding: 22px 14px 18px 24px !important;
+    width: auto !important;
+    max-width: none !important;
+    height: 100vh !important;
+    box-sizing: border-box !important;
+    background: var(--flg-canvas) !important;
+    border-inline-end: 1px solid var(--flg-hair-soft) !important;
+    --page-nav-gap: 2px !important;
+    --page-nav-hr-background-color: transparent !important;
+  }
+
+  /* Category rows: 34 px, 8 px corners, hover tint, selected = raised card. */
+  moz-page-nav moz-page-nav-button {
+    display: flex !important;
+    height: 34px !important;
+    margin: 0 !important;
+    border-radius: 8px !important;
+    color: var(--flg-dim) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 21px !important;
+    transition: background-color 130ms ease, box-shadow 130ms ease;
+    --page-nav-button-padding: 6.5px 10px !important;
+    --page-nav-button-padding-small: 6.5px 10px !important;
+    --page-nav-button-border-radius: 8px !important;
+    --page-nav-button-border-radius-focused: 8px !important;
+    --page-nav-button-border-color: transparent !important;
+    --page-nav-button-border-color-hover: transparent !important;
+    --page-nav-button-border-color-active: transparent !important;
+    --page-nav-button-background-color: transparent !important;
+    --page-nav-button-background-color-hover: var(--flg-hover) !important;
+    --page-nav-button-background-color-active: var(--flg-pressed) !important;
+    --page-nav-button-background-color-selected: transparent !important;
+    --page-nav-button-text-color: var(--flg-dim) !important;
+    --page-nav-button-text-color-hover: var(--flg-ink) !important;
+    --page-nav-button-text-color-active: var(--flg-ink) !important;
+    --page-nav-button-text-color-selected: var(--flg-accent-ink) !important;
+    --page-nav-button-indicator-width: 0 !important;
+    --page-nav-focus-outline-offset: -2px !important;
+  }
+
+  moz-page-nav[currentview="extension"] > #category-extension,
+  moz-page-nav[currentview="theme"] > #category-theme,
+  moz-page-nav[currentview="plugin"] > #category-plugin,
+  moz-page-nav[currentview="dictionary"] > #category-dictionary,
+  moz-page-nav[currentview="locale"] > #category-locale,
+  moz-page-nav[currentview="sitepermission"] > #category-sitepermission,
+  moz-page-nav[currentview="mlmodel"] > #category-mlmodel,
+  moz-page-nav[currentview="available-updates"] > #category-available-updates,
+  moz-page-nav[currentview="recent-updates"] > #category-recent-updates {
+    background: var(--flg-raised) !important;
+    box-shadow: inset 0 0 0 1px var(--flg-hair-soft), 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  /* Mozilla-content chrome: recommendations, AMO search and support links. */
+  moz-page-nav > #category-discover,
+  moz-page-nav > moz-page-nav-button[support-page],
+  #page-header .main-search,
+  search-addons,
+  recommended-extensions-section,
+  #empty-addons-promo,
+  .privacy-policy-link {
+    display: none !important;
+  }
+
+  /* Page header */
+  #page-header .sticky-container {
+    margin-inline-start: 32px !important;
+    max-width: none !important;
+    background: var(--flg-paper) !important;
+  }
+
+  #page-header .main-heading {
+    align-items: center !important;
+    max-width: none !important;
+    padding-bottom: 14px !important;
+    background: var(--flg-paper) !important;
+  }
+
+  #page-header .header-name {
+    margin: 0 !important;
+    font-size: 26px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--flg-ink) !important;
+  }
+
+  #page-header .more-options-button {
+    --button-border-radius: 8px !important;
+    --button-border-color: var(--flg-hair-soft) !important;
+    --button-border-color-hover: var(--flg-hair) !important;
+    --button-background-color: transparent !important;
+    --button-background-color-hover: var(--flg-hover) !important;
+    --button-background-color-active: var(--flg-pressed) !important;
+    --button-text-color: var(--flg-dim) !important;
+    --button-text-color-hover: var(--flg-ink) !important;
+    --button-min-height: 34px !important;
+    --button-padding: 0 !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  #main {
+    margin-inline-start: 32px !important;
+    max-width: none !important;
+  }
+
+  /* Add-on cards */
+  moz-card.addon.card {
+    --card-border-radius: 10px !important;
+    --card-border: 1px solid var(--flg-hair-soft) !important;
+    --card-background-color: var(--flg-raised) !important;
+    --card-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  .list-section-heading,
+  .section-heading {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    color: var(--flg-mute) !important;
+  }
+
+  /* Menus (page options, card "...") */
+  panel-list {
+    --panel-list-background-color: var(--flg-raised) !important;
+    --panel-list-border-color: var(--flg-hair-soft) !important;
+    --panel-list-border-radius: 10px !important;
+    --panel-list-box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    --panel-list-text-color: var(--flg-ink) !important;
+    --panel-list-padding-block: 6px !important;
+  }
+
+  panel-item {
+    font-size: 13px !important;
+  }
+
+  /* Empty Extensions list: own quiet card instead of the AMO promo. */
+  addon-list[type="extension"] > #empty-addons-message {
+    display: block !important;
+    margin: 0 !important;
+    padding: 26px 18px !important;
+    border: 1px dashed var(--flg-hair) !important;
+    border-radius: 10px !important;
+    background: color-mix(in srgb, var(--flg-raised) 55%, transparent) !important;
+    text-align: center !important;
+    font-size: 0 !important;
+  }
+
+  addon-list[type="extension"] > #empty-addons-message::before {
+    content: "No extensions installed yet";
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--flg-ink);
+  }
+
+  addon-list[type="extension"] > #empty-addons-message::after {
+    content: "Extensions you add will show up here.";
+    display: block;
+    font-size: 13px;
+    color: var(--flg-mute);
+  }
+
+  addon-list[type="extension"] > #empty-addons-message > a {
+    display: none !important;
+  }
+
+  addon-list[type="extension"] > section:not(:empty) ~ #empty-addons-message {
+    display: none !important;
+  }
+}

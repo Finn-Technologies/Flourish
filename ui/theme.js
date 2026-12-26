@@ -16,8 +16,11 @@
     density: "comfortable",    // "compact" | "comfortable" | "spacious"
     fontScale: 100,            // 90..115 %
     smoothMotion: true,
+    glass: true,               // translucent frosted chrome + glass popovers
     showClock: true,
     showFavorites: true,
+    showSearch: true,          // search/address field on the New Tab page
+    newTabMode: "standard",    // "standard" | "clean" (blurred background only)
   };
 
   function hexToRgb(hex) {
@@ -74,8 +77,16 @@
     const accentLum = luminance(accentRgb);
 
     root.dataset.theme = cfg.scheme || "system";
+    // Resolved light/dark for stylesheets: data-theme keeps the user's choice
+    // ("system" included), this one always names the theme actually in effect.
+    root.dataset.flResolved = dark ? "dark" : "light";
     root.dataset.density = cfg.density || "comfortable";
     root.dataset.motion = cfg.smoothMotion === false ? "reduced" : "normal";
+    root.dataset.glass = cfg.glass === false ? "off" : "on";
+    // New Tab layout flags sit on <html> before first paint so the clean
+    // background-only page never flashes its search field or favorites.
+    root.dataset.ntMode = cfg.newTabMode === "clean" ? "clean" : "standard";
+    root.dataset.ntSearch = cfg.showSearch === false ? "off" : "on";
 
     // Core surface palette respecting explicit light/dark override
     if (cfg.scheme === "light") {

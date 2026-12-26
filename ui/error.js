@@ -152,7 +152,7 @@
   const targetUrl = params.get("url") || "";
   const customCode = params.get("code") || spec.code;
 
-  document.title = `${spec.title} · Flourish`;
+  document.title = spec.title;
   document.body.dataset.severity = spec.severity;
 
   const setText = (id, text) => {

@@ -412,7 +412,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 }
 
 :root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[selected] .tab-label {
-  font-weight: 600 !important;
+  font-weight: 500 !important;
 }
 
 :root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabs-newtab-button {
@@ -832,14 +832,15 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 }
 
 :root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox .tabbrowser-tab .tab-icon-image {
-  width: 16px !important;
-  height: 16px !important;
+  width: 18px !important;
+  height: 18px !important;
   margin: 0 !important;
   flex-shrink: 0 !important;
+  opacity: 1 !important;
 }
 
 :root:has(#vertical-tabs #tabbrowser-tabs) .tabbrowser-tab .tab-label {
-  font-size: calc(12.75px * var(--fl-font-scale-factor, 1)) !important;
+  font-size: calc(15px * var(--fl-font-scale-factor, 1)) !important;
   font-weight: 450 !important;
   color: var(--fl-dim) !important;
   letter-spacing: -0.01em !important;
@@ -852,7 +853,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 }
 
 :root:has(#vertical-tabs #tabbrowser-tabs) .tabbrowser-tab[selected] .tab-label {
-  font-weight: 600 !important;
+  font-weight: 500 !important;
 }
 
 /* Collapsed icon rail fallback */
@@ -1011,6 +1012,7 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 
 /* Replace engine brand favicons on internal tabs with the Flourish mark */
 .tabbrowser-tab[label="New Tab"] .tab-icon-image,
+.tabbrowser-tab[label="Private Window"] .tab-icon-image,
 .tabbrowser-tab[label="Settings"] .tab-icon-image,
 .tabbrowser-tab[label="Add-ons Manager"] .tab-icon-image,
 .tabbrowser-tab[label="Passwords"] .tab-icon-image,
@@ -1020,7 +1022,8 @@ toolbarbutton.toolbarbutton-1:not([disabled]):active > .toolbarbutton-badge-stac
 .tabbrowser-tab[label="about:logins"] .tab-icon-image,
 .tabbrowser-tab[label="about:preferences"] .tab-icon-image,
 .tabbrowser-tab[image*="chrome://branding/"] .tab-icon-image,
-.tabbrowser-tab[image*="privatebrowsing"] .tab-icon-image {
+.tabbrowser-tab[image*="privatebrowsing"] .tab-icon-image,
+.tabbrowser-tab[image*="private.html"] .tab-icon-image {
   content: url("brand/flourish-mark.svg") !important;
   display: block !important;
   width: 15px !important;
@@ -1413,4 +1416,2213 @@ splitter.split-view-splitter {
 :root:not(:has(#vertical-tabs #tabbrowser-tabs))[data-fl-compact="toolbar"] #tabbrowser-tabbox,
 :root:not(:has(#vertical-tabs #tabbrowser-tabs))[data-fl-compact="both"] #tabbrowser-tabbox {
   margin-top: 8px !important;
+}
+
+/* =========================================================================
+ * QUIET GLASS 2.0 — shared chrome language (MIT)
+ * Zen-style sidebar · Elaris-style classic strip · frosted tools popover.
+ * Layered on top of the 0.9.x rules so state attributes keep working.
+ * ========================================================================= */
+:root {
+  --fl-sidebar-w: 209px;
+  --fl-sidebar-pad: 7px;
+  --fl-sidebar-inner: 195px;
+  --fl-sidebar-nav-h: 78px;
+  --fl-radius-sheet: 10px;
+  --fl-radius-pill: 8px;
+  --fl-radius-ctl: 8px;
+  /* Inset address field of the Classic strip: Elaris rounds it 6px on a
+     27px field, which reads as a soft rectangle rather than a pill. */
+  --fl-radius-field: 6px;
+  /* Quarter-round fillets where the selected tab flows into the nav band. */
+  --fl-radius-scoop: 6px;
+
+  --fl-frame-solid: #eef0f4;
+  --fl-sidebar-solid: #f0f2f6;
+  --fl-toolbar-solid: #ffffff;
+  --fl-sheet: #ffffff;
+  --fl-frame-gap: 0px;
+  --fl-shadow-sheet: none;
+
+  /* Frosted glass: one translucent milk layer over a neutral canvas and a
+     darker tint that turns the top strip into tabs. No grain, no sheen, no
+     coloured mesh; depth comes from real blur and hairline edges only. */
+  --fl-glass-bg: rgba(249, 250, 252, 0.62);
+  --fl-glass-strong: rgba(251, 252, 254, 0.94);
+  --fl-panel-bg: rgba(251, 252, 254, 0.975);
+  --fl-glass-border: rgba(255, 255, 255, 0.78);
+  --fl-glass-edge: rgba(15, 22, 34, 0.1);
+  --fl-strip-tint: rgba(20, 24, 32, 0.085);
+  --fl-glass-shadow: 0 22px 52px rgba(15, 22, 34, 0.2), 0 2px 8px rgba(15, 22, 34, 0.06),
+    inset 0 0 0 1px var(--fl-glass-border);
+  --fl-ambient: none;
+
+  --fl-sidebar-bg: var(--fl-glass-bg);
+  --fl-frame: var(--fl-frame-solid);
+  --fl-field: rgba(255, 255, 255, 0.84);
+  --fl-field-sidebar: rgba(255, 255, 255, 0.92);
+  --fl-field-classic: rgba(20, 24, 32, 0.095);
+  --fl-band: rgba(249, 250, 252, 0.92);
+  --fl-field-focus: rgba(255, 255, 255, 0.97);
+  --fl-pin-bg: rgba(255, 255, 255, 0.64);
+  --fl-pin-hover: rgba(255, 255, 255, 0.9);
+  --fl-tab-active: rgba(255, 255, 255, 0.64);
+  --fl-tab-hover: rgba(15, 20, 26, 0.06);
+  --fl-press: rgba(15, 20, 26, 0.1);
+  --fl-hair: rgba(15, 22, 34, 0.11);
+  --fl-hair-soft: rgba(15, 22, 34, 0.07);
+}
+
+/* The chrome accent follows the accent picked in settings. The bridge writes
+   it inline on <html>; this cover is the blue default for first paint before
+   the bridge has run. tokens.css still ships a violet accent in dark mode, so
+   the override has to outrank its dark rule. */
+:root:root:root {
+  --fl-accent: #0066db;
+  --fl-accent-ink: #0066db;
+}
+
+:root[data-fl-scheme="dark"] {
+  --fl-frame-solid: #0d0f12;
+  --fl-sidebar-solid: #1a1d24;
+  --fl-toolbar-solid: #23262e;
+  --fl-sheet: #0f1115;
+
+  --fl-glass-bg: rgba(48, 51, 58, 0.72);
+  --fl-glass-strong: rgba(50, 53, 60, 0.93);
+  --fl-panel-bg: rgba(50, 53, 60, 0.975);
+  --fl-glass-border: rgba(255, 255, 255, 0.14);
+  --fl-glass-edge: rgba(255, 255, 255, 0.08);
+  --fl-strip-tint: rgba(0, 0, 0, 0.34);
+  --fl-glass-shadow: 0 28px 64px rgba(0, 0, 0, 0.56), 0 2px 10px rgba(0, 0, 0, 0.32),
+    inset 0 0 0 1px var(--fl-glass-border);
+  --fl-ambient: none;
+
+  --fl-sidebar-bg: var(--fl-glass-bg);
+  --fl-frame: var(--fl-frame-solid);
+  --fl-field: rgba(255, 255, 255, 0.08);
+  --fl-field-sidebar: rgba(255, 255, 255, 0.09);
+  --fl-field-classic: rgba(0, 0, 0, 0.32);
+  --fl-band: rgba(61, 64, 70, 0.92);
+  --fl-field-focus: rgba(255, 255, 255, 0.14);
+  --fl-pin-bg: rgba(255, 255, 255, 0.085);
+  --fl-pin-hover: rgba(255, 255, 255, 0.15);
+  --fl-tab-active: rgba(255, 255, 255, 0.1);
+  --fl-tab-hover: rgba(255, 255, 255, 0.07);
+  --fl-press: rgba(255, 255, 255, 0.13);
+  --fl-hair: rgba(255, 255, 255, 0.13);
+  --fl-hair-soft: rgba(255, 255, 255, 0.08);
+  --fl-ink: #f3f5f8;
+  --fl-dim: rgba(243, 245, 248, 0.76);
+  --fl-mute: rgba(243, 245, 248, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-fl-scheme="light"]):not([data-fl-scheme="dark"]) {
+    --fl-frame-solid: #0d0f12;
+    --fl-sidebar-solid: #1a1d24;
+    --fl-toolbar-solid: #23262e;
+    --fl-sheet: #0f1115;
+
+    --fl-glass-bg: rgba(48, 51, 58, 0.72);
+    --fl-glass-strong: rgba(50, 53, 60, 0.93);
+    --fl-panel-bg: rgba(50, 53, 60, 0.975);
+    --fl-glass-border: rgba(255, 255, 255, 0.14);
+    --fl-glass-edge: rgba(255, 255, 255, 0.08);
+    --fl-strip-tint: rgba(0, 0, 0, 0.34);
+    --fl-glass-shadow: 0 28px 64px rgba(0, 0, 0, 0.56), 0 2px 10px rgba(0, 0, 0, 0.32),
+      inset 0 0 0 1px var(--fl-glass-border);
+    --fl-ambient: none;
+
+    --fl-sidebar-bg: var(--fl-glass-bg);
+    --fl-frame: var(--fl-frame-solid);
+    --fl-field: rgba(255, 255, 255, 0.08);
+    --fl-field-sidebar: rgba(255, 255, 255, 0.11);
+    --fl-field-classic: rgba(0, 0, 0, 0.32);
+    --fl-band: rgba(61, 64, 70, 0.92);
+    --fl-field-focus: rgba(255, 255, 255, 0.15);
+    --fl-pin-bg: rgba(255, 255, 255, 0.1);
+    --fl-pin-hover: rgba(255, 255, 255, 0.17);
+    --fl-tab-active: rgba(255, 255, 255, 0.09);
+    --fl-tab-hover: rgba(255, 255, 255, 0.07);
+    --fl-press: rgba(255, 255, 255, 0.13);
+    --fl-hair: rgba(255, 255, 255, 0.13);
+    --fl-hair-soft: rgba(255, 255, 255, 0.08);
+    --fl-ink: #f3f5f8;
+    --fl-dim: rgba(243, 245, 248, 0.76);
+    --fl-mute: rgba(243, 245, 248, 0.5);
+  }
+}
+
+/* Glass off (setting or reduced transparency): calm solid surfaces, no blur.
+   :root repeated three times so these tokens also win over the dark-scheme
+   blocks, which carry :root plus two :not() selectors (specificity 0,3,0). */
+:root:root:root[data-fl-glass="off"] {
+  --fl-glass-bg: var(--fl-sidebar-solid);
+  --fl-glass-strong: var(--fl-toolbar-solid);
+  --fl-panel-bg: var(--fl-toolbar-solid);
+  --fl-sidebar-bg: var(--fl-sidebar-solid);
+  --fl-frame: var(--fl-frame-solid);
+  --fl-strip-tint: color-mix(in srgb, var(--fl-ink) 7%, transparent);
+  --fl-ambient: none;
+  --fl-field: var(--fl-toolbar-solid);
+  --fl-field-sidebar: var(--fl-toolbar-solid);
+  --fl-field-classic: color-mix(in srgb, var(--fl-ink) 8%, var(--fl-toolbar-solid));
+  --fl-band: var(--fl-toolbar-solid);
+  --fl-field-focus: var(--fl-toolbar-solid);
+  --fl-pin-bg: color-mix(in srgb, var(--fl-ink) 5%, transparent);
+}
+:root[data-fl-glass="off"] #navigator-toolbox,
+:root[data-fl-glass="off"] #sidebar-container,
+:root[data-fl-glass="off"] #fl-glass-menu,
+:root[data-fl-glass="off"] .fl-tools-button,
+:root[data-fl-glass="off"] #urlbar .urlbar-background {
+  backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:root:root {
+    --fl-glass-bg: var(--fl-sidebar-solid);
+    --fl-glass-strong: var(--fl-toolbar-solid);
+  --fl-panel-bg: var(--fl-toolbar-solid);
+    --fl-sidebar-bg: var(--fl-sidebar-solid);
+    --fl-strip-tint: color-mix(in srgb, var(--fl-ink) 7%, transparent);
+    --fl-ambient: none;
+    --fl-field: var(--fl-toolbar-solid);
+    --fl-field-sidebar: var(--fl-toolbar-solid);
+    --fl-field-classic: color-mix(in srgb, var(--fl-ink) 8%, var(--fl-toolbar-solid));
+    --fl-band: var(--fl-toolbar-solid);
+  }
+  #navigator-toolbox,
+  #sidebar-container,
+  #fl-glass-menu,
+  .fl-tools-button,
+  #urlbar .urlbar-background {
+    backdrop-filter: none !important;
+  }
+}
+
+/* ---- Shared window canvas & glass chrome -------------------------------- */
+#remote-control-box {
+  display: none !important;
+}
+
+#main-window,
+body {
+  background-color: var(--fl-frame-solid) !important;
+  background-image: none !important;
+}
+
+#browser {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+#navigator-toolbox {
+  background-color: var(--fl-glass-bg) !important;
+  background-image: none !important;
+  backdrop-filter: blur(40px) saturate(1.35) brightness(1.02) !important;
+  transition: transform 420ms var(--fl-ease) !important;
+  will-change: transform;
+}
+
+/* ---- Window controls: native FinnUI glyphs, parked above the top-right
+   corner. A pointer nearing the corner slides them down (the bridge flips
+   data-fl-winclose); they retreat when it leaves. -------------------------- */
+.titlebar-buttonbox-container {
+  display: none !important;
+}
+
+#fl-window-controls {
+  position: fixed !important;
+  top: 4px !important;
+  right: 8px !important;
+  left: auto !important;
+  z-index: 2147483000 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  height: 26px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(calc(-100% - 8px)) !important;
+  transition: transform 220ms var(--fl-ease), opacity 160ms ease !important;
+}
+
+:root[data-fl-winclose="open"] #fl-window-controls,
+#fl-window-controls:hover,
+#fl-window-controls:focus-within {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+:root[inFullscreen] #fl-window-controls {
+  display: none !important;
+}
+
+#fl-window-controls .fl-win-btn {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--fl-dim) !important;
+  cursor: default;
+  opacity: 1 !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+
+#fl-window-controls .fl-win-btn:hover {
+  background-color: var(--fl-tab-hover) !important;
+  color: var(--fl-ink) !important;
+}
+
+#fl-window-controls .fl-win-btn:focus-visible {
+  outline: 2px solid var(--fl-accent) !important;
+  outline-offset: 1px !important;
+}
+
+#fl-window-controls .fl-win-btn > svg {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  pointer-events: none !important;
+}
+
+#fl-window-controls .fl-win-close:hover {
+  background-color: #d93a3f !important;
+  color: #ffffff !important;
+}
+
+:root[data-fl-window="maximized"] #fl-window-controls .fl-win-max,
+:root:not([data-fl-window="maximized"]) #fl-window-controls .fl-win-restore {
+  display: none !important;
+}
+
+/* ---- URL pill + fields shared by both layouts --------------------------- */
+#urlbar .urlbar-background,
+#urlbar > .urlbar-background {
+  background-color: var(--fl-field) !important;
+  border-radius: var(--fl-radius-pill) !important;
+  box-shadow: inset 0 0 0 1px var(--fl-hair-soft), 0 1px 2px rgba(15, 20, 26, 0.04) !important;
+  backdrop-filter: blur(18px) saturate(1.4) !important;
+}
+
+#urlbar:not([focused="true"]):hover > .urlbar-background {
+  background-color: var(--fl-field-focus) !important;
+  box-shadow: inset 0 0 0 1px var(--fl-hair) !important;
+}
+
+:root #urlbar[focused="true"] > .urlbar-background,
+:root #urlbar[focused="true"] .urlbar-background {
+  background-color: var(--fl-field-focus) !important;
+  box-shadow: 0 0 0 2px var(--fl-accent-soft), inset 0 0 0 1.5px var(--fl-accent) !important;
+}
+
+#urlbar[open] > .urlbar-background {
+  border-radius: var(--fl-radius-sheet) !important;
+}
+
+#urlbar .urlbar-input-container {
+  padding-inline-end: 4px !important;
+}
+
+/* ---- Tools button (injected by the bridge) ------------------------------ */
+.fl-tools-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background-color: transparent !important;
+  color: var(--fl-dim) !important;
+  cursor: default;
+  transition: background-color 160ms var(--fl-ease), color 160ms var(--fl-ease) !important;
+}
+
+.fl-tools-button:hover,
+.fl-tools-button[aria-expanded="true"] {
+  background-color: var(--fl-tab-hover) !important;
+  color: var(--fl-ink) !important;
+}
+
+.fl-tools-button:focus-visible {
+  outline: 2px solid var(--fl-accent) !important;
+  outline-offset: 1px !important;
+}
+
+/* ==== MODE A — CLASSIC: Elaris-style glass strip ========================= */
+/* Reference (Elaris): a 32px tab strip tinted one step darker than the 34px
+   toolbar band below it, and an active tab that is a hole in the tint
+   reaching down into the band. The hole is 30px tall, starts 2px below the
+   window top, is 192px wide with 8px top corners and small flares at the
+   bottom. The bridge publishes the selected tab's edges as --fl-tab-left /
+   --fl-tab-right; the strip tint is masked out between them, so the light
+   area is the same glass as the band below instead of a pill painted on top. */
+/* ==== MODE A — CLASSIC: Elaris-style two-row header ====================== */
+/* Reference (Elaris): one flat header of two compact rows. The top strip is
+   the tinted chrome; the active tab is a light chip that merges into a light
+   band running under the nav buttons up to the URL field, which sits nested
+   and one step darker inside that band. Right of the field the second row is
+   tinted chrome again, holding the page action icons. The bridge still
+   publishes --fl-tab-left / --fl-tab-right for anything that reads them. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #navigator-toolbox {
+  position: relative !important;
+  z-index: 15 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background-color: var(--fl-glass-bg) !important;
+  background-image: none !important;
+  backdrop-filter: blur(40px) saturate(1.35) brightness(1.02) !important;
+  box-shadow: inset 0 -1px 0 var(--fl-glass-edge) !important;
+  transform: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #TabsToolbar {
+  position: relative !important;
+  background-color: var(--fl-strip-tint) !important;
+  background-image: none !important;
+  padding: 0 96px 0 8px !important;
+  min-height: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  gap: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #TabsToolbar-customization-target {
+  position: relative !important;
+  z-index: 1 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabbrowser-tabs {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  align-items: flex-end !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabbrowser-arrowscrollbox {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  align-items: flex-end !important;
+}
+
+/* The bridge sizes the strip to its tabs, so scroll arrows have no job here. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabbrowser-arrowscrollbox::part(scrollbutton-up),
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabbrowser-arrowscrollbox::part(scrollbutton-down) {
+  display: none !important;
+  visibility: collapse !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  align-self: flex-end !important;
+  box-sizing: border-box !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab > .tab-stack {
+  height: 32px !important;
+  min-height: 32px !important;
+}
+
+/* Inactive tabs sit directly on the tint. The selected tab is the light chip:
+   30px tall, 2px from the top, 8px top corners, flush with the band below. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-background {
+  height: 30px !important;
+  min-height: 30px !important;
+  margin: 2px 0 0 0 !important;
+  border-radius: var(--fl-radius-ctl) var(--fl-radius-ctl) 0 0 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition:
+    background-color var(--finn-motion-hover-in) var(--fl-ease) !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) {
+  background-color: var(--fl-tab-hover) !important;
+  box-shadow: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[selected] > .tab-stack > .tab-background,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[pinned][selected] > .tab-stack > .tab-background {
+  background-color: var(--fl-band) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* The selected tab does not stop at a right angle against the nav band.
+   Two 6px fillets in the band colour fill the outside of its bottom corners
+   with a quarter circle, so the strip's tint curves into the band and the
+   tab visibly flows into the bar below, as in Elaris. They hang off the
+   toolbar itself because the arrow scrollbox clips at the tab strip's left
+   edge, where the first tab's fillet would otherwise be cut off. The bridge
+   publishes the selected tab's edges as --fl-tab-left / --fl-tab-right in
+   toolbar coordinates. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #TabsToolbar::before,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #TabsToolbar::after {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  width: var(--fl-radius-scoop) !important;
+  height: var(--fl-radius-scoop) !important;
+  border: none !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+  background-color: transparent !important;
+  z-index: 2 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #TabsToolbar::before {
+  left: calc(var(--fl-tab-left, -400px) - var(--fl-radius-scoop)) !important;
+  background-image: radial-gradient(circle at 0 0, transparent 0 var(--fl-radius-scoop), var(--fl-band) calc(var(--fl-radius-scoop) + 0.5px)) !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #TabsToolbar::after {
+  left: var(--fl-tab-right, -400px) !important;
+  background-image: radial-gradient(circle at 100% 0, transparent 0 var(--fl-radius-scoop), var(--fl-band) calc(var(--fl-radius-scoop) + 0.5px)) !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-content {
+  height: 32px !important;
+  padding: 2px 8px 0 10px !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[selected] .tab-content {
+  padding: 2px 8px 0 10px !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-icon-image {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  flex: 0 0 16px !important;
+}
+
+/* The container clips; the label itself owns the ellipsis so long titles fade
+   out with "…" instead of being cut mid-letter. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-label-container {
+  overflow: hidden !important;
+  min-width: 0 !important;
+  mask-image: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-label {
+  display: block !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
+  color: var(--fl-dim) !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab:hover .tab-label,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[selected] .tab-label {
+  color: var(--fl-ink) !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[selected] .tab-label {
+  font-weight: 600 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-close-button {
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 18px !important;
+  padding: 3px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  color: var(--fl-ink) !important;
+  opacity: 0 !important;
+  transition: opacity 140ms ease, background-color 140ms ease !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[selected] .tab-close-button {
+  opacity: 0.82 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab:hover .tab-close-button {
+  opacity: 0.8 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab[selected]:hover .tab-close-button,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-close-button:hover,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-close-button:focus-visible {
+  opacity: 1 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) .tabbrowser-tab .tab-close-button:hover {
+  background-color: var(--fl-press) !important;
+}
+
+/* "+" sits 8px after the last tab, a 28px button holding a 16px glyph. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabs-newtab-button {
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 0 2px 8px !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background-color: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: flex-end !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabs-newtab-button:hover {
+  background-color: var(--fl-tab-hover) !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabs-newtab-button > .toolbarbutton-icon {
+  width: 24px !important;
+  height: 24px !important;
+  padding: 5px !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  color: var(--fl-ink) !important;
+  opacity: 0.82 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabs-newtab-button:hover > .toolbarbutton-icon {
+  opacity: 1 !important;
+}
+
+/* Second row: 36px of light band across the full width, the row the active
+   tab chip merges into. The URL field is a darker inset on that band and the
+   page actions sit directly on the band, as in the Elaris reference. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar {
+  position: relative !important;
+  background-color: var(--fl-band) !important;
+  background-image: none !important;
+  padding: 0 10px 0 4px !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar-customization-target {
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar toolbarbutton.toolbarbutton-1:not(#fl-tools-button) {
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack {
+  width: 26px !important;
+  height: 26px !important;
+  padding: 5px !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar-container {
+  height: 26px !important;
+  min-height: 26px !important;
+  margin: 0 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar {
+  --urlbar-height: 26px !important;
+  --urlbar-container-height: 26px !important;
+  --urlbar-min-height: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar > #urlbar-input-container {
+  height: 26px !important;
+  padding-inline: 10px 4px !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar .urlbar-background,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar > .urlbar-background {
+  border-radius: var(--fl-radius-field) !important;
+  background-color: var(--fl-field-classic) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--fl-hair-soft) !important;
+  backdrop-filter: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar:not([focused="true"]):hover .urlbar-background {
+  background-color: var(--fl-field-classic) !important;
+  box-shadow: inset 0 0 0 1px var(--fl-hair) !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar[focused="true"] .urlbar-background {
+  background-color: var(--fl-field-focus) !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #page-action-buttons,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #star-button-box,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #unified-extensions-button {
+  display: revert !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #fl-tools-button {
+  width: 26px !important;
+  height: 28px !important;
+  min-width: 26px !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #PanelUI-menu-button > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5.5' r='1.6' fill='black'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='black'/%3E%3Ccircle cx='12' cy='18.5' r='1.6' fill='black'/%3E%3C/svg%3E") !important;
+  mask-size: 18px 18px !important;
+  mask-repeat: no-repeat !important;
+  mask-position: center !important;
+  padding: 0 !important;
+}
+
+/* No search-engine picker in the address bar. Firefox puts an engine
+   switcher (icon + dropdown) at the start of the field, a "This time, search
+   with" one-off row under the results and a search-mode label; all of it goes
+   away in every layout and in private windows. The engine is only picked once,
+   in Settings > Search. The placeholder is kept engine-free by the bridge. */
+#urlbar .searchmode-switcher,
+#urlbar .searchmode-switcher-dropmarker,
+#urlbar #urlbar-search-mode-indicator,
+#urlbar #urlbar-label-box,
+#urlbar .search-one-offs,
+#urlbarView .search-one-offs,
+#searchmode-switcher-panel-list-urlbar {
+  display: none !important;
+}
+
+/* Classic URL field: the tracker shield / trust glyph belongs to the stock
+   look, so the field starts with the address itself at a 12px inset. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar #identity-box,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar #tracking-protection-icon-container,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar #trust-icon-container,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar #urlbar-search-mode-indicator {
+  display: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #urlbar .urlbar-input-container {
+  padding-inline: 12px 4px !important;
+}
+
+/* Page sheet: full width right under the toolbar, rounded bottom corners. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabbrowser-tabbox {
+  margin: 0 !important;
+  border-radius: 0 0 var(--fl-radius-sheet) var(--fl-radius-sheet) !important;
+  border: none !important;
+  background-color: var(--fl-sheet) !important;
+  box-shadow: none !important;
+  overflow: clip !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabbrowser-tabpanels,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) browser[type="content"] {
+  background-color: var(--fl-sheet) !important;
+  border-radius: 0 0 var(--fl-radius-sheet) var(--fl-radius-sheet) !important;
+}
+
+
+/* Bookmark star: a 16px outline glyph inside the address field. Firefox
+   paints the unstarred state with a muted inherited fill that nearly
+   vanished on the dark field, so pin it to full ink while leaving the
+   starred (accent) state untouched. */
+#star-button:not([starred]) {
+  color: var(--fl-ink) !important;
+  fill: var(--fl-ink) !important;
+  --urlbar-icon-fill-opacity: 1 !important;
+  opacity: 1 !important;
+}
+
+#star-button:not([starred]) > .urlbar-icon,
+#star-button:not([starred]) > image,
+#star-button:not([starred]) .toolbarbutton-icon {
+  fill: var(--fl-ink) !important;
+  opacity: 1 !important;
+}
+
+/* ---- Classic pass 2: Elaris alignment ----------------------------------- */
+/* No titlebar spacer in the strip: tabs start at the left edge, the native
+   FinnUI glyph controls close the row on the right. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #TabsToolbar > .titlebar-spacer {
+  display: none !important;
+}
+
+/* Left cluster is back / forward / reload only, on Elaris's ~31px pitch. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar {
+  padding: 0 10px 0 4px !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #sidebar-button {
+  display: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #nav-bar-customization-target > #back-button,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #nav-bar-customization-target > #forward-button,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #nav-bar-customization-target > #stop-reload-button {
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+}
+
+/* Firefox pins #reload-button to 32px (author !important beats user rules
+   here) while its column is 28px, which pushed the refresh glyph 2px below
+   the address field's centre. Centring the taller box in the 28px column
+   lines the glyph up with back, forward and the field without resizing it. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #stop-reload-button > #reload-button {
+  align-self: center !important;
+  margin-block: 0 !important;
+  padding: 0 !important;
+}
+
+/* A 4px column gap gives the whole row its compact ~30px rhythm without
+   fighting the base toolbar-button margin reset. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #nav-bar-customization-target {
+  column-gap: 4px !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #urlbar-container {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Right cluster: downloads, extensions, account, then the tools button as the
+   closing dots, in that order (DOM order differs, so flex order sets it). */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #PanelUI-button {
+  display: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #downloads-button,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #fxa-toolbar-menu-button,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #unified-extensions-button {
+  display: flex !important;
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #downloads-button { order: 1 !important; }
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #unified-extensions-button { order: 2 !important; }
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #fxa-toolbar-menu-button { order: 3 !important; }
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #fl-tools-button { order: 4 !important; }
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #fl-tools-button {
+  color: var(--fl-dim) !important;
+  opacity: 1 !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #fl-tools-button:hover,
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #fl-tools-button[aria-expanded="true"] {
+  color: var(--fl-ink) !important;
+  background-color: var(--fl-tab-hover) !important;
+}
+
+/* In classic the tools button closes the row as three dots, like Elaris. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #fl-tools-button > svg {
+  display: none !important;
+}
+
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #nav-bar #fl-tools-button::before {
+  content: "" !important;
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  background-color: currentColor !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5.5' r='1.6' fill='black'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='black'/%3E%3Ccircle cx='12' cy='18.5' r='1.6' fill='black'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5.5' r='1.6' fill='black'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='black'/%3E%3Ccircle cx='12' cy='18.5' r='1.6' fill='black'/%3E%3C/svg%3E") !important;
+  -webkit-mask-size: 18px 18px !important;
+  mask-size: 18px 18px !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+}
+
+/* ==== MODE B — SIDEBAR: Zen-style glass rail ============================= */
+/* The glass lives on #sidebar-container (full rail height); the fixed header
+   stays transparent so both share one pane instead of stacking two layers. */
+:root:has(#vertical-tabs #tabbrowser-tabs) #navigator-toolbox {
+  top: 0 !important;
+  left: 0 !important;
+  width: var(--fl-sidebar-w) !important;
+  max-width: var(--fl-sidebar-w) !important;
+  height: var(--fl-sidebar-nav-h) !important;
+  padding: 2px var(--fl-sidebar-pad) 0 var(--fl-sidebar-pad) !important;
+  background: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #browser {
+  background-color: transparent !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #nav-bar {
+  width: var(--fl-sidebar-inner) !important;
+  max-width: var(--fl-sidebar-inner) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #nav-bar-customization-target {
+  width: var(--fl-sidebar-inner) !important;
+  max-width: var(--fl-sidebar-inner) !important;
+  row-gap: 0 !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #back-button,
+:root:has(#vertical-tabs #tabbrowser-tabs) #forward-button,
+:root:has(#vertical-tabs #tabbrowser-tabs) #stop-reload-button {
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #back-button > .toolbarbutton-icon,
+:root:has(#vertical-tabs #tabbrowser-tabs) #forward-button > .toolbarbutton-icon,
+:root:has(#vertical-tabs #tabbrowser-tabs) #reload-button > .toolbarbutton-icon {
+  width: 26px !important;
+  height: 26px !important;
+  padding: 5px !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #urlbar-container {
+  margin-top: 7px !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #urlbar:not([open]) {
+  --urlbar-height: 36px !important;
+  --urlbar-container-height: 36px !important;
+  --urlbar-min-height: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #urlbar:not([open]) > #urlbar-input-container {
+  height: 36px !important;
+  padding-inline: 12px 6px !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #urlbar .urlbar-background {
+  border-radius: var(--fl-radius-pill) !important;
+  background-color: var(--fl-pin-bg) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--fl-hair-soft), 0 1px 2px rgba(15, 20, 26, 0.04) !important;
+  backdrop-filter: blur(18px) saturate(1.4) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #urlbar[focused="true"] .urlbar-background {
+  background-color: var(--fl-field-focus) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #urlbar-input {
+  font-size: calc(15px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 450 !important;
+  color: var(--fl-ink) !important;
+  opacity: 1 !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #urlbar-input-box {
+  opacity: 1 !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #urlbar-input::placeholder {
+  color: var(--fl-dim) !important;
+  opacity: 0.86 !important;
+}
+
+/* Toolbar tools button in sidebar mode sits directly under #nav-bar so the
+   overflowable toolbar never moves it into the overflow panel. */
+:root:has(#vertical-tabs #tabbrowser-tabs) #nav-bar #fl-tools-button {
+  position: static !important;
+  order: -1 !important;
+  margin: 0 !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  color: var(--fl-ink) !important;
+  opacity: 0.82 !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #nav-bar #fl-tools-button:hover,
+:root:has(#vertical-tabs #tabbrowser-tabs) #nav-bar #fl-tools-button[aria-expanded="true"] {
+  opacity: 1 !important;
+}
+
+/* Zen's header has no sidebar toggle: the wide rail is the only state. */
+:root:has(#vertical-tabs #tabbrowser-tabs) #sidebar-button {
+  display: none !important;
+}
+
+
+/* Zen rail: one full-height pane of frosted glass, lit from the top-left. */
+:root:has(#vertical-tabs #tabbrowser-tabs) #sidebar-container {
+  padding-top: var(--fl-sidebar-nav-h) !important;
+  background-color: var(--fl-glass-bg) !important;
+  background-image: none !important;
+  backdrop-filter: blur(40px) saturate(1.35) brightness(1.02) !important;
+  border: none !important;
+  box-shadow: inset -1px 0 0 var(--fl-glass-edge), inset 1px 0 0 rgba(255, 255, 255, 0.4) !important;
+  transition: padding-top 420ms var(--fl-ease) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #navigator-toolbox::after {
+  display: none !important;
+  content: none !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) sidebar-main {
+  background: transparent !important;
+  padding: 4px var(--fl-sidebar-pad) 8px var(--fl-sidebar-pad) !important;
+}
+
+/* Zen has no "Tabs" heading: pinned tiles flow straight into the tab list. */
+:root:has(#vertical-tabs #tabbrowser-tabs) sidebar-main[expanded] #tabbrowser-arrowscrollbox::before {
+  content: none !important;
+  display: none !important;
+}
+/* Pinned favourites: Zen's two-up tile row. The pinned container is an
+   arrowscrollbox, so its tabs live in the shadow slot (part items-wrapper);
+   that slot is the grid, and the scrollbox inside it takes the full rail
+   width. 195px inner width gives two 94px tiles with a 7px gutter, exactly
+   like the reference. With no pins the container reserves 43px, which would
+   push the first tab down, so it is hidden until it holds a tab. */
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container:not(:has(.tabbrowser-tab)) {
+  display: none !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  margin: 0 0 7px 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  /* The tabs live in a slot inside the scrollbox shadow tree, so the grid is
+     Firefox's own (auto-fit). Steering its two variables gives two columns;
+     the tile background pulls in by half the gutter to keep a 7px channel. */
+  --tab-pinned-min-width: 94px !important;
+  --tab-pinned-min-width-expanded: 94px !important;
+  --tab-container-margin-inline-pinned-expanded: 0px !important;
+  /* Row pitch: 44px tile + 7px gutter (Firefox's default pitch is 43px). */
+  --tab-height-with-margin-padding: 51px !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container::part(scrollbox) {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #vertical-pinned-tabs-splitter {
+  display: none !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container .tabbrowser-tab {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container .tabbrowser-tab > .tab-stack,
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container .tabbrowser-tab .tab-content {
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container .tabbrowser-tab .tab-content {
+  justify-content: center !important;
+  gap: 0 !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container .tabbrowser-tab .tab-background {
+  width: calc(100% - 7px) !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 auto !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background-color: var(--fl-pin-bg) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--fl-hair-soft), var(--fl-shadow-pin) !important;
+  transition:
+    background-color var(--finn-motion-hover-in) var(--fl-ease),
+    box-shadow var(--finn-motion-hover-in) var(--fl-ease) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container .tabbrowser-tab:hover .tab-background {
+  background-color: var(--fl-pin-hover) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container .tabbrowser-tab[selected] .tab-background {
+  background-color: color-mix(in srgb, var(--fl-accent) 12%, var(--fl-tab-active)) !important;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--fl-accent) 86%, transparent),
+    0 6px 16px color-mix(in srgb, var(--fl-accent) 20%, transparent) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #pinned-tabs-container .tab-icon-image {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Tab rows: 40px rows on a 43px pitch, milk glass on the active row */
+:root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox .tabbrowser-tab {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 0 3px 0 !important;
+  padding: 0 !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox .tabbrowser-tab > .tab-stack,
+:root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox .tabbrowser-tab .tab-background {
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox .tabbrowser-tab .tab-background {
+  border-radius: var(--fl-radius-ctl) !important;
+  border: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) {
+  background-color: var(--fl-tab-hover) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox .tabbrowser-tab[selected] > .tab-stack > .tab-background {
+  background-color: var(--fl-tab-active) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--fl-hair-soft), 0 1px 3px rgba(15, 20, 26, 0.07) !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox .tabbrowser-tab .tab-content {
+  height: 40px !important;
+  padding: 0 10px 0 12px !important;
+  gap: 9px !important;
+}
+
+/* "+ New Tab" closes the list behind a hairline, aligned with the URL pill. */
+:root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-arrowscrollbox #tabs-newtab-button {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 10px 0 34px !important;
+  margin: 8px 0 0 0 !important;
+  border-top: 1px solid var(--fl-hair-soft) !important;
+  border-radius: 0 0 var(--fl-radius-ctl) var(--fl-radius-ctl) !important;
+  background-position: 12px 58% !important;
+  background-size: 15px 15px !important;
+  font-size: calc(14px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
+}
+
+
+/* The collapsed launcher splitter still carries a -4px UA margin, which would
+   tuck the sheet under the rail; drop it so the joined edge is exact. */
+:root:has(#vertical-tabs #tabbrowser-tabs) #sidebar-launcher-splitter {
+  display: none !important;
+}
+
+/* Page sheet joined to the rail: no gap, only the left corners are round. */
+:root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-tabbox {
+  margin: 0 !important;
+  border-radius: var(--fl-radius-sheet) 0 0 var(--fl-radius-sheet) !important;
+  border: none !important;
+  background-color: var(--fl-sheet) !important;
+  box-shadow: none !important;
+  overflow: clip !important;
+}
+
+:root:has(#vertical-tabs #tabbrowser-tabs) #tabbrowser-tabpanels,
+:root:has(#vertical-tabs #tabbrowser-tabs) browser[type="content"] {
+  border-radius: var(--fl-radius-sheet) 0 0 var(--fl-radius-sheet) !important;
+}
+
+/* ---- Glass tools popover (injected by the bridge) ----------------------- */
+#fl-glass-menu {
+  position: fixed !important;
+  z-index: 2147483000 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  padding: 8px !important;
+  border-radius: var(--fl-radius-sheet) !important;
+  background-color: var(--fl-glass-strong) !important;
+  background-image: none !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+  backdrop-filter: blur(40px) saturate(1.35) brightness(1.02) !important;
+  box-shadow: var(--fl-glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 220ms var(--fl-ease) !important;
+}
+
+#fl-glass-menu[hidden] {
+  display: none !important;
+}
+
+#fl-glass-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+#fl-glass-menu .fl-gm-tabs {
+  display: flex !important;
+  gap: 5px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+}
+
+/* Zen's quick actions: four equal, wide, short tiles that fill the panel. */
+#fl-glass-menu .fl-gm-tab {
+  flex: 1 1 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 27px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background-color: color-mix(in srgb, var(--fl-ink) 6%, transparent) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--fl-ink) !important;
+  cursor: default;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+
+#fl-glass-menu .fl-gm-tab svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+#fl-glass-menu .fl-gm-tab:hover {
+  background-color: color-mix(in srgb, var(--fl-ink) 11%, transparent) !important;
+  color: var(--fl-ink) !important;
+}
+
+#fl-glass-menu .fl-gm-tab.is-done {
+  color: var(--fl-accent) !important;
+}
+
+#fl-glass-menu .fl-gm-section {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  padding: 3px 3px 0 !important;
+}
+
+#fl-glass-menu .fl-gm-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  color: var(--fl-ink) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+#fl-glass-menu .fl-gm-link {
+  border: none !important;
+  background: color-mix(in srgb, var(--fl-ink) 6%, transparent) !important;
+  color: var(--fl-ink) !important;
+  font: inherit !important;
+  font-size: 11.5px !important;
+  font-weight: 550 !important;
+  padding: 2px 8px !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  cursor: default;
+}
+
+#fl-glass-menu .fl-gm-link:hover {
+  background: color-mix(in srgb, var(--fl-ink) 11%, transparent) !important;
+}
+
+#fl-glass-menu .fl-gm-ext {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 30px !important;
+  padding-bottom: 0 !important;
+}
+
+#fl-glass-menu .fl-gm-ext-empty {
+  padding-left: 3px !important;
+  color: var(--fl-dim) !important;
+  font-size: 11.5px !important;
+}
+
+#fl-glass-menu .fl-gm-ext-empty[hidden] {
+  display: none !important;
+}
+
+#fl-glass-menu .fl-gm-ext-icon {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 4px !important;
+}
+
+#fl-glass-menu .fl-gm-ext-tile {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: color-mix(in srgb, var(--fl-ink) 6%, transparent) !important;
+  color: var(--fl-ink) !important;
+  box-shadow: none !important;
+  cursor: default;
+}
+
+#fl-glass-menu .fl-gm-ext-tile svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+#fl-glass-menu .fl-gm-ext-tile:hover {
+  background: color-mix(in srgb, var(--fl-ink) 11%, transparent) !important;
+}
+
+#fl-glass-menu .fl-gm-ext-add {
+  background: color-mix(in srgb, var(--fl-ink) 6%, transparent) !important;
+  color: var(--fl-ink) !important;
+  opacity: 0.86 !important;
+}
+
+#fl-glass-menu .fl-gm-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  width: 100% !important;
+  padding: 3px 3px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--fl-ink) !important;
+  text-align: left !important;
+  font: inherit !important;
+  cursor: default;
+}
+
+#fl-glass-menu .fl-gm-row:hover {
+  background: var(--fl-tab-hover) !important;
+}
+
+#fl-glass-menu .fl-gm-shield {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  flex: 0 0 28px !important;
+  border-radius: 999px !important;
+  background: var(--fl-accent) !important;
+  color: #ffffff !important;
+}
+
+#fl-glass-menu .fl-gm-shield svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+#fl-glass-menu .fl-gm-rowtext {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  min-width: 0 !important;
+}
+
+#fl-glass-menu .fl-gm-rowtext strong {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+}
+
+#fl-glass-menu .fl-gm-rowtext small {
+  font-size: 11px !important;
+  color: var(--fl-dim) !important;
+}
+
+#fl-glass-menu .fl-gm-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-top: 1px !important;
+  padding: 8px 3px 0 !important;
+  border-top: 1px solid var(--fl-hair-soft) !important;
+}
+
+#fl-glass-menu .fl-gm-secure,
+#fl-glass-menu .fl-gm-more {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 25px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--fl-ink) 6%, transparent) !important;
+  color: var(--fl-ink) !important;
+  font: inherit !important;
+  font-size: 11.5px !important;
+  font-weight: 550 !important;
+  cursor: default;
+}
+
+#fl-glass-menu .fl-gm-secure:hover,
+#fl-glass-menu .fl-gm-more:hover {
+  background: color-mix(in srgb, var(--fl-ink) 11%, transparent) !important;
+  color: var(--fl-ink) !important;
+}
+
+#fl-glass-menu .fl-gm-secure svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+#fl-glass-menu.is-insecure .fl-gm-secure {
+  color: #b45309 !important;
+}
+
+#fl-glass-menu .fl-gm-more {
+  width: 25px !important;
+  height: 25px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  justify-content: center !important;
+}
+
+#fl-glass-menu .fl-gm-more svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+#fl-glass-menu .fl-gm-toast {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 50px !important;
+  transform: translate(-50%, 4px) !important;
+  padding: 6px 10px !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: var(--fl-ink) !important;
+  color: var(--fl-surface-canvas, #ffffff) !important;
+  font-size: 11.5px !important;
+  font-weight: 550 !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 160ms ease, transform 200ms var(--fl-ease) !important;
+}
+
+#fl-glass-menu .fl-gm-toast.is-show {
+  opacity: 1 !important;
+  transform: translate(-50%, 0) !important;
+}
+
+#fl-glass-menu button:focus-visible {
+  outline: 2px solid var(--fl-accent) !important;
+  outline-offset: 1px !important;
+}
+
+/* ---- App menu (native #appMenu-popup): Quiet Glass ---------------------- */
+/* The panel paints its surface in a closed shadow slot that reads the panel
+   variables, so the glass is set through those variables and a backdrop blur
+   on the panel itself. Items, separators and the zoom stepper are styled
+   directly so the menu matches the tools popover in both themes. */
+#appMenu-popup {
+  --panel-background-color: var(--fl-panel-bg) !important;
+  --panel-text-color: var(--fl-ink) !important;
+  --panel-border-color: var(--fl-glass-border) !important;
+  --panel-border-radius: var(--fl-radius-sheet) !important;
+  --panel-box-shadow: 0 22px 52px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1px var(--fl-glass-border) !important;
+  --panel-padding: 0 !important;
+  --panel-subview-body-padding-block: 6px !important;
+  --panel-menuitem-border-radius: var(--fl-radius-ctl) !important;
+  --panel-menuitem-padding-block: 6px !important;
+  --panel-menuitem-padding-inline: 10px !important;
+  --panel-menuitem-margin-inline: 6px !important;
+  --panel-separator-color: var(--fl-hair-soft) !important;
+  --panel-separator-padding-block: 4px !important;
+  --panel-separator-padding-inline: 8px !important;
+  --button-background-color-menu: transparent !important;
+  --button-background-color-menu-hover: var(--fl-tab-hover) !important;
+  --button-text-color-menu: var(--fl-ink) !important;
+  --button-text-color-menu-hover: var(--fl-ink) !important;
+  --button-text-color-menu-disabled: var(--fl-dim) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: blur(40px) saturate(1.12) !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+}
+
+#appMenu-popup panelview {
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+}
+
+#appMenu-popup .panel-subview-body {
+  padding: 6px 0 !important;
+  color: var(--fl-ink) !important;
+}
+
+#appMenu-popup .panel-subview-body > toolbarseparator {
+  appearance: none !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 9px !important;
+  min-height: 9px !important;
+  margin: 0 6px !important;
+  padding: 4px 8px !important;
+  color: transparent !important;
+  background: none !important;
+}
+
+#appMenu-popup .panel-subview-body > toolbarseparator::before {
+  border: none !important;
+  border-top: 1px solid var(--fl-hair-soft) !important;
+  height: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  opacity: 1 !important;
+}
+
+#appMenu-popup .subviewbutton,
+#appMenu-popup .panel-banner-item {
+  appearance: none !important;
+  min-height: 34px !important;
+  margin: 0 6px !important;
+  padding: 6px 10px !important;
+  border: none !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--fl-ink) !important;
+  fill: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.003em !important;
+}
+
+#appMenu-popup .subviewbutton:not([disabled]):is(:hover, :hover:active, :focus-visible),
+#appMenu-popup .panel-banner-item:not([disabled]):is(:hover, :hover:active, :focus-visible) {
+  background-color: var(--fl-tab-hover) !important;
+  color: var(--fl-ink) !important;
+}
+
+#appMenu-popup .subviewbutton[disabled] {
+  opacity: 0.42 !important;
+}
+
+#appMenu-popup .subviewbutton > .toolbarbutton-icon {
+  width: 16px !important;
+  height: 16px !important;
+  margin-inline-end: 6px !important;
+  color: var(--fl-dim) !important;
+  fill: var(--fl-dim) !important;
+}
+
+#appMenu-popup .subviewbutton > .toolbarbutton-text {
+  color: inherit !important;
+}
+
+#appMenu-popup .subviewbutton[shortcut]::after {
+  margin-inline-start: 16px !important;
+  color: var(--fl-dim) !important;
+  font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 450 !important;
+  letter-spacing: 0 !important;
+  opacity: 0.9 !important;
+}
+
+#appMenu-popup .subviewbutton-nav::after {
+  color: var(--fl-dim) !important;
+  fill: var(--fl-dim) !important;
+  opacity: 0.72 !important;
+}
+
+#appMenu-popup .subviewbutton-back {
+  border-radius: 6px !important;
+  color: var(--fl-ink) !important;
+  fill: var(--fl-ink) !important;
+}
+
+#appMenu-popup .panel-header {
+  padding: 4px 6px 0 !important;
+  color: var(--fl-ink) !important;
+}
+
+#appMenu-popup .panel-header > h1 {
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(14px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+#appMenu-popup .subview-subheader {
+  color: var(--fl-dim) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(11.5px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 550 !important;
+  padding-inline: 16px !important;
+}
+
+/* Zoom stepper: quiet label on the left, three glyph buttons and fullscreen. */
+#appMenu-popup #appMenu-zoom-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  min-height: 34px !important;
+  margin: 0 6px !important;
+  padding: 4px 8px 4px 10px !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: transparent !important;
+  color: var(--fl-ink) !important;
+}
+
+#appMenu-popup #appMenu-zoom-controls > .toolbarbutton-text {
+  flex: 1 1 auto !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 500 !important;
+}
+
+#appMenu-popup #appMenu-zoom-controls > .subviewbutton {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  margin: 0 !important;
+  padding: 5px !important;
+  border-radius: 6px !important;
+  justify-content: center !important;
+}
+
+#appMenu-popup #appMenu-zoom-controls > .subviewbutton:hover:not([disabled]) {
+  background-color: var(--fl-tab-hover) !important;
+}
+
+#appMenu-popup #appMenu-zoom-controls > .subviewbutton > .toolbarbutton-icon {
+  margin: 0 !important;
+}
+
+#appMenu-popup #appMenu-zoomReset-button2 {
+  width: auto !important;
+  min-width: 48px !important;
+  padding: 0 6px !important;
+}
+
+#appMenu-popup #appMenu-zoomReset-button2 > .toolbarbutton-text {
+  padding-inline-start: 0 !important;
+  text-align: center !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+#appMenu-popup #appMenu-zoomReset-button2::after {
+  content: none !important;
+}
+
+/* Classic strip: hide the shadow-DOM scroll buttons and let the bridge size the
+   strip to its tabs so the pill row starts flush with the toolbar padding. */
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabbrowser-arrowscrollbox::part(scrollbutton-up),
+:root:not(:has(#vertical-tabs #tabbrowser-tabs)) #tabbrowser-arrowscrollbox::part(scrollbutton-down) {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #navigator-toolbox,
+  #sidebar-container,
+  .titlebar-buttonbox-container,
+  #fl-glass-menu,
+  #fl-window-controls,
+  .fl-tools-button {
+    transition: none !important;
+  }
+}
+
+:root[data-fl-motion="reduced"] #navigator-toolbox,
+:root[data-fl-motion="reduced"] #sidebar-container,
+:root[data-fl-motion="reduced"] .titlebar-buttonbox-container,
+:root[data-fl-motion="reduced"] #fl-glass-menu {
+  transition: none !important;
+}
+
+/* ---- Extensions popover (#unified-extensions-panel): Quiet Glass -------- */
+/* Same surface, corners and rows as the tools popover and the app menu,
+   so the toolbar panel reads as part of the same family in both themes. */
+#unified-extensions-panel {
+  --panel-background-color: var(--fl-panel-bg) !important;
+  --panel-text-color: var(--fl-ink) !important;
+  --panel-border-color: var(--fl-glass-border) !important;
+  --panel-border-radius: var(--fl-radius-sheet) !important;
+  --panel-box-shadow: 0 22px 52px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1px var(--fl-glass-border) !important;
+  --panel-padding: 0 !important;
+  --panel-menuitem-border-radius: var(--fl-radius-ctl) !important;
+  --panel-menuitem-padding-block: 6px !important;
+  --panel-menuitem-padding-inline: 8px !important;
+  --panel-menuitem-margin-inline: 6px !important;
+  --panel-separator-color: var(--fl-hair-soft) !important;
+  --panel-separator-padding-block: 4px !important;
+  --panel-separator-padding-inline: 8px !important;
+  --uei-button-bgcolor: transparent !important;
+  --uei-button-color: var(--fl-ink) !important;
+  --uei-button-hover-bgcolor: var(--fl-tab-hover) !important;
+  --uei-button-hover-color: var(--fl-ink) !important;
+  --uei-button-active-bgcolor: var(--fl-tab-hover) !important;
+  --uei-button-active-color: var(--fl-ink) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: blur(40px) saturate(1.12) !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+}
+
+#unified-extensions-panel #unified-extensions-view {
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+}
+
+#unified-extensions-panel .panel-header {
+  justify-content: flex-start !important;
+  padding: 12px 16px 2px !important;
+}
+
+#unified-extensions-panel .panel-header > h1 {
+  flex: 1 !important;
+  color: var(--fl-dim) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  text-align: start !important;
+}
+
+#unified-extensions-panel .panel-subview-body {
+  padding: 4px 0 !important;
+  color: var(--fl-ink) !important;
+}
+
+#unified-extensions-panel .panel-subview-body > toolbarseparator,
+#unified-extensions-panel #unified-extensions-view > toolbarseparator {
+  appearance: none !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 9px !important;
+  min-height: 9px !important;
+  margin: 0 6px !important;
+  padding: 4px 8px !important;
+  color: transparent !important;
+  background: none !important;
+}
+
+#unified-extensions-panel .panel-subview-body > toolbarseparator::before,
+#unified-extensions-panel #unified-extensions-view > toolbarseparator::before {
+  content: "" !important;
+  flex: 1 !important;
+  border: none !important;
+  border-top: 1px solid var(--fl-hair-soft) !important;
+  height: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  opacity: 1 !important;
+}
+
+#unified-extensions-panel .unified-extensions-item {
+  margin-block: 1px !important;
+}
+
+#unified-extensions-panel .unified-extensions-item-action-button.subviewbutton,
+#unified-extensions-panel .unified-extensions-item-menu-button.subviewbutton,
+#unified-extensions-panel #unified-extensions-manage-extensions,
+#unified-extensions-panel #unified-extensions-discover-extensions {
+  appearance: none !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 6px 8px !important;
+  border: none !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--fl-ink) !important;
+  fill: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 500 !important;
+}
+
+#unified-extensions-panel #unified-extensions-manage-extensions {
+  border-radius: var(--fl-radius-ctl) !important;
+  margin: 0 6px !important;
+  min-height: 34px !important;
+  padding: 6px 10px !important;
+}
+
+#unified-extensions-panel .unified-extensions-item-action-button.subviewbutton:not([disabled]):is(:hover, :hover:active, :focus-visible),
+#unified-extensions-panel .unified-extensions-item-menu-button.subviewbutton:not([disabled]):is(:hover, :hover:active, :focus-visible),
+#unified-extensions-panel #unified-extensions-manage-extensions:not([disabled]):is(:hover, :hover:active, :focus-visible),
+#unified-extensions-panel #unified-extensions-discover-extensions:not([disabled]):is(:hover, :hover:active, :focus-visible) {
+  background-color: var(--fl-tab-hover) !important;
+  color: var(--fl-ink) !important;
+}
+
+#unified-extensions-panel .unified-extensions-item-icon {
+  width: 28px !important;
+  height: 28px !important;
+  margin-inline: 6px 10px !important;
+}
+
+#unified-extensions-panel .unified-extensions-item-name {
+  color: var(--fl-ink) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 500 !important;
+}
+
+#unified-extensions-panel .unified-extensions-item-message {
+  color: var(--fl-dim) !important;
+  font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 450 !important;
+}
+
+#unified-extensions-panel .unified-extensions-item-menu-button > .toolbarbutton-icon {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 6px !important;
+  border-radius: 6px !important;
+  color: var(--fl-dim) !important;
+  fill: var(--fl-dim) !important;
+}
+
+#unified-extensions-panel .unified-extensions-item-menu-button:hover > .toolbarbutton-icon {
+  color: var(--fl-ink) !important;
+  fill: var(--fl-ink) !important;
+}
+
+/* Empty state: drop the Firefox illustration, keep a calm two-line message. */
+#unified-extensions-panel #unified-extensions-empty-state > img {
+  display: none !important;
+}
+
+#unified-extensions-panel #unified-extensions-empty-state > h2 {
+  margin: 12px 14px 2px !important;
+  padding: 0 !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(14px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 600 !important;
+  text-align: start !important;
+}
+
+#unified-extensions-panel #unified-extensions-empty-state > description {
+  margin: 0 14px 10px !important;
+  padding: 0 !important;
+  color: var(--fl-dim) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(12.5px * var(--fl-font-scale-factor, 1)) !important;
+  text-align: start !important;
+}
+
+
+/* ---- Built-in Flourish pages: clean flourish:// address ------------------ */
+/* Settings, Onboarding, Downloads and Error run from local chrome files; the
+   bridge swaps the toolbar text to flourish://<page> and flags the window, so
+   the file path and the padlock never show up. */
+:root[data-fl-internal="1"] #nav-bar #urlbar #identity-box,
+:root[data-fl-internal="1"] #nav-bar #urlbar #tracking-protection-icon-container,
+:root[data-fl-internal="1"] #nav-bar #urlbar #star-button-box,
+:root[data-fl-internal="1"] #nav-bar #urlbar #page-action-buttons,
+:root[data-fl-internal="1"] #nav-bar #urlbar #urlbar-go-button,
+:root[data-fl-internal="1"] #nav-bar #urlbar .urlbar-page-action {
+  display: none !important;
+}
+
+:root[data-fl-internal="1"] #nav-bar #urlbar #urlbar-input {
+  color: var(--fl-ink) !important;
+  padding-inline-start: 6px !important;
+}
+
+
+/* ---- Quiet Glass: native menus (page, tab, bookmarks, sidebar, zoom) ---- */
+/* Firefox paints menupopups from system colours in its own shadow content.
+   These tokens reach that content, so every menu in the browser picks up the
+   same paper, corner, row rhythm and hover pill. */
+menupopup {
+  --panel-background-color: var(--fl-panel-bg) !important;
+  --panel-text-color: var(--fl-ink) !important;
+  --panel-border-color: var(--fl-glass-border) !important;
+  --panel-border-radius: var(--fl-radius-sheet) !important;
+  --panel-padding: 6px !important;
+  --panel-padding-block: 6px !important;
+  --panel-box-shadow: 0 22px 52px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  --panel-separator-color: var(--fl-hair-soft) !important;
+  --menuitem-border-radius: var(--fl-radius-ctl) !important;
+  --menuitem-margin: 0 !important;
+  --menuitem-padding-block: 5px !important;
+  --menuitem-padding-inline: 8px !important;
+  --menuitem-text-padding-block: 2px !important;
+  --menuitem-icon-margin-block: 0 !important;
+  --menuitem-icon-fill: var(--fl-dim) !important;
+  --menuitem-max-width: 34em !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  color: var(--fl-ink) !important;
+}
+
+menupopup > menuitem,
+menupopup > menu {
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-weight: 450 !important;
+}
+
+menupopup > menucaption {
+  color: var(--fl-dim) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 600 !important;
+}
+
+menupopup > menuitem:where([_moz-menuactive]:not([disabled])),
+menupopup > menu:where([_moz-menuactive]:not([disabled])) {
+  --menuitem-icon-fill: var(--fl-ink) !important;
+  background-color: var(--fl-tab-hover) !important;
+  color: var(--fl-ink) !important;
+}
+
+menupopup > menuitem[disabled],
+menupopup > menu[disabled] {
+  --menuitem-icon-fill: var(--fl-mute) !important;
+  color: var(--fl-mute) !important;
+  opacity: 1 !important;
+}
+
+menupopup .menu-accel {
+  color: var(--fl-mute) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+}
+
+menupopup > :is(menuitem, menu) > .menu-icon {
+  margin-inline-end: 8px !important;
+}
+
+menupopup menuseparator {
+  padding-block: 4px !important;
+  margin-inline: 4px !important;
+}
+
+menupopup menuseparator::before {
+  border-top-color: var(--fl-hair-soft) !important;
+}
+
+/* Firefox's experimental mini-window and container entries do not belong in a
+   Flourish menu. */
+menupopup #context-use-mini-window,
+menupopup #context_openTabInMiniWindow,
+menupopup #context_reopenInContainer {
+  display: none !important;
+}
+
+
+/* ---- Downloads panel: Quiet Glass ---------------------------------------- */
+#downloadsPanel {
+  --panel-background-color: var(--fl-panel-bg) !important;
+  --panel-text-color: var(--fl-ink) !important;
+  --panel-border-color: var(--fl-glass-border) !important;
+  --panel-border-radius: var(--fl-radius-sheet) !important;
+  --panel-padding: 0 !important;
+  --panel-box-shadow: 0 22px 52px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  --panel-separator-color: var(--fl-hair-soft) !important;
+  background-color: transparent !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  backdrop-filter: blur(40px) saturate(1.12) !important;
+}
+
+#downloadsPanel #downloadsPanel-multiView,
+#downloadsPanel #downloadsPanel-multiView > .panel-viewcontainer,
+#downloadsPanel #downloadsPanel-multiView > .panel-viewcontainer > .panel-viewstack {
+  background: transparent !important;
+}
+
+#downloadsPanel #downloadsPanel-mainView {
+  min-width: 0 !important;
+  width: 356px !important;
+  max-width: 356px !important;
+  box-sizing: border-box !important;
+  padding: 6px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+}
+
+#downloadsPanel #emptyDownloads {
+  padding: 30px 12px 26px !important;
+  margin: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  text-align: start !important;
+}
+
+#downloadsPanel #emptyDownloads::before {
+  content: "No downloads yet";
+  display: block;
+  margin-bottom: 4px;
+  color: var(--fl-ink);
+  font-family: var(--finn-font-family);
+  font-size: calc(14px * var(--fl-font-scale-factor, 1));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+#downloadsPanel #emptyDownloads::after {
+  content: "Files you download will show up here.";
+  display: block;
+  color: var(--fl-dim);
+  font-family: var(--finn-font-family);
+  font-size: calc(12.5px * var(--fl-font-scale-factor, 1));
+  font-weight: 450;
+  line-height: 1.4;
+}
+
+/* Download rows (when the list has entries). */
+#downloadsPanel #downloadsListBox {
+  background: transparent !important;
+  color: var(--fl-ink) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+#downloadsPanel #downloadsListBox > richlistitem {
+  min-height: 52px !important;
+  margin: 0 0 2px !important;
+  padding-inline-end: 4px !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: transparent !important;
+  color: var(--fl-ink) !important;
+}
+
+#downloadsPanel #downloadsListBox > richlistitem:hover,
+#downloadsPanel #downloadsListBox > richlistitem[selected] {
+  background: var(--fl-tab-hover) !important;
+}
+
+#downloadsPanel .downloadMainArea {
+  padding: 8px 6px !important;
+  border-radius: var(--fl-radius-ctl) !important;
+}
+
+#downloadsPanel .downloadTarget {
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 500 !important;
+}
+
+#downloadsPanel .downloadDetails {
+  margin: 2px 0 0 !important;
+  color: var(--fl-dim) !important;
+  font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+  opacity: 1 !important;
+}
+
+#downloadsPanel .downloadButton {
+  min-width: 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin-inline-start: 4px !important;
+  border: none !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: transparent !important;
+  color: var(--fl-dim) !important;
+}
+
+#downloadsPanel .downloadButton:hover {
+  background: var(--fl-tab-hover) !important;
+  color: var(--fl-ink) !important;
+}
+
+#downloadsPanel .downloadProgress {
+  accent-color: var(--fl-accent) !important;
+}
+
+/* Footer: hairline + ghost row, same rhythm as the app menu. */
+#downloadsPanel #downloadsFooter {
+  padding: 0 !important;
+}
+
+#downloadsPanel #downloadsFooterButtons {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#downloadsPanel #downloadsFooterButtons > toolbarseparator {
+  appearance: none !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 9px !important;
+  min-height: 9px !important;
+  margin: 0 2px !important;
+  padding: 4px 6px !important;
+  background: none !important;
+  color: transparent !important;
+}
+
+#downloadsPanel #downloadsFooterButtons > toolbarseparator::before {
+  content: "";
+  flex: 1;
+  height: 0;
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--fl-hair-soft);
+}
+
+#downloadsPanel #downloadsHistory {
+  appearance: none !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 6px 8px !important;
+  border: 0 !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: transparent !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 500 !important;
+}
+
+#downloadsPanel #downloadsHistory:hover {
+  background: var(--fl-tab-hover) !important;
+  color: var(--fl-ink) !important;
+}
+
+#downloadsPanel #downloadsSummary {
+  background: transparent !important;
+  color: var(--fl-ink) !important;
+  border-top: 1px solid var(--fl-hair-soft) !important;
+}
+
+/* ---- Private window: no Firefox badge in the tab strip ------------------- */
+/* The private start page already carries the Private badge; Firefox's violet
+   indicator button would add a second one and stretch the strip to 34px. */
+:root[privatebrowsingmode] #TabsToolbar > .private-browsing-indicator-button,
+:root[privatebrowsingmode] #TabsToolbar > .private-browsing-indicator-with-label,
+:root #TabsToolbar > .private-browsing-indicator-button,
+:root #TabsToolbar > .private-browsing-indicator-with-label,
+:root #nav-bar > .private-browsing-indicator-button,
+:root #nav-bar > .private-browsing-indicator-with-label,
+#private-browsing-indicator-with-label,
+.private-browsing-indicator-button {
+  display: none !important;
 }

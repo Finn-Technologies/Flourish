@@ -3,83 +3,345 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welcome · Flourish</title>
+  <title>Welcome</title>
   <link rel="icon" type="image/svg+xml" href="brand/flourish-mark.svg">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="onboarding.css">
   <script src="theme.js"></script>
 </head>
 <body>
-  <main class="ob-shell">
-    <header class="ob-header">
-      <div class="ob-brand">
-        <img src="brand/flourish-mark.svg" alt="" width="28" height="28">
-        <span>Flourish</span>
+  <main class="ob-shell" id="ob-shell">
+    <div class="ob-main">
+      <header class="ob-top">
+        <div class="ob-brand">
+          <img src="brand/flourish-mark.svg" alt="" width="26" height="26">
+          <span>Flourish</span>
+        </div>
+      </header>
+
+      <div class="ob-stage" id="ob-stage">
+        <!-- 01 · Layout -->
+        <section class="ob-step" data-step="0" aria-labelledby="ob-t0">
+          <p class="ob-count"><span>01</span> of 06</p>
+          <h1 class="ob-title" id="ob-t0" tabindex="-1">Pick your layout</h1>
+          <div class="ob-grid" role="radiogroup" aria-label="Browser tab layout">
+            <button type="button" class="ob-card is-selected" data-layout="classic" role="radio" aria-checked="true">
+              <div class="ob-preview ob-prev-classic" aria-hidden="true">
+                <div class="pv-chrome-top">
+                  <span class="pv-dot"></span>
+                  <span class="pv-tab is-active"></span>
+                  <span class="pv-tab"></span>
+                  <span class="pv-tab"></span>
+                </div>
+                <div class="pv-toolbar">
+                  <span class="pv-nav"></span>
+                  <span class="pv-url"></span>
+                </div>
+                <div class="pv-page">
+                  <div class="pv-line w-40"></div>
+                  <div class="pv-line w-70"></div>
+                  <div class="pv-blocks"><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="ob-card-meta">
+                <div class="ob-card-head">
+                  <span class="ob-card-title">Classic</span>
+                  <span class="ob-radio-dot" aria-hidden="true"></span>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" class="ob-card" data-layout="sidebar" role="radio" aria-checked="false" tabindex="-1">
+              <div class="ob-preview ob-prev-sidebar" aria-hidden="true">
+                <div class="pv-side">
+                  <div class="pv-side-url"></div>
+                  <div class="pv-side-pins"><span></span><span></span><span></span></div>
+                  <div class="pv-side-tab is-active"></div>
+                  <div class="pv-side-tab"></div>
+                  <div class="pv-side-tab"></div>
+                </div>
+                <div class="pv-page">
+                  <div class="pv-line w-40"></div>
+                  <div class="pv-line w-70"></div>
+                  <div class="pv-blocks"><span></span><span></span><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="ob-card-meta">
+                <div class="ob-card-head">
+                  <span class="ob-card-title">Sidebar</span>
+                  <span class="ob-radio-dot" aria-hidden="true"></span>
+                </div>
+              </div>
+            </button>
+          </div>
+          <p class="ob-status ob-sr" id="ob-status" aria-live="polite">Classic selected</p>
+        </section>
+
+        <!-- 02 · Color -->
+        <section class="ob-step" data-step="1" aria-labelledby="ob-t1" hidden>
+          <p class="ob-count"><span>02</span> of 06</p>
+          <h1 class="ob-title" id="ob-t1" tabindex="-1">Pick a color,<br>any color</h1>
+          <div class="ob-body">
+            <div class="ob-chip">
+              <span class="ob-chip-dot" id="ob-chip-dot"></span>
+              <span class="ob-chip-label">Accent</span>
+              <output class="ob-chip-value" id="ob-accent-out">#0066DB</output>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 · Mood -->
+        <section class="ob-step" data-step="2" aria-labelledby="ob-t2" hidden>
+          <p class="ob-count"><span>03</span> of 06</p>
+          <h1 class="ob-title" id="ob-t2">Set the mood</h1>
+          <div class="ob-body ob-body-stack">
+            <div class="ob-field">
+              <span class="ob-field-label" id="ob-scheme-label">Appearance</span>
+              <div class="ob-seg" role="radiogroup" aria-labelledby="ob-scheme-label" id="ob-scheme-seg">
+                <button type="button" role="radio" class="ob-seg-btn" data-scheme="light" aria-checked="false">Light</button>
+                <button type="button" role="radio" class="ob-seg-btn is-active" data-scheme="system" aria-checked="true">System</button>
+                <button type="button" role="radio" class="ob-seg-btn" data-scheme="dark" aria-checked="false">Dark</button>
+              </div>
+            </div>
+            <div class="ob-row">
+              <span class="ob-row-title" id="ob-glass-label">Frosted glass</span>
+              <button type="button" class="ob-switch" id="ob-glass" role="switch" aria-checked="true" data-key="glass" aria-labelledby="ob-glass-label"><span class="ob-switch-knob"></span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 · Shape -->
+        <section class="ob-step" data-step="3" aria-labelledby="ob-t3" hidden>
+          <p class="ob-count"><span>04</span> of 06</p>
+          <h1 class="ob-title" id="ob-t3">Round the edges</h1>
+          <div class="ob-body ob-body-stack">
+            <label class="ob-field" for="ob-radius">
+              <span class="ob-field-head"><span>Corner radius</span><output id="ob-radius-out">10 px</output></span>
+              <input type="range" id="ob-radius" min="4" max="18" step="1" value="10">
+            </label>
+            <label class="ob-field" for="ob-gap">
+              <span class="ob-field-head"><span>Frame spacing</span><output id="ob-gap-out">8 px</output></span>
+              <input type="range" id="ob-gap" min="0" max="16" step="1" value="8">
+            </label>
+            <div class="ob-field">
+              <span class="ob-field-label" id="ob-density-label">Density</span>
+              <div class="ob-seg" role="radiogroup" aria-labelledby="ob-density-label" id="ob-density-seg">
+                <button type="button" role="radio" class="ob-seg-btn" data-density="compact" aria-checked="false">Compact</button>
+                <button type="button" role="radio" class="ob-seg-btn is-active" data-density="comfortable" aria-checked="true">Comfortable</button>
+                <button type="button" role="radio" class="ob-seg-btn" data-density="spacious" aria-checked="false">Spacious</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 · Finishing touches -->
+        <section class="ob-step" data-step="4" aria-labelledby="ob-t4" hidden>
+          <p class="ob-count"><span>05</span> of 06</p>
+          <h1 class="ob-title" id="ob-t4">Finishing touches</h1>
+          <div class="ob-body ob-body-stack">
+            <label class="ob-field ob-field-select" for="ob-engine">
+              <span class="ob-field-label">Search engine</span>
+              <select id="ob-engine" class="ob-select">
+                <option value="ddg">DuckDuckGo</option>
+                <option value="google">Google</option>
+                <option value="bing">Bing</option>
+                <option value="wiki">Wikipedia</option>
+              </select>
+            </label>
+            <div class="ob-row">
+              <span class="ob-row-title" id="ob-motion-label">Smooth motion</span>
+              <button type="button" class="ob-switch" id="ob-motion" role="switch" aria-checked="true" data-key="smoothMotion" aria-labelledby="ob-motion-label"><span class="ob-switch-knob"></span></button>
+            </div>
+            <div class="ob-row">
+              <span class="ob-row-title" id="ob-clock-label">Clock on new tab</span>
+              <button type="button" class="ob-switch" id="ob-clock" role="switch" aria-checked="true" data-key="showClock" aria-labelledby="ob-clock-label"><span class="ob-switch-knob"></span></button>
+            </div>
+            <div class="ob-row">
+              <span class="ob-row-title" id="ob-favorites-label">Favorite sites</span>
+              <button type="button" class="ob-switch" id="ob-favorites" role="switch" aria-checked="true" data-key="showFavorites" aria-labelledby="ob-favorites-label"><span class="ob-switch-knob"></span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 · Done -->
+        <section class="ob-step" data-step="5" aria-labelledby="ob-t5" hidden>
+          <p class="ob-count"><span>06</span> of 06</p>
+          <h1 class="ob-title" id="ob-t5" tabindex="-1">You're all set</h1>
+          <dl class="ob-summary">
+            <div class="ob-sum-row"><dt>Layout</dt><dd id="ob-sum-layout">Classic</dd></div>
+            <div class="ob-sum-row"><dt>Accent</dt><dd><span class="ob-sum-dot" id="ob-sum-dot"></span><span id="ob-sum-color">#0066DB</span></dd></div>
+            <div class="ob-sum-row"><dt>Appearance</dt><dd id="ob-sum-mood">System</dd></div>
+            <div class="ob-sum-row"><dt>Frosted glass</dt><dd id="ob-sum-glass">On</dd></div>
+            <div class="ob-sum-row"><dt>Corners</dt><dd id="ob-sum-radius">10 px</dd></div>
+            <div class="ob-sum-row"><dt>Density</dt><dd id="ob-sum-density">Comfortable</dd></div>
+            <div class="ob-sum-row"><dt>Search</dt><dd id="ob-sum-engine">DuckDuckGo</dd></div>
+            <div class="ob-sum-row"><dt>New tab</dt><dd id="ob-sum-newtab">Clock, Favorites</dd></div>
+          </dl>
+        </section>
       </div>
-      <h1 class="ob-title">Choose your layout</h1>
-      <p class="ob-sub">Both use the same open tabs. You can switch layouts any time in Settings.</p>
-    </header>
 
-    <section class="ob-grid" role="radiogroup" aria-label="Browser tab layout">
-      <button type="button" class="ob-card is-selected" data-layout="classic" role="radio" aria-checked="true">
-        <div class="ob-preview ob-prev-classic" aria-hidden="true">
-          <div class="pv-chrome-top">
-            <span class="pv-dot"></span>
-            <span class="pv-tab is-active"></span>
-            <span class="pv-tab"></span>
-            <span class="pv-tab"></span>
-          </div>
-          <div class="pv-toolbar">
-            <span class="pv-nav"></span>
-            <span class="pv-url"></span>
-          </div>
-          <div class="pv-page">
-            <div class="pv-line w-40"></div>
-            <div class="pv-line w-70"></div>
-            <div class="pv-blocks"><span></span><span></span><span></span><span></span></div>
-          </div>
-        </div>
-        <div class="ob-card-meta">
-          <div class="ob-card-head">
-            <span class="ob-card-title">Classic</span>
-            <span class="ob-radio-dot" aria-hidden="true"></span>
-          </div>
-          <p class="ob-card-desc">Tabs across the top, like most desktop browsers.</p>
-        </div>
-      </button>
+      <footer class="ob-footer">
+        <button type="button" class="ob-back" id="ob-back" aria-label="Back" disabled>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="ob-next" id="ob-next">
+          <span id="ob-next-label">Next</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <a class="ob-skip" id="ob-skip" href="newtab.html">Skip setup</a>
+      </footer>
+    </div>
 
-      <button type="button" class="ob-card" data-layout="sidebar" role="radio" aria-checked="false">
-        <div class="ob-preview ob-prev-sidebar" aria-hidden="true">
-          <div class="pv-side">
-            <div class="pv-side-url"></div>
-            <div class="pv-side-pins"><span></span><span></span><span></span></div>
-            <div class="pv-side-tab is-active"></div>
-            <div class="pv-side-tab"></div>
-            <div class="pv-side-tab"></div>
+    <!-- Right-hand preview column -->
+    <aside class="ob-side" id="ob-side">
+      <!-- Panel 0: layout preview -->
+      <div class="ob-panel ob-panel-layout" data-panel="0">
+        <div class="ob-mock ob-mock-classic" id="ob-mock-classic" aria-hidden="true">
+          <div class="obm-bar">
+            <span class="obm-lights"><i></i><i></i><i></i></span>
+            <span class="obm-tab is-active"></span>
+            <span class="obm-tab"></span>
+            <span class="obm-tab"></span>
+            <span class="obm-plus"></span>
           </div>
-          <div class="pv-page">
-            <div class="pv-line w-40"></div>
-            <div class="pv-line w-70"></div>
-            <div class="pv-blocks"><span></span><span></span><span></span><span></span></div>
+          <div class="obm-tools">
+            <span class="obm-pill"><i></i><i></i></span>
+            <span class="obm-url"><b></b></span>
+            <span class="obm-avatar"></span>
+          </div>
+          <div class="obm-page">
+            <span class="obm-line w30"></span>
+            <span class="obm-line w55"></span>
+            <span class="obm-line w40"></span>
+            <div class="obm-tiles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
           </div>
         </div>
-        <div class="ob-card-meta">
-          <div class="ob-card-head">
-            <span class="ob-card-title">Sidebar</span>
-            <span class="ob-radio-dot" aria-hidden="true"></span>
+        <div class="ob-mock ob-mock-sidebar" id="ob-mock-sidebar" aria-hidden="true" hidden>
+          <div class="obm-rail">
+            <span class="obm-url"><b></b></span>
+            <div class="obm-pins"><span></span><span></span></div>
+            <span class="obm-sidetab is-active"></span>
+            <span class="obm-sidetab"></span>
+            <span class="obm-sidetab"></span>
+            <span class="obm-plus"></span>
           </div>
-          <p class="ob-card-desc">Vertical tabs in a calm left sidebar with pinned sites.</p>
+          <div class="obm-content">
+            <span class="obm-line w30"></span>
+            <span class="obm-line w55"></span>
+            <span class="obm-line w40"></span>
+            <div class="obm-tiles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
         </div>
-      </button>
-    </section>
-
-    <footer class="ob-footer">
-      <span class="ob-status" id="ob-status" aria-live="polite">Classic selected</span>
-      <div class="ob-footer-right">
-        <span class="ob-hint">You can change this later in Settings.</span>
-        <a class="ob-continue" href="newtab.html">Start browsing</a>
+        <p class="ob-panel-cap" id="ob-layout-cap">Classic · tabs on top</p>
       </div>
-    </footer>
+
+      <!-- Panel 1: color -->
+      <div class="ob-panel ob-panel-theme" data-panel="1" hidden>
+        <div class="ob-theme">
+          <div class="ob-stage2" id="ob-color-stage" title="Click or drag to pick a color">
+            <div class="ob-modes" role="group" aria-label="Color scheme">
+              <button type="button" class="ob-mode" data-scheme="system" aria-label="Match system" aria-pressed="true" title="Match system">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <button type="button" class="ob-mode" data-scheme="light" aria-label="Light" aria-pressed="false" title="Light">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/></svg>
+              </button>
+              <button type="button" class="ob-mode" data-scheme="dark" aria-label="Dark" aria-pressed="false" title="Dark">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 14.6A8 8 0 0 1 9.4 4.6a8.1 8.1 0 1 0 10 10z"/></svg>
+              </button>
+            </div>
+            <span class="ob-dot ob-dot-a" id="ob-dot-a" aria-hidden="true"></span>
+            <span class="ob-dot ob-dot-b" id="ob-dot-b" aria-hidden="true"></span>
+            <span class="ob-dot ob-dot-c" id="ob-dot-c" aria-hidden="true"></span>
+          </div>
+
+          <div class="ob-swatches">
+            <button type="button" class="ob-chev" id="ob-pal-prev" aria-label="Previous colors">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="ob-swatch-row" id="ob-swatches" role="group" aria-label="Color presets"></div>
+            <button type="button" class="ob-chev" id="ob-pal-next" aria-label="Next colors">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+
+          <div class="ob-ctl-row">
+            <div class="ob-wave">
+              <label class="ob-wave-label" for="ob-tint">Background tint</label>
+              <div class="ob-wave-track">
+                <svg class="ob-wave-art" viewBox="0 0 132 28" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 14 Q 8.25 2 16.5 14 T 33 14 T 49.5 14 T 66 14 T 82.5 14 T 99 14 T 115.5 14 T 132 14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+                </svg>
+                <div class="ob-wave-fill" aria-hidden="true">
+                  <svg viewBox="0 0 132 28" preserveAspectRatio="none">
+                    <path d="M0 14 Q 8.25 2 16.5 14 T 33 14 T 49.5 14 T 66 14 T 82.5 14 T 99 14 T 115.5 14 T 132 14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <input type="range" class="ob-wave-range" id="ob-tint" min="0" max="18" step="1" value="0">
+              </div>
+            </div>
+            <label class="ob-wheel" title="Custom color">
+              <input type="color" id="ob-accent" value="#0066DB" aria-label="Custom accent color">
+              <span class="ob-wheel-face" id="ob-wheel-face" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: mood / glass preview -->
+      <div class="ob-panel ob-panel-mood" data-panel="2" hidden>
+        <div class="ob-mood" id="ob-mood" aria-hidden="true">
+          <div class="ob-mood-bg"></div>
+          <div class="ob-mood-card ob-mood-a">
+            <span class="obm-line w40"></span>
+            <span class="obm-line w70"></span>
+            <span class="obm-line w55"></span>
+          </div>
+          <div class="ob-mood-card ob-mood-b">
+            <span class="obm-dotrow"><i></i><i></i><i></i></span>
+            <span class="obm-line w70"></span>
+            <span class="obm-line w40"></span>
+          </div>
+          <div class="ob-mood-pill">
+            <span class="obm-pill"><i></i><i></i></span>
+            <span class="obm-url"><b></b></span>
+          </div>
+        </div>
+        <p class="ob-panel-cap ob-sr" id="ob-mood-cap">Frosted glass · System</p>
+      </div>
+
+      <!-- Panel 3: shape preview -->
+      <div class="ob-panel ob-panel-shape" data-panel="3" hidden>
+        <div class="ob-shape" id="ob-shape" aria-hidden="true">
+          <div class="ob-shape-tile ob-shape-a"><span class="obm-line w40"></span><span class="obm-line w70"></span></div>
+          <div class="ob-shape-tile ob-shape-b"><span class="obm-dotrow"><i></i><i></i><i></i></span></div>
+          <div class="ob-shape-tile ob-shape-c"><span class="obm-line w55"></span><span class="obm-line w30"></span></div>
+          <div class="ob-shape-tile ob-shape-d"><span class="obm-pill"><i></i><i></i></span><span class="obm-url"><b></b></span></div>
+        </div>
+        <p class="ob-panel-cap ob-sr" id="ob-shape-cap">Radius 10 · Comfortable</p>
+      </div>
+
+      <!-- Panel 4: new tab preview -->
+      <div class="ob-panel ob-panel-newtab" data-panel="4" hidden>
+        <div class="ob-nt" id="ob-nt" aria-hidden="true">
+          <p class="ob-nt-clock" id="ob-nt-clock">09:41</p>
+          <p class="ob-nt-greet" id="ob-nt-greet">Good morning</p>
+          <div class="ob-nt-search"><span class="ob-nt-lens"></span><span id="ob-nt-engine">DuckDuckGo</span></div>
+          <div class="ob-nt-favs" id="ob-nt-favs">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <p class="ob-panel-cap ob-sr" id="ob-newtab-cap">Clock · Favorites · DuckDuckGo</p>
+      </div>
+
+      <!-- Panel 5: done -->
+      <div class="ob-panel ob-panel-done" data-panel="5" hidden>
+        <div class="ob-done" aria-hidden="true">
+          <img class="ob-done-mark" src="brand/flourish-mark.svg" alt="" width="72" height="72">
+          <p class="ob-done-word">Flourish</p>
+        </div>
+      </div>
+    </aside>
   </main>
 
   <script src="ipc.js"></script>

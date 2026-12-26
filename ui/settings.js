@@ -20,6 +20,8 @@
     homepage: "",
     showClock: true,
     showFavorites: true,
+    showSearch: true,
+    newTabMode: "standard",
     // Search
     engine: "ddg",
     searchSuggestions: false,
@@ -41,6 +43,7 @@
     density: "comfortable",
     fontScale: 100,
     smoothMotion: true,
+    glass: true,
     toolbarButtons: { back: true, reload: true, sidebar: true, split: true, downloads: true, extensions: false, bookmark: false },
     // Tabs & Split View
     splitView: true,

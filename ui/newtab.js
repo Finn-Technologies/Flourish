@@ -109,7 +109,9 @@
         .filter((item) => item && typeof item.label === "string" && safeHttpUrl(item.url))
         .map((item) => ({ label: item.label.trim(), url: safeHttpUrl(item.url) }))
         .slice(0, MAX_CUSTOM_PINS);
-      return clean.length > 0 ? clean : null;
+      // Keep an empty list: removing every favorite must survive a reload
+      // and show the empty state instead of restoring the defaults.
+      return clean;
     } catch (_) {
       return null;
     }
@@ -298,13 +300,13 @@
     }
   }
 
-  // Search form (engine configured in Settings -> Search)
+  // Search form (engine configured in Settings -> Search). The field never
+  // names the engine; the engine is only chosen once, in Settings.
   const form = document.getElementById("nt-search-form");
   const input = document.getElementById("nt-search-input");
   function syncPlaceholder() {
     if (!input) return;
-    const eng = ENGINES[getActiveEngine()] || ENGINES.ddg;
-    input.placeholder = `Search ${eng.name} or enter an address`;
+    input.placeholder = "Search or enter an address";
   }
   syncPlaceholder();
 

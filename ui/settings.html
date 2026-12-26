@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Settings · Flourish</title>
+  <title>Settings</title>
   <link rel="icon" type="image/svg+xml" href="brand/flourish-mark.svg">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="settings.css">
@@ -152,7 +152,7 @@
       </section>
 
       <!-- 2. HOME & NEW TAB -->
-      <section class="st-pane" id="pane-home" role="tabpanel" data-keywords="home newtab homepage clock favorites shortcuts">
+      <section class="st-pane" id="pane-home" role="tabpanel" data-keywords="home newtab homepage clock favorites search clean background blur shortcuts">
         <header class="st-pane-head">
           <h1>Home &amp; New Tab</h1>
           <p>Choose what appears on your starting page. Feeds and recommendations stay off.</p>
@@ -170,6 +170,17 @@
           <div class="st-row">
             <div class="st-row-text"><div class="st-row-label">Show Favorites grid</div><div class="st-row-desc">Show your pinned sites directly under the search field.</div></div>
             <button type="button" class="st-switch" role="switch" data-key="showFavorites" aria-label="Show Favorites"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">New Tab layout</div><div class="st-row-desc">Background only keeps just the soft blurred backdrop, with no search field, clock, favorites or buttons.</div></div>
+            <select class="st-select" data-key="newTabMode" aria-label="New Tab layout">
+              <option value="standard">Standard</option>
+              <option value="clean">Background only</option>
+            </select>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Show search field</div><div class="st-row-desc">Keep the search and address field on the New Tab page.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="showSearch" aria-label="Show search field"></button>
           </div>
           <div class="st-row">
             <div class="st-row-text"><div class="st-row-label">Sponsored content &amp; news feeds</div><div class="st-row-desc">Permanently disabled in Flourish.</div></div>
@@ -350,6 +361,10 @@
           <div class="st-row">
             <div class="st-row-text"><div class="st-row-label">Smooth transitions</div><div class="st-row-desc">Always respects your OS reduced-motion setting.</div></div>
             <button type="button" class="st-switch" role="switch" data-key="smoothMotion" aria-label="Smooth transitions"></button>
+          </div>
+          <div class="st-row">
+            <div class="st-row-text"><div class="st-row-label">Glass surfaces</div><div class="st-row-desc">Frosted browser chrome and tools popover. Falls back to solid surfaces when transparency is reduced.</div></div>
+            <button type="button" class="st-switch" role="switch" data-key="glass" aria-label="Glass surfaces"></button>
           </div>
         </div>
 

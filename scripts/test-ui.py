@@ -207,6 +207,21 @@ def main() -> int:
             check("Onboarding switches layout and keeps status in sync", ob["selected"] == "sidebar" and "Sidebar" in ob["status"], repr(ob))
             check("Onboarding supports arrow-key selection", ob["afterKey"] == "classic", str(ob["afterKey"]))
             check("Onboarding no longer exposes a CLI command", ob["copyBtn"] is False)
+            ob2 = js(r"""
+                const steps = Array.from(document.querySelectorAll(".ob-step"));
+                const panels = Array.from(document.querySelectorAll(".ob-panel"));
+                const back = document.getElementById("ob-back");
+                const visibleBefore = steps.map(s => !s.hidden);
+                document.getElementById("ob-next").click();
+                const afterNext = {step: window.__flourishOnboarding.step(), visible: steps.map(s => !s.hidden), panels: panels.map(p => !p.hidden), backDisabled: back.disabled, label: document.getElementById("ob-next-label").textContent};
+                document.getElementById("ob-back").click();
+                const afterBack = {step: window.__flourishOnboarding.step(), backDisabled: back.disabled};
+                const stored = JSON.parse(localStorage.getItem("flourish.settings.v2") || "{}");
+                return {count: steps.length, panels: panels.length, visibleBefore, afterNext, afterBack, storedLayout: stored.layout};
+            """)
+            check("Onboarding keeps six steps and panels in the DOM", ob2["count"] == 6 and ob2["panels"] == 6 and ob2["visibleBefore"].count(True) == 1 and ob2["visibleBefore"][0] is True, repr(ob2["visibleBefore"]))
+            check("Onboarding Next and Back advance the step in sync", ob2["afterNext"]["step"] == 1 and ob2["afterNext"]["visible"][1] is True and ob2["afterNext"]["panels"][1] is True and ob2["afterNext"]["backDisabled"] is False and ob2["afterBack"]["step"] == 0 and ob2["afterBack"]["backDisabled"] is True, repr(ob2))
+            check("Onboarding persists the chosen layout in settings", ob2["storedLayout"] == "classic", repr(ob2["storedLayout"]))
 
             # --- Error page ---
             client.cmd("WebDriver:Navigate", {"url": (chrome / "error.html").as_uri() + "?type=dns&preview=1"})
