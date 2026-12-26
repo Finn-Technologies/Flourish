@@ -955,3 +955,153 @@
     font-weight: 600 !important;
   }
 }
+
+/* ---- Quiet Glass for the Password Manager (about:logins) ---------------- */
+/* The page is a two-column sheet: a list rail of shadow-DOM components and
+   the detail pane. Quiet Glass reaches the components through their inherited
+   design tokens plus the handful of light-DOM hosts. Corner scale 10 / 8 / 6,
+   accent #0066db, light and dark from one light-dark() switch. */
+@-moz-document url-prefix("about:logins") {
+  :root {
+    color-scheme: light dark !important;
+
+    --flg-paper: light-dark(#fbfbfd, #0b0d12);
+    --flg-canvas: light-dark(#f2f4f8, #0e1117);
+    --flg-raised: light-dark(#ffffff, #171b24);
+    --flg-hover: light-dark(rgba(15, 20, 26, 0.055), rgba(255, 255, 255, 0.08));
+    --flg-pressed: light-dark(rgba(15, 20, 26, 0.095), rgba(255, 255, 255, 0.14));
+    --flg-ink: light-dark(#0f141a, #f5f7fa);
+    --flg-dim: light-dark(#4b5260, #b4bccb);
+    --flg-mute: light-dark(#646d7a, #949dae);
+    --flg-hair: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.14));
+    --flg-hair-soft: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.08));
+    --flg-accent: #0066db;
+    --flg-accent-ink: light-dark(#0066db, #7ab8ff);
+    --flg-field: light-dark(rgba(15, 20, 26, 0.07), rgba(255, 255, 255, 0.08));
+    --flg-field-focus: light-dark(#ffffff, #2c313b);
+
+    /* Firefox content tokens redirected to the Quiet Glass palette. */
+    --in-content-page-background: var(--flg-paper) !important;
+    --in-content-page-color: var(--flg-ink) !important;
+    --in-content-box-background: var(--flg-raised) !important;
+    --in-content-box-border-color: var(--flg-hair-soft) !important;
+    --in-content-deemphasized-text: var(--flg-mute) !important;
+    --in-content-primary-button-background: var(--flg-accent) !important;
+    --in-content-primary-button-background-hover: #0058bd !important;
+    --in-content-primary-button-background-active: #004da6 !important;
+    --in-content-primary-button-text-color: #ffffff !important;
+    --in-content-accent-color: var(--flg-accent) !important;
+    --in-content-link-color: var(--flg-accent-ink) !important;
+    --in-content-focus-outline-color: var(--flg-accent) !important;
+    --color-accent-primary: var(--flg-accent) !important;
+    --color-accent-primary-hover: #0058bd !important;
+    --color-accent-primary-active: #004da6 !important;
+    --brand-color-accent: var(--flg-accent) !important;
+    --focus-outline-color: var(--flg-accent) !important;
+    --focus-outline: 2px solid var(--flg-accent) !important;
+    --focus-outline-inset: 0px !important;
+    --background-color-canvas: var(--flg-paper) !important;
+    --background-color-box: var(--flg-canvas) !important;
+    --background-color-overlay: light-dark(rgba(15, 20, 26, 0.32), rgba(0, 0, 0, 0.55)) !important;
+
+    --text-color: var(--flg-ink) !important;
+    --text-color-deemphasized: var(--flg-dim) !important;
+    --border-color: var(--flg-hair-soft) !important;
+    --border-color-deemphasized: var(--flg-hair-soft) !important;
+    --border-color-selected: transparent !important;
+    --link-color: var(--flg-accent-ink) !important;
+    --font-family: var(--finn-font-family) !important;
+
+    /* Corner scale 10 / 8 / 6. */
+    --border-radius-xsmall: 6px !important;
+    --border-radius-small: 6px !important;
+    --border-radius-medium: 8px !important;
+    --border-radius-large: 10px !important;
+    --border-radius-xlarge: 10px !important;
+    --border-radius-circle: 6px !important;
+
+    /* Soft fields: filled, borderless, accent ring on focus. */
+    --input-border-radius: 8px !important;
+    --input-border: 1px solid transparent !important;
+    --input-border-color: transparent !important;
+    --input-background-color: var(--flg-field) !important;
+    --input-background-color-disabled: var(--flg-field) !important;
+    --input-min-height: 34px !important;
+    --input-text-color: var(--flg-ink) !important;
+    --input-color: var(--flg-ink) !important;
+
+    /* Ghost controls: 8px corners, tint on hover, no Firefox accent ring. */
+    --button-border-radius: 8px !important;
+    --button-min-height: 34px !important;
+    --button-border: 1px solid transparent !important;
+    --button-border-color: transparent !important;
+    --button-border-color-hover: transparent !important;
+    --button-border-color-active: transparent !important;
+    --button-border-color-ghost: transparent !important;
+    --button-border-color-ghost-hover: transparent !important;
+    --button-border-color-ghost-active: transparent !important;
+    --button-background-color: transparent !important;
+    --button-background-color-hover: var(--flg-hover) !important;
+    --button-background-color-active: var(--flg-pressed) !important;
+    --button-text-color: var(--flg-ink) !important;
+    --button-text-color-hover: var(--flg-ink) !important;
+    --button-text-color-active: var(--flg-ink) !important;
+    --button-background-color-ghost: transparent !important;
+    --button-background-color-ghost-hover: var(--flg-hover) !important;
+    --button-background-color-ghost-active: var(--flg-pressed) !important;
+    --button-text-color-ghost: var(--flg-dim) !important;
+    --button-text-color-ghost-hover: var(--flg-ink) !important;
+    --button-text-color-ghost-active: var(--flg-ink) !important;
+
+    --popup-box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+    --box-shadow-level-2: var(--popup-box-shadow) !important;
+    --dialog-box-shadow: 0 24px 56px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+    --dialog-border-color: var(--flg-hair-soft) !important;
+    --dialog-border-radius: 10px !important;
+    --dialog-background-color: var(--flg-raised) !important;
+  }
+
+  html,
+  body {
+    background: var(--flg-paper) !important;
+    color: var(--flg-ink) !important;
+    font-family: var(--finn-font-family) !important;
+  }
+
+  body {
+    --sidebar-width: 300px;
+  }
+
+  header {
+    padding-block: 9px !important;
+    padding-inline: 20px 18px !important;
+    background: var(--flg-paper) !important;
+  }
+
+  login-filter {
+    margin-inline: 20px auto !important;
+    min-width: 180px !important;
+    max-width: 420px !important;
+  }
+
+  login-list {
+    background: var(--flg-canvas) !important;
+    border-inline-end: 1px solid var(--flg-hair-soft) !important;
+    font-family: var(--finn-font-family) !important;
+  }
+
+  login-item {
+    background: var(--flg-paper) !important;
+    font-family: var(--finn-font-family) !important;
+  }
+
+  login-list::after {
+    content: "Saved passwords will appear here and stay on this device.";
+    display: block;
+    padding: 12px 20px;
+    border-block-start: 1px solid var(--flg-hair-soft);
+    color: var(--flg-mute) !important;
+    font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+    line-height: 1.45 !important;
+  }
+}
