@@ -4360,3 +4360,134 @@ menupopup #context_reopenInContainer {
   font: inherit !important;
   line-height: 1 !important;
 }
+
+/* ---- Save-password doorhanger (#notification-popup): Quiet Glass -------- */
+/* The panel paints its surface in a closed shadow slot that reads the panel
+   variables, so the glass is set there and blurred on the slot. The two
+   fields are light DOM custom elements that read the design-system input
+   tokens, and the footer buttons read the button tokens, so both families
+   are redirected to the Quiet Glass tokens instead of restyling their
+   internals. */
+#notification-popup {
+  --panel-background-color: var(--fl-panel-bg) !important;
+  --panel-text-color: var(--fl-ink) !important;
+  --panel-border-color: var(--fl-glass-border) !important;
+  --panel-border-radius: var(--fl-radius-sheet) !important;
+  --panel-box-shadow: 0 22px 52px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1px var(--fl-glass-border) !important;
+  --panel-padding: 0 !important;
+  background-color: transparent !important;
+  color: var(--fl-ink) !important;
+}
+
+#notification-popup::part(content) {
+  background: var(--fl-panel-bg) !important;
+  backdrop-filter: blur(40px) saturate(1.12) !important;
+}
+
+#notification-popup popupnotification {
+  --input-border: 1px solid var(--fl-hair) !important;
+  --input-border-color: var(--fl-hair) !important;
+  --input-border-radius: var(--fl-radius-ctl) !important;
+  --input-background-color: var(--fl-field) !important;
+  --input-text-color: var(--fl-ink) !important;
+  --input-height: 34px !important;
+  --input-min-height: 34px !important;
+  --input-width: 0px !important;
+  --focus-outline: 2px solid var(--fl-accent) !important;
+  --focus-outline-offset: 1px !important;
+  --icon-color: var(--fl-ink) !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  line-height: 1.35 !important;
+}
+
+#notification-popup .popup-notification-body-container {
+  padding: 16px 16px 0 !important;
+}
+
+#notification-popup .popup-notification-description {
+  margin: 0 0 2px !important;
+  color: var(--fl-ink) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+#notification-popup popupnotificationcontent {
+  margin-top: 6px !important;
+}
+
+#notification-popup .login-doorhanger-field {
+  margin-block-start: 8px !important;
+  color: var(--fl-dim) !important;
+}
+
+#notification-popup .login-doorhanger-field:first-child {
+  margin-block-start: 6px !important;
+}
+
+#notification-popup .panel-footer {
+  margin: 8px 16px 16px !important;
+}
+
+#notification-popup moz-button.popup-notification-secondary-button {
+  --button-background-color: transparent !important;
+  --button-background-color-hover: var(--fl-tab-hover) !important;
+  --button-background-color-active: var(--fl-press) !important;
+  --button-background-color-selected: var(--fl-press) !important;
+  --button-border-color: transparent !important;
+  --button-border-color-hover: transparent !important;
+  --button-border-color-active: transparent !important;
+  --button-border-color-selected: transparent !important;
+  --button-text-color: var(--fl-ink) !important;
+  --button-text-color-hover: var(--fl-ink) !important;
+  --button-text-color-active: var(--fl-ink) !important;
+  --button-text-color-selected: var(--fl-ink) !important;
+  --button-border: 1px solid transparent !important;
+  --button-border-radius: var(--fl-radius-ctl) !important;
+  --button-border-width-split: 0px !important;
+  --button-gap-split: 0px !important;
+  --button-split-separator-background-color: transparent !important;
+  --button-min-height: 32px !important;
+  --button-padding: 0 14px !important;
+  --button-font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  --button-font-weight: 600 !important;
+  --focus-outline: 2px solid var(--fl-accent) !important;
+  --focus-outline-offset: 1px !important;
+}
+
+#notification-popup moz-button.popup-notification-primary-button {
+  --button-border: 1px solid transparent !important;
+  --button-background-color-primary: var(--fl-accent) !important;
+  --button-background-color-primary-hover: color-mix(in srgb, var(--fl-accent) 88%, #000) !important;
+  --button-background-color-primary-active: color-mix(in srgb, var(--fl-accent) 78%, #000) !important;
+  --button-border-color-primary: transparent !important;
+  --button-border-color-primary-hover: transparent !important;
+  --button-border-color-primary-active: transparent !important;
+  --button-text-color-primary: var(--fl-on-accent, #ffffff) !important;
+  --button-text-color-primary-hover: var(--fl-on-accent, #ffffff) !important;
+  --button-text-color-primary-active: var(--fl-on-accent, #ffffff) !important;
+  --button-border-radius: var(--fl-radius-ctl) !important;
+  --button-min-height: 32px !important;
+  --button-padding: 0 16px !important;
+  --button-font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  --button-font-weight: 600 !important;
+  --focus-outline: 2px solid var(--fl-accent) !important;
+  --focus-outline-offset: 1px !important;
+}
+
+/* The secondary control is one split ghost button (label + chevron). With no
+   gap and no inner border the two halves read as one 8px pill, and the whole
+   pill takes the hover and pressed wash together rather than lighting only
+   the half under the pointer. */
+#notification-popup moz-button.popup-notification-secondary-button:hover {
+  --button-background-color: var(--fl-tab-hover) !important;
+  --button-background-color-ghost: var(--fl-tab-hover) !important;
+}
+
+#notification-popup moz-button.popup-notification-secondary-button:active {
+  --button-background-color: var(--fl-press) !important;
+  --button-background-color-ghost: var(--fl-press) !important;
+}
