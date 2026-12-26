@@ -3626,3 +3626,238 @@ menupopup #context_reopenInContainer {
 .private-browsing-indicator-button {
   display: none !important;
 }
+
+/* ---- Bookmark panel + save hint: Quiet Glass ----------------------------- */
+/* "Add bookmark" is a Firefox template panel; it gets the same glass, type and
+   control scale as the app menu and downloads panel. */
+#editBookmarkPanel {
+  --panel-background-color: var(--fl-panel-bg) !important;
+  --panel-text-color: var(--fl-ink) !important;
+  --panel-border-color: var(--fl-glass-border) !important;
+  --panel-border-radius: var(--fl-radius-sheet) !important;
+  --panel-padding: 6px !important;
+  --panel-box-shadow: 0 22px 52px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  --panel-separator-color: var(--fl-hair-soft) !important;
+
+  --button-border-radius: var(--fl-radius-ctl);
+  --button-min-height: 32px;
+  --button-padding: 0 14px;
+  --button-font-size: calc(13px * var(--fl-font-scale-factor, 1));
+  --button-font-weight: 500;
+  --button-border: 1px solid var(--fl-hair);
+  --button-background-color: transparent;
+  --button-text-color: var(--fl-ink);
+  --button-border-color: var(--fl-hair);
+  --button-background-color-hover: var(--fl-tab-hover);
+  --button-text-color-hover: var(--fl-ink);
+  --button-border-color-hover: var(--fl-hair);
+  --button-background-color-active: var(--fl-press);
+  --button-text-color-active: var(--fl-ink);
+  --button-border-color-active: var(--fl-hair);
+  --button-background-color-primary: var(--fl-accent);
+  --button-text-color-primary: var(--fl-on-accent, #ffffff);
+  --button-border-color-primary: transparent;
+  --button-background-color-primary-hover: color-mix(in srgb, var(--fl-accent) 88%, #000000);
+  --button-text-color-primary-hover: var(--fl-on-accent, #ffffff);
+  --button-border-color-primary-hover: transparent;
+  --button-background-color-primary-active: color-mix(in srgb, var(--fl-accent) 78%, #000000);
+  --button-text-color-primary-active: var(--fl-on-accent, #ffffff);
+  --button-border-color-primary-active: transparent;
+
+  background-color: transparent !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  backdrop-filter: blur(40px) saturate(1.12) !important;
+}
+
+#editBookmarkPanel > .panel-header {
+  padding: 8px 8px 6px !important;
+}
+
+#editBookmarkPanel > .panel-header h1 {
+  margin: 0 !important;
+  text-align: start !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(14px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.3 !important;
+}
+
+#editBookmarkPanel #editBookmarkPanelTitle {
+  color: var(--fl-ink) !important;
+  font: inherit !important;
+}
+
+#editBookmarkPanel > #editBookmarkHeaderSeparator {
+  appearance: none !important;
+  display: block !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  margin: 0 2px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: var(--fl-hair-soft) !important;
+}
+
+#editBookmarkPanel > .panel-subview-body {
+  padding: 0 !important;
+}
+
+#editBookmarkPanel #editBookmarkPanelContent {
+  min-width: 246px !important;
+  padding: 10px 8px 8px !important;
+  gap: 0 !important;
+  color: var(--fl-ink) !important;
+}
+
+#editBookmarkPanel #editBookmarkPanelContent > label {
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+  color: var(--fl-dim) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 500 !important;
+}
+
+#editBookmarkPanel #editBMPanel_selectionCount {
+  margin-bottom: 8px !important;
+}
+
+#editBookmarkPanel #editBookmarkPanelContent input {
+  height: 34px !important;
+  min-height: 34px !important;
+  margin: 0 0 10px !important;
+  padding: 0 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: color-mix(in srgb, var(--fl-ink) 7%, transparent) !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  outline: none !important;
+}
+
+#editBookmarkPanel #editBookmarkPanelContent input:focus {
+  background: var(--fl-field-focus) !important;
+  border-color: var(--fl-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fl-accent) 18%, transparent) !important;
+}
+
+#editBookmarkPanel #editBookmarkPanelContent input::placeholder {
+  color: var(--fl-mute) !important;
+  opacity: 1 !important;
+}
+
+#editBookmarkPanel .editBMPanel_folderRow {
+  margin: 0 0 10px !important;
+}
+
+#editBookmarkPanel #editBMPanel_folderMenuList {
+  appearance: none !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 0 8px 0 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: color-mix(in srgb, var(--fl-ink) 7%, transparent) !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  -moz-context-properties: fill !important;
+  fill: var(--fl-dim) !important;
+}
+
+#editBookmarkPanel #editBMPanel_folderMenuList:hover {
+  background: color-mix(in srgb, var(--fl-ink) 11%, transparent) !important;
+}
+
+#editBookmarkPanel #editBMPanel_folderMenuList:focus-visible {
+  outline: 2px solid var(--fl-accent) !important;
+  outline-offset: 1px !important;
+}
+
+#editBookmarkPanel #editBMPanel_foldersExpander {
+  appearance: none !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  margin: 0 0 0 6px !important;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: color-mix(in srgb, var(--fl-ink) 7%, transparent) !important;
+  color: var(--fl-dim) !important;
+  fill: currentColor !important;
+  aspect-ratio: auto !important;
+}
+
+#editBookmarkPanel #editBMPanel_foldersExpander:hover {
+  background: color-mix(in srgb, var(--fl-ink) 11%, transparent) !important;
+  color: var(--fl-ink) !important;
+}
+
+#editBookmarkPanel #editBMPanel_newFolderButton {
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--fl-hair) !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background: transparent !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(12.5px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 500 !important;
+}
+
+#editBookmarkPanel #editBMPanel_newFolderButton:hover {
+  background: var(--fl-tab-hover) !important;
+}
+
+#editBookmarkPanel #editBookmarkPanelBottomContent {
+  padding: 0 8px 8px !important;
+}
+
+#editBookmarkPanel #editBookmarkPanel_showForNewBookmarks {
+  margin: 0 !important;
+  color: var(--fl-dim) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(12.5px * var(--fl-font-scale-factor, 1)) !important;
+  accent-color: var(--fl-accent) !important;
+}
+
+#editBookmarkPanel #editBookmarkPanel_showForNewBookmarks > .checkbox-label-box > .checkbox-label {
+  opacity: 1 !important;
+  color: var(--fl-dim) !important;
+}
+
+#editBookmarkPanel .panel-footer {
+  padding: 4px 2px 2px !important;
+  margin: 0 !important;
+}
+
+/* The "Bookmark saved" hint (when the editor is turned off). */
+#confirmation-hint {
+  --panel-background-color: var(--fl-panel-bg) !important;
+  --panel-text-color: var(--fl-ink) !important;
+  --panel-border-color: var(--fl-glass-border) !important;
+  --panel-border-radius: var(--fl-radius-sheet) !important;
+  --panel-box-shadow: 0 22px 52px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(13px * var(--fl-font-scale-factor, 1)) !important;
+  backdrop-filter: blur(40px) saturate(1.12) !important;
+}
+
+#confirmation-hint #confirmation-hint-message {
+  color: var(--fl-ink) !important;
+  font-weight: 500 !important;
+}
+
+#confirmation-hint #confirmation-hint-description {
+  color: var(--fl-dim) !important;
+}
