@@ -4316,3 +4316,47 @@ menupopup #context_reopenInContainer {
     font-weight: 600 !important;
   }
 }
+
+/* ---- Quiet Glass: zoom chip in the address field ------------------------ */
+/* Firefox shows a pill with the zoom level once a page is zoomed. It gets
+   the same soft radius, quiet fill and weight as the other field chips, in
+   both the Classic strip and the Sidebar header. */
+#urlbar #urlbar-zoom-button {
+  height: 24px !important;
+  min-height: 24px !important;
+  margin: 0 4px !important;
+  padding: 0 8px !important;
+  border: none !important;
+  border-radius: var(--fl-radius-ctl) !important;
+  background-color: color-mix(in srgb, var(--fl-ink) 9%, transparent) !important;
+  background-image: none !important;
+  color: var(--fl-ink) !important;
+  font-family: var(--finn-font-family) !important;
+  font-size: calc(12px * var(--fl-font-scale-factor, 1)) !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+}
+
+#urlbar #urlbar-zoom-button:hover {
+  background-color: var(--fl-press) !important;
+  color: var(--fl-ink) !important;
+}
+
+#urlbar #urlbar-zoom-button:hover:active {
+  background-color: color-mix(in srgb, var(--fl-ink) 18%, transparent) !important;
+}
+
+#urlbar #urlbar-zoom-button:focus-visible {
+  outline: 2px solid var(--fl-accent) !important;
+  outline-offset: 1px !important;
+}
+
+#urlbar #urlbar-zoom-button > .toolbarbutton-text {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font: inherit !important;
+  line-height: 1 !important;
+}
