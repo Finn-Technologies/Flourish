@@ -516,7 +516,11 @@
    so the page follows the same color-scheme switch as the browser chrome.
    Corner scale 10 / 8 / 6, the live accent, calm two-column rail. */
 @-moz-document url-prefix("about:addons") {
-  :root {
+  /* body as well as :root: an older de-brand block paints the accent token on
+     body from --finn-accent, and shadow controls (checkbox, segmented item)
+     inherit from there. */
+  :root,
+  body {
     color-scheme: light dark !important;
 
     --flg-paper: light-dark(#fbfbfd, #0b0d12);
@@ -579,6 +583,15 @@
     --button-background-color-ghost-active: var(--flg-pressed) !important;
     --button-text-color-ghost: var(--flg-dim) !important;
     --button-text-color-ghost-hover: var(--flg-ink) !important;
+    /* Nova's dark primary button text is gray-70, which is dark in the Nova
+       scale, so the selected segment read dark-on-blue. Keep it white. */
+    --button-background-color-primary: var(--flg-accent) !important;
+    --button-background-color-primary-hover: #0058bd !important;
+    --button-background-color-primary-active: #004da6 !important;
+    --button-border-color-primary: transparent !important;
+    --button-text-color-primary: var(--flg-on-accent) !important;
+    --button-text-color-primary-hover: var(--flg-on-accent) !important;
+    --button-text-color-primary-active: var(--flg-on-accent) !important;
   }
 
   html,
