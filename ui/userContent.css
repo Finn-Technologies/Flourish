@@ -1328,7 +1328,9 @@
   setting-control#setting-control-ipProtectionMozVPNPromo,
   setting-control#setting-control-ipProtectionSetToDefaultPromo,
   setting-control#setting-control-isDefaultPane,
-  setting-control#setting-control-isNotDefaultPane {
+  setting-control#setting-control-isNotDefaultPane,
+  /* Links out to addons.mozilla.org (dictionary packs). */
+  setting-control#setting-control-downloadDictionaries {
     display: none !important;
   }
 
