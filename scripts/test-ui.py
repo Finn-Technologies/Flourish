@@ -113,7 +113,15 @@ def main() -> int:
                   empties: !!document.getElementById("nt-fav-empty"),
                 };
             """)
-            check("New Tab renders title and search", "Flourish" in nt["title"] and nt["placeholder"].startswith("Search "), repr(nt))
+            check(
+                "New Tab renders title and search",
+                nt["title"] == "New Tab"
+                and nt["canvas"]
+                and nt["favCount"] >= 4
+                and nt["placeholder"].startswith("Search ")
+                and nt["empties"],
+                repr(nt),
+            )
             check("New Tab starts with four favorites", nt["favCount"] == 4, str(nt["favCount"]))
             added = js(r"""
                 document.getElementById("nt-add-toggle").click();
