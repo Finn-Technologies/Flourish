@@ -11,6 +11,7 @@
 #   - toolkit/content/errors/net-error-illustrations.mjs
 #   - toolkit/content/widgets/moz-page-nav/moz-page-nav.css
 #   - browser/components/preferences/preferences.js
+#   - toolkit/locales/en-US/toolkit/branding/brandings.ftl
 
 diff --git a/browser/branding/unofficial/locales/en-US/brand.ftl b/browser/branding/unofficial/locales/en-US/brand.ftl
 index 29afc06..0b998c5 100644
