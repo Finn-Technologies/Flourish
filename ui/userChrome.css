@@ -1450,6 +1450,7 @@ splitter.split-view-splitter {
   --fl-glass-bg: rgba(249, 250, 252, 0.62);
   --fl-glass-strong: rgba(251, 252, 254, 0.94);
   --fl-panel-bg: rgba(251, 252, 254, 0.975);
+  --fl-menu-bg: rgba(251, 252, 254, 0.74);
   --fl-glass-border: rgba(255, 255, 255, 0.78);
   --fl-glass-edge: rgba(15, 22, 34, 0.1);
   --fl-strip-tint: rgba(20, 24, 32, 0.085);
@@ -1491,6 +1492,7 @@ splitter.split-view-splitter {
   --fl-glass-bg: rgba(48, 51, 58, 0.72);
   --fl-glass-strong: rgba(50, 53, 60, 0.93);
   --fl-panel-bg: rgba(50, 53, 60, 0.975);
+  --fl-menu-bg: rgba(44, 47, 54, 0.76);
   --fl-glass-border: rgba(255, 255, 255, 0.14);
   --fl-glass-edge: rgba(255, 255, 255, 0.08);
   --fl-strip-tint: rgba(0, 0, 0, 0.34);
@@ -1527,6 +1529,7 @@ splitter.split-view-splitter {
     --fl-glass-bg: rgba(48, 51, 58, 0.72);
     --fl-glass-strong: rgba(50, 53, 60, 0.93);
     --fl-panel-bg: rgba(50, 53, 60, 0.975);
+    --fl-menu-bg: rgba(44, 47, 54, 0.76);
     --fl-glass-border: rgba(255, 255, 255, 0.14);
     --fl-glass-edge: rgba(255, 255, 255, 0.08);
     --fl-strip-tint: rgba(0, 0, 0, 0.34);
@@ -1561,6 +1564,7 @@ splitter.split-view-splitter {
   --fl-glass-bg: var(--fl-sidebar-solid);
   --fl-glass-strong: var(--fl-toolbar-solid);
   --fl-panel-bg: var(--fl-toolbar-solid);
+  --fl-menu-bg: var(--fl-toolbar-solid);
   --fl-sidebar-bg: var(--fl-sidebar-solid);
   --fl-frame: var(--fl-frame-solid);
   --fl-strip-tint: color-mix(in srgb, var(--fl-ink) 7%, transparent);
@@ -1572,6 +1576,7 @@ splitter.split-view-splitter {
   --fl-field-focus: var(--fl-toolbar-solid);
   --fl-pin-bg: color-mix(in srgb, var(--fl-ink) 5%, transparent);
 }
+:root[data-fl-glass="off"] menupopup,
 :root[data-fl-glass="off"] #navigator-toolbox,
 :root[data-fl-glass="off"] #sidebar-container,
 :root[data-fl-glass="off"] #fl-glass-menu,
@@ -1585,6 +1590,7 @@ splitter.split-view-splitter {
     --fl-glass-bg: var(--fl-sidebar-solid);
     --fl-glass-strong: var(--fl-toolbar-solid);
   --fl-panel-bg: var(--fl-toolbar-solid);
+    --fl-menu-bg: var(--fl-toolbar-solid);
     --fl-sidebar-bg: var(--fl-sidebar-solid);
     --fl-strip-tint: color-mix(in srgb, var(--fl-ink) 7%, transparent);
     --fl-ambient: none;
@@ -1593,6 +1599,7 @@ splitter.split-view-splitter {
     --fl-field-classic: color-mix(in srgb, var(--fl-ink) 8%, var(--fl-toolbar-solid));
     --fl-band: var(--fl-toolbar-solid);
   }
+  menupopup,
   #navigator-toolbox,
   #sidebar-container,
   #fl-glass-menu,
@@ -3353,7 +3360,9 @@ body {
    These tokens reach that content, so every menu in the browser picks up the
    same paper, corner, row rhythm and hover pill. */
 menupopup {
-  --panel-background-color: var(--fl-panel-bg) !important;
+  --panel-background-color: var(--fl-menu-bg) !important;
+  background-color: transparent !important;
+  backdrop-filter: blur(40px) saturate(1.15) !important;
   --panel-text-color: var(--fl-ink) !important;
   --panel-border-color: var(--fl-glass-border) !important;
   --panel-border-radius: var(--fl-radius-sheet) !important;
