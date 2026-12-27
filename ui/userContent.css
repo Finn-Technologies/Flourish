@@ -1353,3 +1353,179 @@
     pointer-events: none !important;
   }
 }
+
+/* ---- Quiet Glass for Settings subdialogs --------------------------------- */
+/* Settings opens its exception lists and options dialogs in subdialog frames
+   (site permissions, languages, connection settings, and so on). The frame
+   document is a chrome URL but loads as content, so it takes its palette from
+   this stylesheet. The outer dialog box and title bar are already Quiet Glass;
+   this makes the frame inside match. */
+@-moz-document url-prefix("chrome://browser/content/preferences/dialogs/") {
+  :root,
+  window,
+  dialog {
+    color-scheme: light dark !important;
+
+    --flg-paper: light-dark(#fbfbfd, #0b0d12);
+    --flg-canvas: light-dark(#f2f4f8, #0e1117);
+    --flg-raised: light-dark(#ffffff, #171b24);
+    --flg-hover: light-dark(rgba(15, 20, 26, 0.055), rgba(255, 255, 255, 0.08));
+    --flg-pressed: light-dark(rgba(15, 20, 26, 0.095), rgba(255, 255, 255, 0.14));
+    --flg-ink: light-dark(#0f141a, #f5f7fa);
+    --flg-dim: light-dark(#4b5260, #b4bccb);
+    --flg-mute: light-dark(#646d7a, #949dae);
+    --flg-hair: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.14));
+    --flg-hair-soft: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.08));
+    --flg-accent: #0066db;
+    --flg-accent-hover: #0058bd;
+    --flg-accent-active: #004da6;
+    --flg-accent-ink: light-dark(#0066db, #7ab8ff);
+    --flg-on-accent: #ffffff;
+    --flg-field: light-dark(rgba(15, 20, 26, 0.07), rgba(255, 255, 255, 0.08));
+
+    --in-content-page-background: var(--flg-raised) !important;
+    --in-content-page-color: var(--flg-ink) !important;
+    --in-content-box-background: var(--flg-raised) !important;
+    --in-content-box-border-color: var(--flg-hair-soft) !important;
+    --in-content-deemphasized-text: var(--flg-mute) !important;
+    --in-content-primary-button-background: var(--flg-accent) !important;
+    --in-content-primary-button-background-hover: var(--flg-accent-hover) !important;
+    --in-content-primary-button-background-active: var(--flg-accent-active) !important;
+    --in-content-primary-button-text-color: var(--flg-on-accent) !important;
+    --in-content-accent-color: var(--flg-accent) !important;
+    --in-content-accent-color-active: var(--flg-accent-active) !important;
+    --in-content-link-color: var(--flg-accent-ink) !important;
+    --in-content-link-color-hover: var(--flg-accent-ink) !important;
+    --in-content-link-color-active: var(--flg-accent-ink) !important;
+    --in-content-focus-outline-color: var(--flg-accent) !important;
+    --color-accent-primary: var(--flg-accent) !important;
+    --color-accent-primary-hover: var(--flg-accent-hover) !important;
+    --color-accent-primary-active: var(--flg-accent-active) !important;
+    --brand-color-accent: var(--flg-accent) !important;
+    --brand-color-accent-hover: var(--flg-accent-hover) !important;
+    --brand-color-accent-active: var(--flg-accent-active) !important;
+    --focus-outline-color: var(--flg-accent) !important;
+    --focus-outline: 2px solid var(--flg-accent) !important;
+    --background-color-canvas: var(--flg-paper) !important;
+    --background-color-box: var(--flg-raised) !important;
+    --text-color: var(--flg-ink) !important;
+    --text-color-deemphasized: var(--flg-mute) !important;
+    --border-color: var(--flg-hair-soft) !important;
+    --border-color-deemphasized: var(--flg-hair-soft) !important;
+    --border-color-card: var(--flg-hair-soft) !important;
+    --border-color-interactive: var(--flg-hair-soft) !important;
+    --border-color-interactive-hover: var(--flg-hair) !important;
+    --link-color: var(--flg-accent-ink) !important;
+
+    /* Corner scale 10 / 8 / 6. */
+    --border-radius-xsmall: 6px !important;
+    --border-radius-small: 6px !important;
+    --border-radius-medium: 8px !important;
+    --border-radius-large: 10px !important;
+    --border-radius-xlarge: 10px !important;
+    --card-border-radius: 10px !important;
+    --panel-border-radius: 10px !important;
+    --in-content-item-border-radius: 8px !important;
+
+    /* Soft fields: raised surface, hairline edge, 8 px corners. */
+    --input-border-radius: 8px !important;
+    --input-border: 1px solid var(--flg-hair-soft) !important;
+    --input-border-color: var(--flg-hair-soft) !important;
+    --input-background-color: var(--flg-field) !important;
+    --input-background-color-disabled: var(--flg-field) !important;
+    --input-min-height: 34px !important;
+    --input-text-color: var(--flg-ink) !important;
+    --input-color: var(--flg-ink) !important;
+
+    /* Ghost controls: 8 px corners, tint on hover. */
+    --button-border-radius: 8px !important;
+    --button-min-height: 34px !important;
+    --button-border-color: var(--flg-hair-soft) !important;
+    --button-border-color-hover: var(--flg-hair) !important;
+    --button-background-color: var(--flg-raised) !important;
+    --button-background-color-hover: var(--flg-hover) !important;
+    --button-background-color-active: var(--flg-pressed) !important;
+    --button-text-color: var(--flg-ink) !important;
+    --button-text-color-hover: var(--flg-ink) !important;
+    --button-text-color-active: var(--flg-ink) !important;
+    --button-background-color-ghost: transparent !important;
+    --button-background-color-ghost-hover: var(--flg-hover) !important;
+    --button-background-color-ghost-active: var(--flg-pressed) !important;
+    --button-text-color-ghost: var(--flg-dim) !important;
+    --button-text-color-ghost-hover: var(--flg-ink) !important;
+    --button-text-color-ghost-active: var(--flg-ink) !important;
+    /* Primary buttons get explicit white text in both themes. */
+    --button-background-color-primary: var(--flg-accent) !important;
+    --button-background-color-primary-hover: var(--flg-accent-hover) !important;
+    --button-background-color-primary-active: var(--flg-accent-active) !important;
+    --button-border-color-primary: transparent !important;
+    --button-text-color-primary: var(--flg-on-accent) !important;
+    --button-text-color-primary-hover: var(--flg-on-accent) !important;
+    --button-text-color-primary-active: var(--flg-on-accent) !important;
+
+    /* Selects follow the button tokens; keep their border quiet. */
+    --select-border-color: var(--flg-hair-soft) !important;
+    --select-border-color-hover: var(--flg-hair) !important;
+
+    /* Toggles: quiet filled track when off, accent when on. */
+    --toggle-background-color: var(--flg-field) !important;
+    --toggle-background-color-hover: var(--flg-pressed) !important;
+    --toggle-background-color-active: var(--flg-pressed) !important;
+    --toggle-background-color-pressed: var(--flg-accent) !important;
+    --toggle-background-color-pressed-hover: var(--flg-accent-hover) !important;
+    --toggle-background-color-pressed-active: var(--flg-accent-active) !important;
+    --toggle-border-color: transparent !important;
+    --toggle-border-color-hover: transparent !important;
+    --toggle-border-color-active: transparent !important;
+    --toggle-dot-background-color: var(--flg-dim) !important;
+    --toggle-dot-background-color-hover: var(--flg-dim) !important;
+    --toggle-dot-background-color-active: var(--flg-dim) !important;
+    --toggle-dot-background-color-on-pressed: var(--flg-on-accent) !important;
+  }
+
+  window,
+  dialog {
+    background-color: var(--flg-raised) !important;
+    color: var(--flg-ink) !important;
+    font-family: "Fixel Display", "DejaVu Sans", sans-serif !important;
+  }
+
+  /* The frame sits inset inside the rounded dialog box, so it only needs the
+     same surface colour and the inner corner radius. */
+  dialog {
+    border-radius: 8px !important;
+  }
+
+  /* Search and text fields read as soft wells on the raised surface. */
+  moz-input-search,
+  input[type="text"],
+  input[type="search"],
+  textarea {
+    --input-background-color: var(--flg-field) !important;
+    --input-border-color: transparent !important;
+    --input-border-radius: 8px !important;
+    --border-color: transparent !important;
+  }
+
+  /* Lists and trees: quiet surface, hairline outline, 8 px corners. */
+  listheader,
+  richlistbox,
+  tree,
+  #permissionsBox {
+    background-color: var(--flg-paper) !important;
+    color: var(--flg-ink) !important;
+    border-color: var(--flg-hair-soft) !important;
+    border-radius: 8px !important;
+  }
+
+  richlistbox > richlistitem:hover,
+  treechildren::-moz-tree-row(hover) {
+    background-color: var(--flg-hover) !important;
+  }
+
+  richlistbox > richlistitem[selected],
+  treechildren::-moz-tree-row(selected) {
+    background-color: var(--flg-pressed) !important;
+    color: var(--flg-ink) !important;
+  }
+}
