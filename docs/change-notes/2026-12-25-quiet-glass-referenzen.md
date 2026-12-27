@@ -150,6 +150,53 @@ Der erste Pass war nur headless geprüft. Im Compositor der VM (finnos, 1280x104
 - `scripts/check.sh` wurde in diesem Pass nicht erneut ausgeführt; aus dem zweiten Pass stehen 104 PASS und 1 Umgebungs-FAIL (`test-overlay.py`, fehlender Firefox-Export).
 - Screenshots: `screenshots/quiet-glass-2026-12-26/pass3/` (Sidebar hell/dunkel, Pins hell/dunkel, Popover dunkel, App-Menü Sidebar/Classic hell/dunkel, Classic hell/dunkel, Fensterknopf-Reveal, Settings hell/dunkel, New Tab hell/dunkel/leer/Formular).
 
+## Vierter Pass: native Innen-Seiten, Menüs und Privatfenster (2026-12-26)
+
+Commits `380a062` bis `4b70ce5`. Ziel: alle verbliebenen Firefox-Flächen (Menüs, about:addons, about:logins, Settings-Unterseiten, Onboarding, Privatfenster) auf Quiet Glass ziehen und echtes Blur auch über farbigem Seiteninhalt belegen.
+
+### about:addons (Add-ons-Manager)
+
+- Eigener Quiet-Glass-Block in `ui/userContent.css` (Tokens `--flg-*`, Karten, Hairlines, Radius 10/8). Akzent und Primary-Text der AMO-Karten werden überschrieben, damit kein oranges Firefox-Theme durchscheint.
+- Mozilla-/AMO-Inhalte sind ausgeblendet: der Discover-Eintrag (`#category-discover`), der Support-Knopf der Seitenleiste, das AMO-Suchfeld (`#page-header .main-search`, `search-addons`), `recommended-extensions-section`, die Promo `#empty-addons-promo` und der Privacy-Policy-Link.
+- Empty-State für Extensions: Statt der Firefox-Illustration mit AMO-Werbekarte erscheint eine eigene gestrichelte Karte: "No extensions installed yet" und darunter "Extensions you add will show up here." Der Link in der Meldung führt zu AMO und ist ausgeblendet; sobald Extensions vorhanden sind, verschwindet die Karte (`section:not(:empty) ~ #empty-addons-message`). Inhalte werden weiterhin über das Zahnrad und die Einstellungen der Seite verwaltet, nicht über AMO.
+
+### about:logins und weitere interne Seiten
+
+- about:logins (Passwort-Manager) im Quiet-Glass-Block; Revamped-Sidebar-Seiten (Bookmarks, History) mit eigenen `--fl-sb-*`-Tokens, weil sie als eigenes Dokument mit Shadow-Karten laufen.
+- Tab-Gruppen-Editor, Lesezeichen- und Verlaufs-Seitenleisten, Zoom-Chip im URL-Feld, Lesezeichen-Panel, Speichern-Hinweis (an den Stern verankert) und Privat-Indikator umgestellt.
+
+### Settings (about:preferences)
+
+- Eigener Quiet-Glass-Block am Ende von `ui/userContent.css`; Mozilla-Promos (u. a. Firefox-Konto, Mobile, VPN, Studium) und das Mozilla-Schild auf der Privacy-Karte (`security-privacy-card::after`, Shadow-Root nicht erreichbar) sind verdeckt, die Navigations-Schiene ist umgebaut.
+- `setting-control#setting-control-downloadDictionaries` ausgeblendet: Die Zeile im Sprachen-Pane führte auf addons.mozilla.org und war der letzte Weg aus den Settings zu einer Firefox-Seite.
+
+### Settings-Subdialoge
+
+- Dialoge wie Standort-Berechtigungen laden als `chrome://browser/content/preferences/dialogs/sitePermissions.xhtml` in einem `browser.dialogFrame` innerhalb der about:preferences-Seite. `userChrome.css` greift dort nicht, `userContent.css` schon; der Dialogblock liegt deshalb am Ende von `userContent.css` (`url-prefix("chrome://browser/content/preferences/dialogs/")`): Paper, Hairlines, Radius 8, Fixel Display, Soft-Fields, Ghost-Buttons, Primary blau mit weißer Schrift. Dunkel und hell geprüft (`dialog-permissions-dark.png`, `dialog-permissions-light.png`).
+
+### Marken-Texte (brandings.ftl)
+
+- `68cb495`: Toolkit-Markentexte (Flourish Home, Flourish View, Flourish Labs, Smart Window u. a.) über `patches/0002-flourish-branding.patch` ersetzt und in der Runtime-Locale aktiv. In Settings steht jetzt "Flourish Home (Default)". Der Patch-Hunk nutzt leere Kontextzeilen, damit `git diff --check` sauber bleibt und `git apply` ohne `--unidiff-zero` funktioniert; Rebase-Ziele um `toolkit/locales/en-US/toolkit/branding/brandings.ftl` ergänzt.
+
+### Native Menüs mit echtem Blur
+
+- `menupopup` nutzt ein eigenes transluzenteres Glas-Token `--fl-menu-bg` (hell 74 %, dunkel 76 %) statt der 97,5-%-Panel-Fläche; davor war der deklarierte 40px-Blur unsichtbar. `backdrop-filter: blur(40px) saturate(1.15)` liegt auf dem Popup selbst.
+- Bei "Glas aus" und reduzierter Transparenz fallen Menüs auf `--fl-toolbar-solid` zurück, der Blur wird dort und in `prefers-reduced-transparency` abgeschaltet.
+- Über scharfem Schachbrett-Content in dunkel und hell gesichtet (`blur3.png`, `blur4.png` plus Zoom-Ausschnitte): Farbkanten verschmieren sichtbar hinter dem Menü, Text bleibt kontrastreich.
+
+### Onboarding und Privatfenster
+
+- Onboarding über alle sechs Schritte in dunkel und hell gesichtet (`onb-dark1.png` bis `onb-dark6.png`, `onb1.png`): kein Firefox-Rest, Fixel Display, blaues Primary.
+- Privatfenster nutzt `private.html` mit "Flourish [Private]", Tab-Titel "Private Window" und virtueller URL `flourish://private`. Dunkel in Classic, danach hell und im Sidebar-Layout geprüft (`priv1.png` bis `priv3.png`).
+
+### Version und Tests
+
+- `BRIDGE_VERSION` zurück auf `0.9.2`, passend zu `bridge/user.js`, `ui/settings.html`, dem Stylesheet-Marker, Doku und Bridge-Tests; der 0.9.3-Bump lag nur in Pass 4.
+- `scripts/test-ui.py`: New-Tab-Check an den tatsächlichen Zustand angepasst (Titel "New Tab", Canvas, mindestens vier Kacheln, Placeholder "Search ", Empty-State-Knoten).
+- `scripts/test-ui.py`: 27 PASS, Exit 0. `scripts/test-bridge.py`: 49 PASS, Exit 0. `scripts/test-branding.py` (mit `--launcher`): 7/7 PASS, Exit 0. `scripts/test-tokens.py`: PASS. `bash scripts/check.sh`: 101 PASS und 1 bekannter Umgebungs-FAIL (`test-overlay.py`, fehlender sauberer Firefox-Export).
+- Kein Em-Dash in `ui/onboarding.*`, `ui/settings.*`, `ui/theme.js`, `ui/userContent.css` (je 0); `ui/userChrome.css` enthält noch 4 aus Altbestand. `git diff --check` sauber.
+- Screenshots: `screenshots/quiet-glass-2026-12-26/pass4/` (about:addons dunkel/hell, Settings-Unterseiten, Subdialoge dunkel/hell, Onboarding hell/dunkel, Privatfenster dunkel/hell/Sidebar, Menü-Blur dunkel/hell mit Zoom, Sprachen-Pane).
+
 ## Offene Punkte
 
 - Headless rendert kein `backdrop-filter`. Echtes Blur und der Durchschein-Effekt des Glases sind nur im Compositor-Fenster prüfbar; die Shots belegen Korn, Lichtkanten, Lochform und Farbwerte.
